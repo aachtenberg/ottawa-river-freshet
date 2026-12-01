@@ -1,8 +1,8 @@
-# Daily brief — 2026-11-30
+# Daily brief — 2026-12-01
 
 *Generated automatically at 22:00 UTC. See `freshet-public/docs/analysis/Freshet_2026_Complete_Summary.md` for project context.*
 
-*Data sources: cluster proxy (`freshet.xgrunt.com/history/`) HTTP 200 ✓ (probed: proxy HTTP 200/93b, HQ upstream HTTP 200/2.8MB). ORRPB conditions forecast HTTP 200 ✓ (probed: HTTP 200/128KB; forecast UNCHANGED from Nov 24 3:17 PM update; next Dec 1). Vigilance 1195: proxy ingest T21 UTC Nov 30 fresh. V3 posterior: ran successfully (exit 0; anchors on asof 2026-06-07 — 176 days stale, unchanged). Bryson/Carillon/cascade: `dam_releases` + `dam_levels` T19–T20 UTC Nov 30. Pipeline: detached HEAD (ninth consecutive episode); resolved via `git checkout main` + `git pull --ff-only` before commit.*
+*Data sources: cluster proxy (`freshet.xgrunt.com/history/`) HTTP 200 ✓ (probed: proxy HTTP 200/116b, upstream HTTP 200 ✓). ORRPB conditions forecast HTTP 200 ✓ (probed: HTTP 200/128,658b; forecast UPDATED Dec 1 3:16 PM EST; next Dec 8). Vigilance 1195: proxy ingest T21 UTC Dec 1 fresh. V3 posterior: ran successfully (exit 0; anchors on asof 2026-06-07 — 177 days stale, unchanged). Pipeline: detached HEAD (tenth consecutive episode); resolved via `git checkout main` + `git pull --ff-only` before commit.*
 
 ---
 
@@ -10,101 +10,85 @@
 
 ### Upstream — the upper basin
 
-Day 212 of post-peak recession. A correction is required from yesterday's brief.
+Day 213 of post-peak recession. Two corrections are owed from yesterday's brief.
 
-The Témiscaming outflow for November 29 finalized at 373 cubic metres per second — still sub-400, extending the confirmed sub-400 streak to fourteen consecutive days (November 16 through 29). Yesterday's brief reported the November 29 provisional reading as 405 and noted it was above 400 pending confirmation. The finalized figure came in well below, making this the fourth consecutive false break signal from the midnight provisional snapshot: the pattern now extends across November 15, 27, 28, and 29. The methodology for inferring a finalized daily average from that midnight snapshot was retired after the third episode; this result reinforces that retirement. Today's provisional reading is 450 cubic metres per second — above 400 again — but should be treated as provisional only given the established pattern.
+The Témiscaming outflow for November 30 finalized at 409 cubic metres per second — the provisional figure of 450 overstated the magnitude by 10%, though the core conclusion was correct: the sub-400 streak ended at Day 14 (November 16–29) as the provisional indicated. Today's preferred figure is 418 cubic metres per second (the midnight PSPC snapshot), consistent with the November 30 finalized 409. The database's ORRPB-sourced provisional for today shows 569 — but it disagrees with PSPC by 151 cubic metres per second (more than the 50 m³/s threshold requiring PSPC precedence), and both the Témiscaming reservoir level (down only 1 centimetre overnight) and downstream stations (Mattawa trending slightly down) are inconsistent with a surge to 569. The PSPC midnight figure of 418 is the reliable anchor for today; the ORRPB provisional is flagged as likely inflated and will be confirmed tomorrow.
 
-The mid-valley and upper basin showed slight movement today. Mattawa held essentially flat at 152.35 metres (down 1 centimetre from yesterday's finalized 152.36). Pembroke edged up 5 centimetres to 111.12 metres — a small increase consistent with the upstream releases and the forecast. All major reservoirs remained within two centimetres of the prior day, with the Lake Témiscaming reservoir ticking up 4 centimetres consistent with slightly elevated inflow. Normal late-autumn holding posture.
+The Témiscaming outflow is modestly above its recent post-freshet lows: 409–418 cubic metres per second represents 213 days of recession since the May 2 peak of 2,741. Mid-valley levels at Mattawa and Pembroke edged down slightly (3 cm and 2 cm respectively), consistent with continued post-peak recession. All major reservoirs were essentially flat overnight, with only two showing modest drawdown (Kipawa −4 cm, Lady Evelyn −3 cm). Normal late-autumn holding posture; no retention event.
 
 ### At the property — Lac Coulonge / Mansfield
 
-The gauge at Fort-Coulonge edged up 4.1 centimetres from yesterday evening's reading to 106.021 metres. This is consistent with the ORRPB forecast that levels would "remain fairly stable or slightly increase" and with the modest mid-valley uptick. Still fully normal — nearly a full metre below the first alert threshold, with no flood concern.
+The gauge at Fort-Coulonge held essentially flat at 106.022 metres — up just 0.1 centimetres from the same hour yesterday. This is consistent with the ORRPB's updated weekly forecast (released this afternoon), which now calls for flows and levels to "remain fairly stable or slightly decrease" — a direction change from last week's "slightly increase" language.
 
-The dam pond at the Bryson Generating Station, located well downstream of Lac Coulonge at the end of a winding reach past the south end of the lake, raised its spillway flow from 32 to 54 cubic metres per second today, a 69% increase. Total release also rose 6.4% to 351 cubic metres per second. The dam pond level ticked up 5 centimetres to 105.59 metres — still nearly 92 centimetres above the top of the normal operating band, now on Day 186 outside that band. HQ also substantially reversed the Rapide-2 and Rapide-7 stepdown that had been in place since November 26: both stations approximately doubled in output back to around 157 cubic metres per second each. Dispatch at the Paugan and Rapides-Farmers stations on the Gatineau River also increased by 33% and 23% respectively. These are consistent with increased electricity demand in late November — no flood-risk implications.
-
-The ORRPB weekly forecast is unchanged from the November 24 update: levels expected to remain fairly stable or slightly increase. Next update December 1.
+The dam pond at the Bryson Generating Station, located well downstream of Lac Coulonge at the end of a winding reach past the south end of the lake, edged down 5 centimetres to 105.54 metres — now Day 187 outside the normal operating band, still roughly 87 centimetres above the band ceiling. Spillway flow ticked up modestly (63 versus 54 cubic metres per second). No anomalous posture. The basin remains fully normal with no flood concerns anywhere.
 
 ---
 
 ## TL;DR
 
-**CORRECTION (Nov 29 Témiscaming prov):** Yesterday's brief reported D14 prov 405 (above 400). Nov 29 finalized at **373 m³/s** (sub-400) — streak D14 confirmed. Fourth consecutive false provisional. Methodology retired (note from Nov 29) confirmed correct.
+**CORRECTION (Nov 30 Témiscaming prov magnitude):** prov 450 → final **409 m³/s** (above 400; streak-break conclusion correct; magnitude overstated ~10%). Sub-400 streak D14 confirmed ended Nov 29.
 
-**Today (Day 212):** Lac Coulonge T21 **106.021 m** (+4.1 cm vs T21 Nov 29 105.980; etat 0, 98 cm below pre-alert). ORRPB daily Nov 30 **106.00 m** (matches ✓). Bryson T19: total **351.24 m³/s** (+6.4%), spill **15.49%** (54.40 m³/s; was 9.76% — flag); headpond **105.59 m** (+5 cm; Day 186 above band). Hull dock T20 **41.34 m** (INACTIVE **Day 189**, 127 cm below trigger). Carillon mean-through-T20 (19/21 h) ≈ **1,423 m³/s** (T18 spike: 2,219 m³/s; ORRPB prov 1,280 = early snapshot); Carillon Nov 29 final = **1,278 m³/s** (predicted 1,310–1,325; Δ −32 to −47, within range, no correction). Rapide-2 **156.99 m³/s** / Rapide-7 **158.24 m³/s** (dispatch reversal — doubled from yesterday's ~77 m³/s). Paugan +33%, Rapides-Farmers +23% (Gatineau dispatch up). Témiscaming **D15 prov 450 m³/s** (PSPC T00; above 400; CONFIRM TOMORROW per standard retro). Reservoir balance: **0 falling · 12 steady · 2 rising** (poisson_blanc +3 cm, timiskaming +4 cm). Forecast UNCHANGED (last Nov 24; next Dec 1).
+**CORRECTION (Nov 30 Carillon projection):** Yesterday projected ~1,500–1,600 m³/s based on HQ hourly run-of-day extrapolation (T16–T17 data was initially missing). ORRPB finalized: **1,244 m³/s**. HQ turbined-dispatch hourly mean (all 24h now in DB) = **1,486 m³/s** — systematic ~16% offset vs ORRPB daily confirmed. HQ hourly → ORRPB daily projection methodology should not be used for Carillon.
+
+**Today (Day 213):** Lac Coulonge T21 **106.022 m** (+0.1 cm vs T21 Nov 30 106.021; etat 0, 98 cm below pre-alert). ORRPB daily Dec 1 **106.02 m** (matches ✓). Bryson T19: total **360.89 m³/s** (+2.75%), spill **63.14 m³/s** (+16.1% — flag); spill share **17.49%** (+2.0 pp); headpond T20 **105.54 m** (−5 cm; Day 187 above band). Hull dock T20 **41.31 m** (INACTIVE Day 190; 130 cm below trigger). Carillon T20 **1,413.86 m³/s**; ORRPB prov **1,474** (D1 partial). Témiscaming PSPC T00 **418 m³/s** (pref; ORRPB prov 569 disagrees 151 m³/s — PSPC preferred per protocol; both above 400, Day 2 since streak ended). Paugan **196.33 m³/s** (−8.9% — flag). Reservoir balance: **2 falling · 12 steady · 0 rising**. ORRPB forecast UPDATED Dec 1: "stable or slightly **decrease**" (prev "slightly increase") — direction change; next Dec 8.
 
 ---
 
 ## Lac Coulonge (the property gauge, Vigilance 1195)
 
-*Source: proxy `river_readings` station 1195 T21 UTC Nov 30 (PRIMARY); `orrpb_river_levels lake-coulonge` Nov 30 (cross-check).*
+*Source: proxy `river_readings` station 1195 T21 UTC Dec 1 (PRIMARY); `orrpb_river_levels lake-coulonge` Dec 1 (cross-check).*
 
 | Metric | Value |
 |---|---|
-| Current level (Vigilance T21 UTC Nov 30) | **106.021 m** |
-| ORRPB daily Nov 30 | 106.00 m |
-| ORRPB daily Nov 29 (finalized) | 105.98 m |
-| 24h delta (T21 Nov 30 vs T21 Nov 29 105.980) | **+4.1 cm** |
+| Current level (Vigilance T21 UTC Dec 1) | **106.022 m** |
+| ORRPB daily Dec 1 | 106.02 m |
+| ORRPB daily Nov 30 (finalized) | 106.00 m |
+| 24h delta (T21 Dec 1 vs T21 Nov 30 106.021) | **+0.1 cm (flat)** |
 | Flood state | **etat 0 — fully normal** |
-| Distance to pre-alert (107.00 m) | 97.9 cm below |
-| Distance to minor flood (107.50 m) | 147.9 cm below |
+| Distance to pre-alert (107.00 m) | 97.8 cm below |
+| Distance to minor flood (107.50 m) | 147.8 cm below |
 
 ---
 
 ## Bryson operating posture (HQ open-data)
 
-*Source: `dam_releases?site_id=eq.3-46` + `dam_levels?station_id=eq.1-2964` and `eq.1-2965`. Today: T19 (releases) / T20 (levels) UTC Nov 30. Yesterday: T19/T20 Nov 29.*
+*Source: `dam_releases?site_id=eq.3-46` + `dam_levels?station_id=eq.1-2964` and `eq.1-2965`. Today: T19 (releases) / T20 (levels) UTC Dec 1. Yesterday: T19/T20 Nov 30 as reported.*
 
-| Metric | Today (T19/T20 Nov 30) | Yesterday (T19/T20 Nov 29) | Δ |
+| Metric | Today (T19/T20 Dec 1) | Yesterday (T19/T20 Nov 30) | Δ |
 |---|---|---|---|
-| Total release (m³/s) | **351.24** | 329.23 | +21.01 (+6.4% — **flag >5%**) |
-| Turbined (m³/s) | **296.84** | 297.10 | −0.26 (flat) |
-| Spilled (m³/s) | **54.40** | 32.14 | **+22.26 (+69.3% — flag)** |
-| Spill share (%) | **15.49%** | 9.76% | **+5.73 pp (flag >5%)** |
-| Headpond / amont (m) | **105.59** (T20) | 105.54 (T20 Nov 29) | +5 cm |
-| Tailwater / aval (m) | **86.99** (T20) | 86.95 (T20 Nov 29) | +4 cm |
-| Δh (head differential, m) | **18.60** | 18.59 | +1 cm |
+| Total release (m³/s) | **360.89** | 351.24 | +9.65 (+2.75%) |
+| Turbined (m³/s) | **297.75** | 296.84 | +0.91 (flat) |
+| Spilled (m³/s) | **63.14** | 54.40 | **+8.74 (+16.1% — flag >5%)** |
+| Spill share (%) | **17.49%** | 15.49% | +2.0 pp |
+| Headpond / amont (m) | **105.54** (T20) | 105.59 (T20 Nov 30) | −5 cm |
+| Tailwater / aval (m) | **86.99** (T20) | 86.99 (T20 Nov 30) | flat |
+| Δh (head differential, m) | **18.55** | 18.60 | −5 cm |
 
-Headpond 105.59 m — 92 cm above the 104.67 m band ceiling. Day 186 above operating band. No change in breach trajectory; ongoing status.
+Headpond 105.54 m — 87 cm above the 104.67 m band ceiling. Day 187 above operating band. No change in breach trajectory; ongoing status.
 
 ---
 
 ## Main-stem cascade (HQ centrales, m³/s total release)
 
-*Source: `latest_dam_releases` T19–T20 UTC Nov 30.*
+*Source: `latest_dam_releases` T19–T20 UTC Dec 1.*
 
 | Site | Total (m³/s) | Spill % | Δ vs yesterday |
 |---|---|---|---|
-| Première-Chute (3-33) | **254.60** | 0% | +3.3% (flat) |
-| Quinze (3-31) | **251.15** | 0.4% (1.03 m³/s) | +1.9% (flat) |
-| Îles (3-32) | **249.23** | 0% | +1.6% (flat) |
-| Rapide-2 (3-29) | **156.99** | 0% | **+105.3% — dispatch reversal; was ~77 Nov 26–29** |
-| Rapide-7 (3-28) | **158.24** | 0% | **+102.7% — dispatch reversal; was ~78 Nov 26–29** |
-| Bryson (3-46) | **351.24** | **15.49%** | +6.4%; spill +69% (see above) |
-| Paugan — Gatineau R. (3-65) | **215.51** | 0% | **+32.9%** |
-| Rapides-Farmers — Gatineau mouth (3-67) | **226.88** | 0% | **+22.8%** |
-| **Carillon — basin terminal (3-60)** | **1,867.85** T20 | 0% | mean-through-T20 (19/21 h) ≈ **1,423 m³/s**; T18 intraday peak **2,219 m³/s**; ORRPB prov 1,280 = early-day snapshot; Nov 29 final = 1,278 m³/s (predicted 1,310–1,325; within range) |
+| Première-Chute (3-33) | **250.22** | 0% | −1.7% (flat) |
+| Quinze (3-31) | **246.84** | 0.4% (1.00 m³/s) | −1.7% (flat) |
+| Îles (3-32) | **241.15** | 0% | −3.2% (flat) |
+| Rapide-2 (3-29) | **159.34** | 0% | +1.5% (flat) |
+| Rapide-7 (3-28) | **158.40** | 0% | flat |
+| Bryson (3-46) | **360.89** | **17.49%** | +2.75%; spill +16.1% (see above) |
+| Paugan — Gatineau R. (3-65) | **196.33** | 0% | **−8.9% — flag >5%** |
+| Rapides-Farmers — Gatineau mouth (3-67) | **228.48** | 0% | +0.7% (flat) |
+| **Carillon — basin terminal (3-60)** | **1,413.86** T20 | 0% | ORRPB prov Dec 1 = 1,474 m³/s (Day 1 partial); Nov 30 final = 1,244 m³/s |
 
-### Carillon retro check (Nov 29)
+### Carillon retro check (Nov 30)
 
-Yesterday predicted Nov 29 final ~1,310–1,325 m³/s. ORRPB finalized: **1,278 m³/s** (Δ −32 to −47 m³/s, −2.5 to −3.6%). Within normal uncertainty — no correction warranted.
+Yesterday predicted Carillon Nov 30 final ~1,500–1,600 m³/s based on HQ hourly run-of-day extrapolation (T16–T17 data was absent at brief time; T18 HQ reading showed 2,219 m³/s). Full 24-hour HQ hourly data now in DB: T16=1,638, T17=1,870, T18=2,034, T19=1,985, T20=1,868, T21=1,783, T22=1,783, T23=1,695 m³/s. HQ hourly mean = **1,486 m³/s**. ORRPB finalized: **1,244 m³/s** (Δ −242 m³/s, −16%).
 
-### Carillon intraday pattern (HQ hourly, UTC Nov 30)
-
-| UTC hour | m³/s | | UTC hour | m³/s |
-|---|---|---|---|---|
-| T00 | 1,248.09 | | T10 | 1,287.76 |
-| T01 | 1,245.88 | | T11 | 1,286.62 |
-| T02 | 1,245.04 | | T12 | 1,287.94 |
-| T03 | 1,255.95 | | T13 | 1,392.45 |
-| T04 | 1,287.89 | | T14 | 1,488.98 |
-| T05 | 1,291.98 | | T15 | 1,491.12 |
-| T06 | 1,292.49 | | T16 | (missing) |
-| T07 | 1,290.97 | | T17 | (missing) |
-| T08 | 1,291.90 | | T18 | 2,219.40 |
-| T09 | 1,289.21 | | T19 | 1,981.91 |
-| — | — | | T20 | 1,867.85 |
-
-Pattern: flat overnight/morning (~1,245–1,292 T00–T12), afternoon ramp to peak (T13–T15: 1,392–1,491), T16–T17 missing, then high-output evening dispatch (T18: 2,219; declining T19–T20). T16–T17 gap prevents exact mean-through-T20 — estimated ~1,420–1,460 m³/s. ORRPB prov 1,280 = early-morning snapshot. Expected final with continued ~1,700–1,900 at T21–T23: **~1,500–1,600 m³/s**.
+**Methodology correction:** HQ turbined-dispatch hourly values at Carillon systematically exceed the ORRPB daily average by ~15–20%. The two are different metrics (HQ: instantaneous turbine discharge; ORRPB: computed daily river flow including storage/routing effects). Projecting ORRPB daily from HQ hourly run-of-day at Carillon is unreliable. This methodology is retired; Carillon daily totals will be reported as ORRPB figures only, without run-of-day projection.
 
 ---
 
@@ -112,107 +96,109 @@ Pattern: flat overnight/morning (~1,245–1,292 T00–T12), afternoon ramp to pe
 
 *Sources: `orrpb_river_flows` (temiscaming); `reservoir_readings` (timiskaming PSPC cross-check); `orrpb_river_levels` (mattawa, pembroke). All cluster proxy HTTP 200 ✓.*
 
-| Metric | Today / Latest | 7 d ago (Nov 23) | Δ | Milestone |
+| Metric | Today / Latest | 7 d ago (Nov 24) | Δ | Milestone |
 |---|---|---|---|---|
-| Témiscaming Nov 30 — ORRPB prov (m³/s) | **450** | 373 (Nov 23 fin) | +77 (+20.6%) | **D15 prov above 400; CONFIRM TOMORROW** |
-| Témiscaming PSPC T00 cross-check (m³/s) | **450** | — | — | Exact match ✓ |
-| Témiscaming Nov 29 — ORRPB finalized (m³/s) | **373** | — | — | **D14 CONFIRMED sub-400** (see corrections above; prov was 405) |
-| Quinze release → into lake (m³/s) | **251.15** (T20) | — | flat | Upper cascade flat |
-| Barrière 3-24 / Cabonga 3-62 (m³/s) | 0 / 6.31 | — | closed/steady | No diversion state change |
-| Mattawa level (m) | **152.35** (Nov 30) | 152.07 (Nov 22 fin) | +28 cm | Nov 29 final = 152.36; Nov 30 = −1 cm, essentially flat |
-| Pembroke level (m) | **111.12** (Nov 30) | 111.11 (Nov 22) | +1 cm | Direction only; +5 cm vs Nov 29 (111.07) |
+| Témiscaming Dec 1 — PSPC T00 (preferred, m³/s) | **418** | 358 (Nov 24 fin) | +60 (+16.8%) | Day 2 above 400; sub-400 streak D14 ended Nov 29 |
+| Témiscaming Dec 1 — ORRPB prov (m³/s) | **569** | — | — | **Disagrees with PSPC by 151 m³/s — PSPC preferred; prov likely inflated (see guardrail note below)** |
+| Témiscaming Nov 30 — ORRPB finalized (m³/s) | **409** | — | — | Above 400; prov was 450 (overstated by 41) |
+| Quinze release → into lake (m³/s) | **246.84** (T19) | 251.15 (Nov 24) | −1.7% | Slight decline; flat |
+| Barrière 3-24 / Cabonga 3-62 (m³/s) | 0 / 6.37 | 0 / ~6 | unchanged | No diversion state change |
+| Mattawa level (m) | **152.31** (Dec 1) | 152.33 (Nov 24 fin) | −2 cm | −3 cm vs Nov 30 (152.34); steady decline |
+| Pembroke level (m) | **111.10** (Dec 1) | 111.08 (Nov 24 fin) | +2 cm | −2 cm vs Nov 30 (111.12); direction only |
 
-**Reservoir balance (Nov 29 T00 → Nov 30 T00):**
+**Provisional sanity check (Témiscaming ORRPB prov 569 vs PSPC T00 418):**
+Per guardrail (≥25% change and ≥150 m³/s above finalized Nov 30 = 409): (1) PSPC T00 is 418 — directly contradicts 569 (disagrees by 151 m³/s, within same 24-h window); (2) Témiscaming PSPC reservoir level T00 Dec 1 = 178.63 m (down 1 cm from 178.64 Nov 30) — consistent with outflow ~418, not 569; (3) Mattawa Dec 1 = 152.31 m (down 3 cm) — no surge signal; (4) downstream stations flat-to-declining throughout. All four checks fail to corroborate 569. PSPC T00 = 418 is the preferred today figure; ORRPB provisional 569 is not headlined and is confirmed tomorrow per standard protocol.
 
-| Reservoir | Nov 29 (T00) | Nov 30 (T00) | Δ | Status |
+**Reservoir balance (Nov 30 T00 → Dec 1 T00):**
+
+| Reservoir | Nov 30 (T00) | Dec 1 (T00) | Δ | Status |
 |---|---|---|---|---|
-| Baskatong | 219.15 m | **219.16 m** | +1 cm | Steady |
-| Dozois | 341.97 m | **341.95 m** | −2 cm | Steady |
-| Rapide-7 | 308.93 m | **308.95 m** | +2 cm | Steady (boundary) |
-| Quinze | 262.87 m | **262.86 m** | −1 cm | Steady |
-| Kipawa | 268.86 m | **268.85 m** | −1 cm | Steady |
-| Témiscaming (PSPC) | 178.61 m | **178.65 m** | +4 cm | Steady (boundary; rising with inflow) |
-| Des Joachims | 152.14 m | **152.16 m** | +2 cm | Steady (boundary) |
-| Cabonga | 359.66 m | **359.67 m** | +1 cm | Steady |
-| Mitchinamecus | 379.22 m | **379.22 m** | 0 cm | Steady |
-| Kiamika | 266.49 m | **266.48 m** | −1 cm | Steady |
-| Poisson Blanc | 200.63 m | **200.66 m** | +3 cm | Rising (boundary) |
-| Lady Evelyn | 289.00 m | **289.01 m** | +1 cm | Steady |
-| Bark Lake (OPG) | 313.32 m | **313.31 m** | −1 cm | Steady |
+| Baskatong | 219.15 m | **219.14 m** | −1 cm | Steady |
+| Dozois | 341.94 m | **341.94 m** | 0 cm | Steady |
+| Rapide-7 | 308.94 m | **308.94 m** | 0 cm | Steady |
+| Quinze | 262.85 m | **262.84 m** | −1 cm | Steady |
+| Kipawa | 268.89 m | **268.85 m** | −4 cm | Falling |
+| Témiscaming (PSPC) | 178.64 m | **178.63 m** | −1 cm | Steady |
+| Des Joachims | 152.14 m | **152.14 m** | 0 cm | Steady |
+| Cabonga | 359.68 m | **359.68 m** | 0 cm | Steady |
+| Mitchinamecus | 379.21 m | **379.21 m** | 0 cm | Steady |
+| Kiamika | 266.48 m | **266.48 m** | 0 cm | Steady |
+| Poisson Blanc | 200.69 m | **200.70 m** | +1 cm | Steady |
+| Lady Evelyn | 288.99 m | **288.96 m** | −3 cm | Falling |
+| Bark Lake (OPG) | 313.31 m | **313.29 m** | −2 cm | Steady (boundary) |
 | Timiskaming (WSC) | 178.55 m | **178.55 m** | 0 cm | Steady |
 
-**Balance: 0 falling · 12 steady · 2 rising** (Poisson Blanc +3 cm, Témiscaming +4 cm). No reservoir rising >10 cm/day. Normal late-autumn posture.
+**Balance: 2 falling · 12 steady · 0 rising** (Kipawa −4 cm, Lady Evelyn −3 cm). No reservoir rising >10 cm/day. Normal late-autumn drawdown posture.
 
-**Milestone bookkeeping (W47 rollup Nov 22 anchor + DB-verified chain):**
+**Milestone bookkeeping (W48 rollup Nov 29 anchor + DB-verified chain):**
 
-| Milestone | W47 close (Nov 22) | Nov 23 | Nov 24 | Nov 25 | Nov 26 | Nov 27 | Nov 28 | Nov 29 | **Nov 30** |
-|---|---|---|---|---|---|---|---|---|---|
-| Days since May 2 peak (2,741 m³/s) | 204 | 205 | 206 | 207 | 208 | 209 | 210 | 211 | **212** |
-| Bryson amont above band (104.67 m) | 178 | 179 | 180 | 181 | 182 | 183 | 184 | 185 | **186** |
-| §15.3.5.1 trigger INACTIVE | 181 | 182 | 183 | 184 | 185 | 186 | 187 | 188 | **189** |
-| Témiscaming sub-400 streak | D7 (349 fin) | D8 (373 fin ✓) | D9 (358 fin ✓) | D10 (375 fin ✓) | D11 (394 fin ✓) | D12 (395 fin ✓) | D13 (391 fin ✓) | D14 (**373 fin ✓ — CORRECTED: prov 405 was false signal; D14 also confirmed sub-400**) | **D15 prov: 450 (above 400; CONFIRM TOMORROW)** |
+| Milestone | W48 close (Nov 29) | Nov 30 | **Dec 1** |
+|---|---|---|---|
+| Days since May 2 peak (2,741 m³/s) | 211 | 212 | **213** |
+| Bryson amont above band (104.67 m) | 185 | 186 | **187** |
+| §15.3.5.1 trigger INACTIVE | 188 | 189 | **190** |
+| Témiscaming sub-400 streak | D14 final 373 ✓ (streak complete) | D15 final 409 — streak ended (above 400; prov 450 overstated by 41 m³/s) | PSPC T00 418 — Day 2 above 400; ORRPB prov 569 unreliable, confirm tomorrow |
 
 ---
 
 ## Carillon §15.3.5.1 directive check
 
-*Source: `dam_levels?station_id=eq.1-3675` and `eq.1-2968` — cluster proxy HTTP 200 ✓, T20 UTC Nov 30.*
+*Source: `dam_levels?station_id=eq.1-3675` and `eq.1-2968` — cluster proxy HTTP 200 ✓, T20 UTC Dec 1.*
 
 | Metric | Value | Threshold | Status |
 |---|---|---|---|
-| Hull dock (Gatineau, 1-3675) | **41.34 m** | 42.61 m servitude | **BELOW — trigger INACTIVE Day 189** (127 cm below trigger; +1 mm vs T20 Nov 29 41.33 m) |
+| Hull dock (Gatineau, 1-3675) | **41.31 m** | 42.61 m servitude | **BELOW — trigger INACTIVE Day 190** (130 cm below trigger; −3 mm vs T20 Nov 30 41.34 m) |
 | Carillon amont (1-2968) | **41.12 m** | 40.08 m spring-flood ceiling (when Hull > 42.61) | Ceiling NOT in effect — trigger inactive |
 
-§15.3.5.1 continuously inactive. Hull dock holding at 41.33–41.34 m.
+§15.3.5.1 continuously inactive. Hull dock holding steady at ~41.31–41.34 m.
 
 ---
 
 ## Reservoir storage (latest_reservoir_readings)
 
-*Source: cluster proxy `reservoir_readings` HTTP 200 ✓ — T00 UTC Nov 30.*
+*Source: cluster proxy `reservoir_readings` HTTP 200 ✓ — T00 UTC Dec 1.*
 
-| Reservoir | Nov 29 (T00) | Nov 30 (T00) | Δ | Note |
+| Reservoir | Nov 30 (T00) | Dec 1 (T00) | Δ | Note |
 |---|---|---|---|---|
-| Baskatong | 219.15 m | **219.16 m** | +1 cm | Steady |
-| Témiscaming (PSPC) | 178.61 m | **178.65 m** | +4 cm | Steady (boundary; uptick with inflow) |
-| Dozois | 341.97 m | **341.95 m** | −2 cm | Steady |
-| Bark Lake (OPG) | 313.32 m | **313.31 m** | −1 cm | Steady |
+| Baskatong | 219.15 m | **219.14 m** | −1 cm | Steady |
+| Témiscaming (PSPC) | 178.64 m | **178.63 m** | −1 cm | Steady (level consistent with ~418 m³/s outflow, not 569) |
+| Dozois | 341.94 m | **341.94 m** | 0 cm | Steady |
+| Bark Lake (OPG) | 313.31 m | **313.29 m** | −2 cm | Steady |
 
 No reservoir rising >10 cm/day. No active retention posture.
 
 ---
 
-## ORRPB forecast (today vs Nov 29 brief)
+## ORRPB forecast (today vs Nov 30 brief)
 
-*Source: `ottawariver.ca/conditions/?display=forecast` — HTTP 200 ✓ (probed: HTTP 200/128KB). Last Update: 2026-11-24 3:17 PM EST (2026-11-24T20:17:00Z UTC). Next Update: 2026-12-01 4:00 PM EST (2026-12-01T21:00:00Z UTC). Cadence: weekly. `forecast/latest.json` mode=`weekly-notice`.*
+*Source: `ottawariver.ca/conditions/?display=forecast` — HTTP 200 ✓ (probed: HTTP 200/128,658b). Last Update: 2026-12-01 3:16 PM EST (2026-12-01T20:16:00Z UTC). Next Update: 2026-12-08 4:00 PM EST (2026-12-08T21:00:00Z UTC). Cadence: weekly. `forecast/latest.json` mode=`weekly-notice`.*
 
-**UNCHANGED from Nov 24 update** (also unchanged from Nov 25, Nov 26, Nov 27, Nov 28, and Nov 29 briefs):
+**UPDATED from Nov 24 (this is the expected Dec 1 update):**
 
-> *"Flows and water levels along the main stem of the Ottawa River are close to seasonal values for this time of year. Flows and levels are expected to remain fairly stable or slightly increase over the coming week, depending on locations. At some locations, water levels are below navigational chart datums. See the SPECIAL FEATURE section on our Home Page for our summertime message."*
+> *"Flows and water levels along the main stem of the Ottawa River are close to seasonal values for this time of year. Flows and levels are expected to remain fairly stable or slightly decrease over the coming week, depending on locations. At some locations, water levels are below navigational chart datums. See the SPECIAL FEATURE section on our Home Page for our summertime message."*
 
-No flood-watch language. No change to Lac Coulonge / Britannia / Carillon-specific numeric forecasts (none given; seasonal-language-only mode). Next update Dec 1 expected.
+**Change from prior week:** "slightly **decrease**" replaces "slightly **increase**" — forecast direction reversed from last week. No flood-watch language. No change to Lac Coulonge / Britannia / Carillon-specific numeric forecasts (none given; seasonal-language-only mode). Next update Dec 8.
 
 ---
 
 ## Anomaly flags
 
-1. **CORRECTION: Témiscaming Nov 29 prov 405 → final 373 m³/s (sub-400; D14 confirmed).** Fourth consecutive false break signal from PSPC midnight provisional values (Nov 15 prov 401 → final 375; Nov 27 prov 432 → final 395; Nov 28 prov 438 → final 391; Nov 29 prov 405 → final 373). Methodology retired as of Nov 29 brief confirmed correct.
-2. **Rapide-2/Rapide-7 dispatch reversal (+105%/+103%):** From the reduced ~77–78 m³/s level held Nov 26–29 back to ~157–158 m³/s. Yesterday's Notes flagged this as a monitoring item. Real HQ dispatch change (hourly measured values, not provisional).
-3. **Bryson spill +69.3% (32.14→54.40 m³/s), spill share +5.73 pp (9.76%→15.49%), total +6.4%.** Flaggable per threshold (spill >5%, total >5%). Headpond ticked up 5 cm but still well above band; no threshold breach.
-4. **Carillon intraday peak T18: 2,219 m³/s** — highest hourly value this autumn. Consistent with late-November evening power demand; no flood-risk implications.
-5. **Paugan +33%, Rapides-Farmers +23%:** Gatineau tributary dispatch increased. Same context as above — electricity demand, not hydrological anomaly.
+1. **CORRECTION: Témiscaming Nov 30 prov 450 → final 409 m³/s.** Magnitude overstated by ~10% (41 m³/s). The streak-break conclusion was correct (409 > 400), but the specific value was wrong. Standard retro correction.
+2. **CORRECTION: Carillon Nov 30 projection ~1,500–1,600 → actual ORRPB daily 1,244 m³/s.** HQ hourly mean for full day = 1,486 m³/s — the ORRPB daily value is ~16% lower. Run-of-day projection methodology from HQ hourly data retired for Carillon (see cascade section).
+3. **Témiscaming ORRPB/PSPC discrepancy: 569 vs 418 m³/s (151 m³/s gap).** PSPC is preferred per protocol. ORRPB prov 569 fails all four sanity checks. Confirm tomorrow.
+4. **ORRPB forecast direction change:** "slightly decrease" (was "slightly increase") — first direction reversal in the forecast since mid-November.
+5. **Paugan −8.9%:** Gatineau dispatch reduced from 215.51 to 196.33 m³/s. Flaggable per threshold (>5%). Likely dispatch scheduling; no hydrological anomaly.
+6. **Bryson spill +16.1%:** From 54.40 to 63.14 m³/s. Flaggable per threshold. Total release only +2.75%; headpond ticked down 5 cm. No threshold implications.
 
-No flood-risk implications at any point in the basin. Lac Coulonge etat 0, 98 cm below pre-alert. §15.3.5.1 trigger inactive Day 189.
+No flood-risk implications at any point in the basin. Lac Coulonge etat 0, 98 cm below pre-alert. §15.3.5.1 trigger inactive Day 190.
 
 ---
 
 ## Notes
 
-- **Day 212** since the May 2 freshet peak (2,741 m³/s).
-- **PSPC provisional pattern (D15):** Four consecutive false break signals confirm T00 PSPC provisional should not be used to call streak breaks. D15 prov = 450; prior prov-to-final deltas: −26, −37, −47, −32 m³/s. If the pattern holds, final could come in around 410–425, possibly still above 400. But with this scatter, confirmation tomorrow is the only reliable method.
-- **Carillon retro Nov 29:** Predicted ~1,310–1,325; actual final = 1,278 (Δ −32 to −47 m³/s, −2.5 to −3.6%). Within range, no correction warranted.
-- **Dispatch context:** The broad multi-site increase today (Rapide-2/7 doubled, Paugan +33%, Rapides-Farmers +23%, Carillon T18 peak 2,219) is consistent with higher electricity generation in late November. No hydrological anomaly.
-- **Lac Coulonge slight uptick (+4.1 cm):** Consistent with ORRPB "stable or slightly increase" forecast and modest upstream releases. Not anomalous.
-- **V3 posterior CSV stale:** anchors on asof 2026-06-07 (176 days stale). `freshet-forecast.json` regenerated without change. Human queue item 5 (W47 rollup) remains unresolved.
-- **Pipeline: detached HEAD (ninth consecutive episode).** Resolved as usual. Root cause unresolved.
-- **ORRPB next update Dec 1.** On weekly schedule (Nov 17 → Nov 24 → Dec 1).
+- **Day 213** since the May 2 freshet peak (2,741 m³/s).
+- **Témiscaming sub-400 streak ended D14:** Sub-400 period confirmed November 16–29 (14 days). The pattern of PSPC T00 provisional inflation continues: Nov 30 prov 450 overstated final 409 by 41 m³/s. For Dec 1, the ORRPB prov (569) is likely similarly inflated; PSPC T00 (418) is the reliable anchor.
+- **Carillon methodology update:** HQ hourly turbined dispatch at Carillon is not equivalent to ORRPB daily average river flow. The gap (~16% = ~240 m³/s) makes extrapolation unreliable. Carillon daily values are ORRPB-sourced only going forward; no run-of-day HQ projection.
+- **V3 posterior CSV stale:** anchors on asof 2026-06-07 (177 days stale). `freshet-forecast.json` regenerated without change. Human queue item 5 (W47 rollup / V3 CSV update) remains unresolved.
+- **Pipeline: detached HEAD (tenth consecutive episode).** Resolved as usual. Root cause unresolved — the weekly rollup routine (which committed W48 to main) apparently left this session's git state detached.
+- **ORRPB next update Dec 8.** Weekly schedule (Nov 24 → Dec 1 → Dec 8).
