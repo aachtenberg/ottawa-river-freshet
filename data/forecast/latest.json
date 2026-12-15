@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "fetched_at_iso": "2026-12-14T23:00:00Z",
+  "fetched_at_iso": "2026-12-15T23:00:00Z",
   "source": {
     "url": "https://www.ottawariver.ca/conditions/?display=forecast",
-    "last_update_iso": "2026-12-08T20:08:00Z",
-    "next_update_expected_iso": "2026-12-15T21:00:00Z",
+    "last_update_iso": "2026-12-15T20:43:00Z",
+    "next_update_expected_iso": "2026-12-22T21:00:00Z",
     "next_update_cadence": "weekly"
   },
   "mode": "weekly-notice",
   "freshet_active": false,
-  "further_increases_possible": false,
-  "further_increases_reach": null,
-  "further_increases_includes_lac_coulonge": false,
-  "forecast_text": "Flows and water levels along the main stem of the Ottawa River are below average at most locations for this time of year. Flows and levels are expected to remain fairly stable over the coming week."
+  "further_increases_possible": true,
+  "further_increases_reach": "along the main stem",
+  "further_increases_includes_lac_coulonge": true,
+  "forecast_text": "Flows and water levels along the main stem of the Ottawa River are close to seasonal values for this time of year. With rainfall received recently across the basin, flows and levels increased gradually along the main stem and are expected to continue increasing over the coming days before stabilizing for the rest of the week."
 }
