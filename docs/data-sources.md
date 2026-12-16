@@ -71,6 +71,12 @@ latin-1); icons go in ntfy `Tags`.
 
 Used for: the Operations tab and the live Bryson Δh / spill-share evidence in Exhibit D. Centrale release goes to `dam_releases`, station levels to `dam_levels`.
 
+The station feed also carries automatic snow stations: depth, and snow water
+equivalent from gamma sensors. The 17 that drain to the Ottawa are stored in
+`snow_station_readings` and shown in the dashboard's Snowpack section. The gamma
+sensors read 0 under thin snow, so use the screened `snow_station_daily` view,
+not the raw rows.
+
 ## 3. WSC realtime hydrometric
 
 - **Endpoint**: `https://wateroffice.ec.gc.ca/services/real_time_data/csv/inline?stations[]=<wsc_code>&parameters[]=46&parameters[]=47&start_date=...&end_date=...`

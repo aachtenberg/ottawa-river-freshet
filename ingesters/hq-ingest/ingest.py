@@ -8,6 +8,8 @@ https://www.hydroquebec.com/production/debits-niveaux-eau.html and writes:
   dam_inflows    -- daily filtered local inflow (apport filtré) per centrale
   dam_levels     -- hourly water level per station (amont, aval, river, weather)
   dam_sites      -- combined metadata for centrales + stations
+  snow_station_readings -- hourly snow depth and water content at the snow
+                    stations that drain to the Ottawa (SNOW_STATIONS)
 
 Filtered to the Ottawa basin window (lat 45-48, lon -80 to -74) so we don't
 ingest the entire Quebec hydro fleet. Adjust BBOX env vars to widen scope.
@@ -58,6 +60,35 @@ LAT_MIN = float(os.environ.get('HQ_LAT_MIN', '45.0'))
 LAT_MAX = float(os.environ.get('HQ_LAT_MAX', '48.0'))
 LON_MIN = float(os.environ.get('HQ_LON_MIN', '-80.0'))
 LON_MAX = float(os.environ.get('HQ_LON_MAX', '-74.0'))
+
+# Hydro-Québec's automatic snow stations that drain to the Ottawa River, checked
+# against the delineated watershed above Carillon (2026-12-16). The bounding box
+# alone would let in Saint-Maurice and James Bay stations. Every one reports
+# depth; those marked W also report snow water equivalent from a gamma sensor.
+# The code in brackets is the station's name in CanSWE (region 'HQ-<code>').
+SNOW_STATIONS = {
+    '1-6688':  'Rapide Sept (CMRS) W',
+    '1-7282':  'Réservoir Dozois (CMDW) W',
+    '1-15311': 'Grand Lac Victoria (CM3N) W',
+    '1-12314': 'Grand Lac Victoria (CMIR)',
+    '1-15749': 'Lac-Hénault (CM6A) W',
+    '1-2942':  'Barrière Barrage amont (CMBA)',
+    '1-14655': 'Chouart (CM3W) W',
+    '1-15533': 'Parent HQ (CM1K) W',
+    '1-14651': 'Wapus (CM3Q) W',
+    '1-15711': 'Dépôt Venne (P9) (CM2Y) W',
+    '1-15688': 'Lac Sapin (CM5X) W',
+    '1-14325': 'Lac de la Roche (CMFZ)',
+    '1-14543': 'Barrage Mercier (CM3L) W',
+    '1-7724':  'Réservoir Baskatong (CMKG)',
+    '1-12293': 'Lac Gabrielle (CMFY)',
+    '1-15712': 'Maniwaki (CM3K) W',
+    '1-14652': 'Paugan (CM3X) W',
+}
+SNOW_SERIES = {
+    'Épaisseur de neige': 'depth_cm',
+    'Équivalent en eau de la neige': 'swe_mm',
+}
 
 POST_BATCH = int(os.environ.get('HQ_POST_BATCH', '2000'))
 
@@ -403,6 +434,46 @@ def ingest_stations(payload):
     post_rows('dam_levels', level_rows)
 
 
+def snow_rows(payload):
+    """One row per (station, hour) with depth and water content, as published.
+    Sensor faults are kept here and screened in the snow_station_daily view, so
+    the screening can change without losing data: the feed only holds ~10 days."""
+    rows = {}
+    for s in payload.get('Station', []):
+        sid = s.get('identifiant')
+        if sid not in SNOW_STATIONS:
+            continue
+        for c in s.get('Composition', []):
+            column = SNOW_SERIES.get(c.get('type_point_donnee'))
+            if column is None:
+                continue
+            for ts, val in (c.get('Donnees') or {}).items():
+                v = _numeric(val)
+                if v is None:
+                    continue
+                t = normalize_ts(ts)
+                row = rows.setdefault((sid, t), {
+                    'time': t, 'station_id': sid, 'depth_cm': None, 'swe_mm': None})
+                if row[column] is None:  # keep the first series if HQ repeats one
+                    row[column] = v
+    return list(rows.values())
+
+
+def ingest_snow(payload):
+    rows = snow_rows(payload)
+    missing = sorted(set(SNOW_STATIONS) - {r['station_id'] for r in rows})
+    print(f'snow: {len(rows)} rows from {len(SNOW_STATIONS) - len(missing)} stations')
+    if missing:
+        print('  no snow readings from: ' + ', '.join(SNOW_STATIONS[m] for m in missing))
+    if not rows:
+        raise RuntimeError('no snow station in the feed (renamed series or stations?)')
+    # latest_snow_stations reads each station's name, and the CanSWE code in it,
+    # from dam_sites, so write these whatever the bounding box is set to.
+    upsert_sites([site_meta_row(s, 'station') for s in payload.get('Station', [])
+                  if s.get('identifiant') in SNOW_STATIONS])
+    post_rows('snow_station_readings', rows)
+
+
 def main():
     started = datetime.now(timezone.utc)
 
@@ -425,6 +496,15 @@ def main():
     except Exception as e:
         print(f'stations ingest failed: {e}', file=sys.stderr)
         raise
+
+    # Snow comes last and never holds up the dam data or its stale-feed alert:
+    # a failure is reported here and fails the run at the very end.
+    snow_error = None
+    try:
+        ingest_snow(sta_payload)
+    except Exception as e:
+        print(f'snow ingest failed: {e}', file=sys.stderr)
+        snow_error = e
 
     age_after = age_hours(db_max_ts('dam_releases'))
     # Titles must be latin-1 (HTTP headers); put icons in Tags, not Title.
@@ -450,6 +530,8 @@ def main():
 
     elapsed = (datetime.now(timezone.utc) - started).total_seconds()
     print(f'HQ ingest complete in {elapsed:.1f}s')
+    if snow_error is not None:
+        sys.exit(1)
 
 
 if __name__ == '__main__':

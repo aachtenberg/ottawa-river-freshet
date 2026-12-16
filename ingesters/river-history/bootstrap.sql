@@ -313,6 +313,88 @@ CREATE TABLE IF NOT EXISTS snow_surveys (
   PRIMARY KEY (station, source, time)
 );
 
+-- Hydro-Québec's automatic snow stations that drain to the Ottawa: hourly depth
+-- (all 17) and snow water equivalent (12 with a gamma sensor), as published by
+-- files/hq-ingest/ingest.py from the same feed as dam_levels. The feed holds
+-- about ten days, so this table is the only record of the current winter until
+-- CanSWE publishes it. station_id joins dam_sites.site_id.
+CREATE TABLE IF NOT EXISTS snow_station_readings (
+  time        timestamptz NOT NULL,
+  station_id  text        NOT NULL,
+  depth_cm    double precision,
+  swe_mm      double precision,
+  PRIMARY KEY (station_id, time)
+);
+
+SELECT create_hypertable('snow_station_readings', 'time', if_not_exists => TRUE);
+
+-- Daily medians (Eastern days), with sensor faults screened out:
+--   * a depth below -5 cm or above 5 m is a fault; a small negative is zero drift
+--   * the gamma sensors cannot see thin snow. Under 5 mm of water beneath 2 cm or
+--     more of snow means "not detected", and up to 25 mm over less is noise.
+--     Both become NULL with swe_check = 'unclear', never a false zero.
+-- swe_check is 'ok', 'unclear', or NULL where no water was reported.
+-- A function rather than only a view so latest_snow_stations can read a few weeks
+-- instead of every winter stored.
+CREATE OR REPLACE FUNCTION snow_station_days(since timestamptz)
+RETURNS TABLE (station_id text, day date, depth_cm double precision,
+               swe_mm double precision, swe_check text)
+LANGUAGE sql STABLE AS $$
+WITH d AS (
+  SELECT
+    r.station_id,
+    (r.time AT TIME ZONE 'America/Toronto')::date AS day,
+    percentile_cont(0.5) WITHIN GROUP (ORDER BY r.depth_cm)
+      FILTER (WHERE r.depth_cm BETWEEN -5 AND 500) AS depth_raw,
+    percentile_cont(0.5) WITHIN GROUP (ORDER BY r.swe_mm)
+      FILTER (WHERE r.swe_mm BETWEEN 0 AND 1500) AS swe_raw
+  FROM snow_station_readings r
+  WHERE r.time >= since
+  GROUP BY 1, 2
+), c AS (
+  SELECT d.station_id, d.day, swe_raw,
+    CASE WHEN depth_raw < 0 THEN 0 ELSE depth_raw END AS depth_cm,
+    COALESCE((swe_raw < 5 AND depth_raw >= 2)
+          OR (swe_raw > 0 AND swe_raw <= 25 AND depth_raw < 2), false) AS unclear
+  FROM d
+)
+SELECT c.station_id, c.day, c.depth_cm,
+  CASE WHEN NOT unclear THEN swe_raw END,
+  CASE WHEN swe_raw IS NULL THEN NULL WHEN unclear THEN 'unclear' ELSE 'ok' END
+FROM c
+$$;
+
+CREATE OR REPLACE VIEW snow_station_daily AS
+SELECT * FROM snow_station_days('-infinity');
+
+-- Each snow station's latest day, its depth a week earlier, and the typical water
+-- content for that calendar day at the same station: the median of its own past
+-- winters in CanSWE, with how many winters that is (4 to 11, so "typical", not a
+-- climate normal). A station silent for 30 days drops out.
+CREATE OR REPLACE VIEW latest_snow_stations AS
+WITH recent AS MATERIALIZED (
+  SELECT * FROM snow_station_days(now() - interval '30 days')
+)
+SELECT
+  l.station_id, s.nom AS name, s.lat, s.lon,
+  l.day, l.depth_cm, l.swe_mm, l.swe_check,
+  w.depth_cm AS depth_week_ago_cm,
+  n.typical_swe_mm, n.n_winters
+FROM (
+  SELECT DISTINCT ON (station_id) * FROM recent ORDER BY station_id, day DESC
+) l
+LEFT JOIN dam_sites s ON s.site_id = l.station_id
+LEFT JOIN recent w ON w.station_id = l.station_id AND w.day = l.day - 7
+LEFT JOIN LATERAL (
+  SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY h.swe_mm) AS typical_swe_mm,
+         count(h.swe_mm)::int AS n_winters
+  FROM swe_daily h
+  WHERE h.source = 'canswe'
+    AND h.region = 'HQ-' || substring(s.nom FROM '\(([A-Z0-9]+)\)$')
+    AND extract(month FROM h.time) = extract(month FROM l.day)
+    AND extract(day   FROM h.time) = extract(day   FROM l.day)
+) n ON true;
+
 -- ORRPB "Average Daily Flows (m3/s)" — main-stem Ottawa River discharge at the
 -- monitored points: Temiscaming, Otto Holden, Des Joachims, Chenaux, Chats
 -- Falls, Britannia, Carillon. Source: daily scrape of

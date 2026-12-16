@@ -181,6 +181,8 @@ data:
       .freeze-lede { font-size: 15px; }
       .freeze-table { min-width: 680px; }
       .snow-grid { grid-template-columns: 1fr; }
+      .snow-station-table { min-width: 540px; }
+      .snow-station-table th:first-child, .snow-station-table td:first-child { width: 150px; white-space: normal; }
       .freeze-table td:first-child, .freeze-table tr:not(.group) th:first-child { padding-right: 4px; }
       .freeze-table .corr-role { display: none; }
       .freeze-table .corr-name { white-space: nowrap; }
@@ -917,8 +919,10 @@ data:
           <div class="chart-wrap"><h3 class="snow-panel-title" data-i18n="snow_south">South of the basin, mm of water</h3><div class="chart-container"><canvas id="snowSouthChart" role="img"></canvas></div></div>
         </div>
       </div>
+      <div class="corr-wrap snow-block" id="snow-stations"></div>
+      <p class="corr-foot" data-i18n="snow_station_foot">Hydro-Québec snow stations.</p>
       <div class="corr-wrap snow-block" id="snow-surveys"></div>
-      <p class="corr-foot" data-i18n="snow_survey_foot">Model figures may be low.</p>
+      <p class="corr-foot" data-i18n="snow_survey_foot">North Bay-Mattawa Conservation Authority surveys.</p>
       <div class="corr-wrap snow-block" id="snow-areas"></div>
       <p class="corr-foot" data-i18n="snow_foot">Sources.</p>
     </section>
@@ -1272,8 +1276,10 @@ data:
                         fr: '<span><i class="now"></i>Cet hiver</span><span><i class="median"></i>Normale (médiane 1991–2020)</span><span><i class="band"></i>Plage habituelle (moitié centrale des années)</span><span><i class="flood"></i>Années de crue 2017, 2019, 2023</span>' },
       snow_north:     { en: 'North of the basin, mm of water', fr: 'Nord du bassin, mm d\'eau' },
       snow_south:     { en: 'South of the basin, mm of water', fr: 'Sud du bassin, mm d\'eau' },
-      snow_survey_foot: { en: '<strong>Model figures may be low.</strong> Crews measured 12 to 16 mm at these three sites on 15 December 2026; the next morning the model showed 1 to 9 mm. Surveys are by the <a href="https://nbmca.ca/watershed-management/snow-survey/" target="_blank">North Bay-Mattawa Conservation Authority</a>, about twice a month, and its rating compares each site with its own past surveys. The model point for North Bay is approximate.',
-                        fr: '<strong>Les valeurs du modèle peuvent être trop basses.</strong> Les équipes ont mesuré de 12 à 16 mm à ces trois sites le 15 décembre 2026; le lendemain matin, le modèle indiquait de 1 à 9 mm. Les relevés sont faits par la <a href="https://nbmca.ca/watershed-management/snow-survey/" target="_blank">North Bay-Mattawa Conservation Authority</a>, environ deux fois par mois, et sa cote compare chaque site à ses propres relevés passés. Le point du modèle pour North Bay est approximatif.' },
+      snow_station_foot: { en: 'Automatic stations, read daily. A dash under Water means there is no water sensor, or the snow is too thin for it to read; go by depth. Typical water is for the same date: the median of that station\'s own past 5 to 10 winters. Source: <a href="https://www.hydroquebec.com/production/debits-niveaux-eau.html" target="_blank">Hydro-Québec open data</a>, CC BY-NC 4.0.',
+                        fr: 'Stations automatiques, lues chaque jour. Un tiret sous Eau signifie qu\'il n\'y a pas de capteur d\'eau, ou que la neige est trop mince pour qu\'il la mesure; se fier alors à l\'épaisseur. L\'eau typique vaut pour la même date : médiane de 5 à 10 hivers passés à la même station. Source : <a href="https://www.hydroquebec.com/production/debits-niveaux-eau.html" target="_blank">données ouvertes d\'Hydro-Québec</a>, CC BY-NC 4.0.' },
+      snow_survey_foot: { en: 'Surveys are by the <a href="https://nbmca.ca/watershed-management/snow-survey/" target="_blank">North Bay-Mattawa Conservation Authority</a>, about twice a month, and its rating compares each site with its own past surveys. The model point for North Bay is approximate. <strong>The model can be well off at any one place, in either direction:</strong> in mid-December 2026 it showed 1 to 9 mm at these sites the morning after crews measured 12 to 16, and 17 mm at Wapus, where the sensors found no snow.',
+                        fr: 'Les relevés sont faits par la <a href="https://nbmca.ca/watershed-management/snow-survey/" target="_blank">North Bay-Mattawa Conservation Authority</a>, environ deux fois par mois, et sa cote compare chaque site à ses propres relevés passés. Le point du modèle pour North Bay est approximatif. <strong>À un endroit donné, le modèle peut se tromper nettement, dans un sens comme dans l\'autre :</strong> à la mi-décembre 2026, il indiquait de 1 à 9 mm à ces sites le lendemain d\'un relevé de 12 à 16 mm, et 17 mm à Wapus, où les capteurs ne trouvaient pas de neige.' },
       snow_foot:      { en: 'Season curves: Copernicus ERA5-Land, about a week behind, averaged over a box around the basin and split at 46.7° N, near Témiscaming. Model by area: Environment Canada CaLDAS, updated daily.',
                         fr: 'Courbes saisonnières : Copernicus ERA5-Land, avec environ une semaine de retard, en moyenne sur un rectangle entourant le bassin, divisé à 46,7° N, près de Témiscaming. Modèle par secteur : CaLDAS d\'Environnement Canada, mis à jour chaque jour.' },
       corr_live:      { en: 'Live gauges',   fr: 'Jauges en direct' },
@@ -1693,11 +1699,13 @@ data:
     }
 
     // ---- Snowpack (Overview, November to May) ----
-    // Three kinds of evidence, never mixed in one number:
+    // Four kinds of evidence, never mixed in one number:
     //   * ERA5-Land (model): means north and south of 46.7° N over a box around the
     //     basin, with a record long enough for "normal for the date" (swe_normals,
     //     1991-2020) and for the flood years. About a week behind.
     //   * CaLDAS (model): today's value at named points.
+    //   * Snow stations (measured): Hydro-Québec's automatic sensors in the northern
+    //     headwaters, daily, beside what is typical at that same station.
     //   * Snow surveys (measured): NBMCA crews at three courses, twice a month.
     //     CaLDAS is sampled at the same three places, so the two can be compared.
     // SWE is snow water equivalent: the depth of water the snow would melt to.
@@ -1706,16 +1714,30 @@ data:
       'north-half': { canvas: 'snowNorthChart', name: { en: 'North of the basin', fr: 'Nord du bassin' } },
       'south-half': { canvas: 'snowSouthChart', name: { en: 'South of the basin', fr: 'Sud du bassin' } },
     };
+    // Each point is filed under the river it drains to, checked against delineated
+    // watersheds. Val-d'Or is sampled too but drains to James Bay, so it is not here.
     const SNOW_AREAS = [
       { name: { en: 'Upper Ottawa', fr: 'Haut-Outaouais' },
-        points: { parent: 'Parent', 'val-dor': "Val-d'Or", 'rouyn-noranda': 'Rouyn-Noranda', dozois: 'Dozois', 'ville-marie': 'Ville-Marie', temiscaming: 'Témiscaming', mattawa: 'Mattawa' } },
+        points: { 'rouyn-noranda': 'Rouyn-Noranda', dozois: 'Dozois', 'ville-marie': 'Ville-Marie', temiscaming: 'Témiscaming', mattawa: 'Mattawa' } },
       { name: { en: 'Gatineau', fr: 'Gatineau' },
-        points: { baskatong: 'Baskatong', 'sainte-anne-du-lac': 'Sainte-Anne-du-Lac', maniwaki: 'Maniwaki' } },
+        points: { parent: 'Parent', baskatong: 'Baskatong', maniwaki: 'Maniwaki' } },
       { name: { en: 'Lièvre', fr: 'Lièvre' },
-        points: { 'mont-laurier': 'Mont-Laurier', 'lac-du-cerf': 'Lac-du-Cerf' } },
+        points: { 'sainte-anne-du-lac': 'Sainte-Anne-du-Lac', 'mont-laurier': 'Mont-Laurier', 'lac-du-cerf': 'Lac-du-Cerf' } },
       { name: { en: 'Lower Ottawa', fr: 'Bas-Outaouais' },
         points: { petawawa: 'Petawawa', pembroke: 'Pembroke', 'fort-coulonge': 'Fort-Coulonge', ottawa: 'Ottawa' } },
     ];
+    // The northern Hydro-Québec stations worth a row. The database keeps all 17 in the
+    // basin (latest_snow_stations); the rest are further south or duplicate these.
+    const SNOW_STATIONS = [
+      { id: '1-7282',  name: 'Dozois',             area: { en: 'Upper Ottawa', fr: 'Haut-Outaouais' } },
+      { id: '1-15311', name: 'Grand Lac Victoria', area: { en: 'Upper Ottawa', fr: 'Haut-Outaouais' } },
+      { id: '1-6688',  name: 'Rapide-Sept',        area: { en: 'Upper Ottawa', fr: 'Haut-Outaouais' } },
+      { id: '1-2942',  name: 'Cabonga',            area: { en: 'Feeds the Gatineau and the upper Ottawa', fr: 'Alimente la Gatineau et le haut Outaouais' } },
+      { id: '1-14655', name: 'Chouart',            area: { en: 'Upper Gatineau', fr: 'Haute-Gatineau' } },
+      { id: '1-14651', name: 'Wapus',              area: { en: 'Upper Gatineau', fr: 'Haute-Gatineau' } },
+      { id: '1-15711', name: 'Dépôt Venne',        area: { en: 'Upper Gatineau', fr: 'Haute-Gatineau' } },
+    ];
+    const SNOW_TYPICAL_MIN_WINTERS = 5;   // fewer past winters than this is not "typical"
     const SNOW_SURVEY_SITES = [
       { id: 'chisholm',  name: 'Chisholm',  drains: { en: 'Drains to the Ottawa, via the Mattawa', fr: 'Se draine vers l\'Outaouais, par la Mattawa' } },
       { id: 'corbeil',   name: 'Corbeil',   drains: { en: 'Drains to Lake Nipissing', fr: 'Se draine vers le lac Nipissing' } },
@@ -1792,8 +1814,26 @@ data:
       }).filter(Boolean);
     }
 
+    // The northern stations' latest day. A station more than two days behind the
+    // newest one keeps its row but is marked late, so old snow cannot pass for today's.
+    function snowStationRows(stations) {
+      const mine = SNOW_STATIONS.map(site => {
+        const r = (stations || []).find(s => s.station_id === site.id);
+        return r && (r.depth_cm != null || r.swe_mm != null) ? { site, r } : null;
+      }).filter(Boolean);
+      if (!mine.length) return null;
+      const date = mine.reduce((a, x) => (x.r.day > a ? x.r.day : a), mine[0].r.day);
+      return { date, rows: mine.map(({ site, r }) => ({
+        site, date: r.day, late: Date.parse(date) - Date.parse(r.day) > 2 * 86400000,
+        swe_mm: r.swe_mm, depth_cm: r.depth_cm,
+        typical_mm: r.n_winters >= SNOW_TYPICAL_MIN_WINTERS ? r.typical_swe_mm : null,
+        depth_change: r.depth_cm != null && r.depth_week_ago_cm != null ? r.depth_cm - r.depth_week_ago_cm : null,
+      })) };
+    }
+
     const SNOW_TTL_MS = 60 * 60 * 1000;   // every feed here is daily at most
-    let snowCache = null;                 // { season, at, era5, normals, points, surveys, model }
+    let snowCache = null;                 // { season, at } and one entry per SNOW_FEEDS
+    const SNOW_FEEDS = ['era5', 'normals', 'points', 'surveys', 'model', 'stations'];
     const snowCharts = {};
 
     async function fetchSnow(season) {
@@ -1804,14 +1844,15 @@ data:
       const years = [...new Set([...SNOW_FLOOD_YEARS, season.year])];
       const lately = new Date(Date.now() - 10 * 86400000).toISOString().slice(0, 10);
       const sites = SNOW_SURVEY_SITES.map(s => s.id).join(',');
-      const [era5, normals, points, surveys, model] = await Promise.all([
+      const [era5, normals, points, surveys, model, stations] = await Promise.all([
         get(`swe_daily?source=eq.era5land&region=in.(${Object.keys(SNOW_REGIONS).join(',')})&or=(${years.map(span).join(',')})&select=time,region,swe_mm&order=time.asc`, 'season'),
         get('swe_normals?select=region,month,day,p25_mm,median_mm,p75_mm', 'normals'),
         get(`swe_daily?source=eq.caldas-nsrps&time=gte.${lately}&select=time,region,swe_mm&order=time.asc`, 'points'),
         get(`snow_surveys?time=gte.${season.start}&select=time,station,depth_cm,swe_mm,swe_status&order=time.asc`, 'surveys'),
         get(`swe_daily?source=eq.caldas-nsrps&region=in.(${sites})&time=gte.${season.start}&select=time,region,swe_mm&order=time.asc`, 'model at courses'),
+        get(`latest_snow_stations?station_id=in.(${SNOW_STATIONS.map(s => s.id).join(',')})&select=station_id,day,depth_cm,swe_mm,depth_week_ago_cm,typical_swe_mm,n_winters`, 'stations'),
       ]);
-      return { season, at: Date.now(), era5, normals, points, surveys, model };
+      return { season, at: Date.now(), era5, normals, points, surveys, model, stations };
     }
 
     async function renderSnow() {
@@ -1824,10 +1865,10 @@ data:
         const next = await fetchSnow(season);
         // A feed that fails keeps its last good rows; they carry their own dates.
         if (snowCache && snowCache.season.year === season.year) {
-          for (const k of ['era5', 'normals', 'points', 'surveys', 'model']) next[k] = next[k] || snowCache[k];
+          for (const k of SNOW_FEEDS) next[k] = next[k] || snowCache[k];
         }
         // Retry at the next refresh, not in an hour, while anything is missing.
-        if (['era5', 'normals', 'points', 'surveys', 'model'].some(k => !next[k])) next.at = 0;
+        if (SNOW_FEEDS.some(k => !next[k])) next.at = 0;
         snowCache = next;
       }
       paintSnow();
@@ -1835,7 +1876,7 @@ data:
 
     function paintSnow() {
       if (!snowCache) return;
-      const { season, era5, normals, points, surveys, model } = snowCache;
+      const { season, era5, normals, points, surveys, model, stations } = snowCache;
       const el = id => document.getElementById(id);
       const months = MONTHS_SHORT[pageLang] || MONTHS_SHORT.en;
       const day = iso => `${Number(iso.slice(8, 10))} ${months[Number(iso.slice(5, 7)) - 1]}`;
@@ -1856,11 +1897,29 @@ data:
       el('snow-charts').hidden = !(north && south);
       if (north && south) renderSnowCharts();
 
+      const auto = snowStationRows(stations);
+      el('snow-stations').innerHTML = auto ? `<table class="corr-table snow-table snow-station-table">
+        <thead><tr>
+          <th scope="col">${enfr(`Measured in the north, ${day(auto.date)}`, `Mesuré dans le nord, ${day(auto.date)}`)}</th>
+          <th scope="col" class="num">${enfr('Water, mm', 'Eau, mm')}</th>
+          <th scope="col" class="num">${enfr('Depth, cm', 'Épaisseur, cm')}</th>
+          <th scope="col" class="num">${enfr('Typical water, mm', 'Eau typique, mm')}</th>
+          <th scope="col" class="num">${enfr('Depth, 7-day change', 'Épaisseur, variation 7 jours')}</th>
+        </tr></thead>
+        <tbody>${auto.rows.map(s => `<tr>
+          <td><span class="corr-name" style="cursor:default">${s.site.name}</span><span class="corr-role">${s.site.area[pageLang] || s.site.area.en}${s.late ? ` · ${enfr(`last reading ${day(s.date)}`, `dernière lecture le ${day(s.date)}`)}` : ''}</span></td>
+          <td class="num"><strong>${s.swe_mm == null ? '—' : mm(s.swe_mm)}</strong></td>
+          <td class="num">${s.depth_cm == null ? '—' : mm(s.depth_cm)}</td>
+          <td class="num">${s.typical_mm == null ? '—' : mm(s.typical_mm)}</td>
+          <td class="num">${s.depth_change == null ? '—' : `${changeArrow(s.depth_change)} ${signedCm(s.depth_change)}`}</td>
+        </tr>`).join('')}</tbody></table>`
+        : `<p class="corr-msg" style="padding: 14px 16px;">${enfr('The northern snow stations are unavailable right now.', 'Les stations de neige du nord sont indisponibles pour le moment.')}</p>`;
+
       const courses = snowSurveyRows(surveys, model);
       const surveyBox = el('snow-surveys');
       surveyBox.innerHTML = courses.length ? `<table class="corr-table snow-table">
         <thead><tr>
-          <th scope="col">${enfr('Measured by crews', 'Mesuré sur le terrain')}</th>
+          <th scope="col">${enfr('Measured near North Bay', 'Mesuré près de North Bay')}</th>
           <th scope="col" class="num">${enfr('Water, mm', 'Eau, mm')}</th>
           <th scope="col" class="num">${enfr('Depth, cm', 'Épaisseur, cm')}</th>
           <th scope="col">${enfr('Surveyed', 'Relevé')}</th>

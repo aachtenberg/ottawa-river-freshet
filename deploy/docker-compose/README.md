@@ -66,7 +66,8 @@ idempotent, so this is safe to repeat. Tables added since the first public
 release that a sidecar will 404 against until you do: `swe_daily`,
 `swe_locations` and `latest_swe_daily` (for `cron-swe-caldas`),
 `snow_surveys` (for `cron-snow-surveys`), `swe_normals` (for the Snowpack
-section; empty without ERA5-Land history), and
+section; empty without ERA5-Land history), `snow_station_readings` (for
+`cron-hq`), and
 `orrpb_station_history`, `orrpb_station_limits`, `reservoir_capacity` and the
 `reservoir_storage_proxy` views (for `cron-orrpb-station-history` and the
 Reservoirs tab's storage chart).

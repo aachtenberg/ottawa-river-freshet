@@ -100,7 +100,7 @@ plain-Kubernetes deployment example.
 | **Live ingesters** | |
 | [`ingesters/river-history/`](ingesters/river-history/) | Hourly Vigilance + KiWIS ingest → TimescaleDB; reanalysis weather from open-meteo. |
 | [`ingesters/reservoir-ingest/`](ingesters/reservoir-ingest/) | Daily ORRPB reservoir scrape (stdlib only). |
-| [`ingesters/hq-ingest/`](ingesters/hq-ingest/) | Hourly Hydro-Québec open-data ingest (centrales releases + station levels). |
+| [`ingesters/hq-ingest/`](ingesters/hq-ingest/) | Hourly Hydro-Québec open-data ingest (centrales releases, station levels, snow stations). |
 | [`ingesters/wsc-ingest/`](ingesters/wsc-ingest/) | Hourly Water Survey Canada realtime ingest. |
 | [`ingesters/eccc-ingest/`](ingesters/eccc-ingest/) | ECCC daily climate ingest (precipitation, temperature). |
 | [`ingesters/orrpb-river-ingest/`](ingesters/orrpb-river-ingest/) | Daily ORRPB main-stem average daily flows + levels, Temiscaming to Carillon (the OPG dams the HQ feed lacks). Feeds the Flow tab. |

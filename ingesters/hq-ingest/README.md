@@ -20,6 +20,11 @@ Stdlib-only — no `pip install` required at runtime, just Python 3.10+.
    Q-vs-H rating curves are included — these are pure level series.) Writes to:
    - `dam_levels` — hourly level by `station_id`.
    - `dam_sites` — same metadata table, with `kind='station'`.
+   - `snow_station_readings` — hourly snow depth, and snow water equivalent where
+     there is a gamma sensor, at the 17 automatic snow stations that drain to the
+     Ottawa (`SNOW_STATIONS` in the script; the bounding box does not apply).
+     Stored as published. A snow failure never blocks the dam data, but it does
+     fail the run at the end.
 
 Each pull contains roughly 10 days of hourly history (~245 readings per series),
 which keeps inserts cheap and lets the cron tolerate missed runs.
@@ -36,6 +41,12 @@ created idempotently:
 - `dam_levels` (hypertable)
 - `dam_sites` (regular table — used for upserts via merge-duplicates)
 - `latest_dam_releases`, `latest_dam_levels` (views)
+- `snow_station_readings` (hypertable), `snow_station_daily` (daily medians with
+  sensor faults screened out) and `latest_snow_stations` (latest day beside the
+  typical water content from CanSWE; that column is empty without a CanSWE load)
+
+If you are upgrading, re-apply `bootstrap.sql` first: without the snow table the
+run stores the dam data and then exits 1.
 
 ## Geographic filter
 

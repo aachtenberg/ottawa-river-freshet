@@ -41,20 +41,22 @@ USER_AGENT = "homelab-freshet-swe-ingest/1 (+https://github.com/aachtenberg/otta
 # region slug, display name, sub-basin slug, lat, lon.
 # Sub-basins: upper-ottawa (Témiscaming reach + Quebec headwaters / Cabonga-
 # Dozois), gatineau, lievre, lower-mainstem (Pembroke down to Ottawa, incl.
-# Petawawa / Coulonge / Bonnechère drainage on either bank).
+# Petawawa / Coulonge / Bonnechère drainage on either bank). Checked against
+# delineated watersheds on 2026-12-16: Val-d'Or lies just over the divide, in
+# James Bay drainage, and is kept only for its long climate record.
 POINTS = [
     # --- upper Ottawa main stem & northern headwaters (the dominant freshet feeder) ---
     ("temiscaming",        "Témiscaming, QC",            "upper-ottawa",   46.72, -79.10),
     ("ville-marie",        "Ville-Marie, QC",            "upper-ottawa",   47.33, -79.43),
     ("rouyn-noranda",      "Rouyn-Noranda, QC",          "upper-ottawa",   48.24, -79.02),
-    ("val-dor",            "Val-d'Or, QC",               "upper-ottawa",   48.05, -77.78),
-    ("parent",             "Parent, QC (Cabonga hdw.)",  "upper-ottawa",   47.92, -74.62),
+    ("val-dor",            "Val-d'Or, QC",               "james-bay",      48.05, -77.78),
+    ("parent",             "Parent, QC",                 "gatineau",       47.92, -74.62),
     ("dozois",             "Dozois reservoir area, QC",  "upper-ottawa",   47.50, -77.00),
     ("mattawa",            "Mattawa, ON",                "upper-ottawa",   46.32, -78.70),
     # --- Gatineau River sub-basin ---
     ("maniwaki",           "Maniwaki, QC",               "gatineau",       46.38, -75.97),
     ("baskatong",          "Baskatong reservoir, QC",    "gatineau",       46.80, -75.85),
-    ("sainte-anne-du-lac", "Sainte-Anne-du-Lac, QC",     "gatineau",       46.87, -75.33),
+    ("sainte-anne-du-lac", "Sainte-Anne-du-Lac, QC",     "lievre",         46.87, -75.33),
     # --- Lièvre River sub-basin ---
     ("mont-laurier",       "Mont-Laurier, QC",           "lievre",         46.55, -75.50),
     ("lac-du-cerf",        "Lac-du-Cerf, QC (Lièvre)",   "lievre",         46.45, -75.36),

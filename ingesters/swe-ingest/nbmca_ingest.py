@@ -3,9 +3,10 @@ NBMCA snow-survey ingester (North Bay-Mattawa Conservation Authority).
 
 Field crews measure snow depth and snow water equivalent (SWE) at three snow
 courses, twice a month from mid-November to mid-May (plus extra surveys in
-March and April). Each course is the average of ten cores. This is the only
-current-season ground truth we have: CaLDAS and ERA5-Land are models, and the
-CanSWE archive arrives about a year late.
+March and April). Each course is the average of ten cores. With Hydro-Québec's
+automatic stations (hq-ingest, snow_station_readings) this is the current
+season's ground truth: CaLDAS and ERA5-Land are models, and the CanSWE archive
+arrives about a year late.
 
 Each course has its own page on nbmca.ca with one table per season:
 

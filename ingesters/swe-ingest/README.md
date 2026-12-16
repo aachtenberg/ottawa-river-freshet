@@ -19,9 +19,10 @@ November to May.
 
 Samples the GeoMet WMS layer `CaLDAS-NSRPS_2.5km_SnowWaterEquiv` with
 `GetFeatureInfo` at a fixed list of points: upper Ottawa and the northern
-headwaters (Témiscaming, Ville-Marie, Rouyn-Noranda, Val-d'Or, Parent,
-Dozois, Mattawa), the Gatineau (Maniwaki, Baskatong, Sainte-Anne-du-Lac),
-the Lièvre (Mont-Laurier, Lac-du-Cerf) and the lower main stem (Pembroke,
+headwaters (Témiscaming, Ville-Marie, Rouyn-Noranda, Dozois, Mattawa), the
+Gatineau (Parent, Maniwaki, Baskatong), the Lièvre (Sainte-Anne-du-Lac,
+Mont-Laurier, Lac-du-Cerf), Val-d'Or (just over the divide, in James Bay
+drainage) and the lower main stem (Pembroke,
 Petawawa headwaters, Fort-Coulonge, Ottawa). Points rather than an area
 mean because `python:3.12-alpine` has no GDAL and `GetFeatureInfo` needs
 no dependencies; the points were chosen to match the labels on ORRPB's
@@ -88,8 +89,9 @@ for the season; every run upserts the whole table into `snow_surveys`, with
 NBMCA's own rating as published. Stdlib only. Env: `POSTGREST_URL`,
 `SCRAPE_USER_AGENT`.
 
-This is the only measured snow for the current winter, so it is the check on
-the models: CaLDAS is sampled at the same three places under the same slugs,
+With Hydro-Québec's automatic snow stations
+([`hq-ingest`](../hq-ingest/), `snow_station_readings`), these are the measured
+snow for the current winter, and so a check on the models: CaLDAS is sampled at the same three places under the same slugs,
 and the two join on `station = region` and `time`. Only Chisholm drains to the
 Ottawa; the other two drain to Lake Nipissing.
 
