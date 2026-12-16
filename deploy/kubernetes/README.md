@@ -30,7 +30,7 @@ scripts are inlined into the manifests, so a fresh cluster is one
 | `60-alerter-cron.yaml` | Hourly threshold-crossing alerter CronJob + script ConfigMap |
 | `70-wsc-ingest-cron.yaml` | Hourly WSC realtime CSV ingester (level + discharge) |
 | `80-eccc-ingest-cron.yaml` | Six-hourly ECCC daily-climate bulk-CSV ingester |
-| `85-swe-ingest-cron.yaml` | Daily snow-water-equivalent ingesters → `swe_daily`: CaLDAS-NSRPS (ECCC GeoMet, no auth) + ERA5-Land (Copernicus CDS — needs `CDS_API_KEY` in `10-timescaledb.yaml` and the ERA5-Land licence accepted on the CDS website) |
+| `85-swe-ingest-cron.yaml` | Daily snow ingesters: NBMCA field surveys (no auth) → `snow_surveys`; snow-water-equivalent → `swe_daily`: CaLDAS-NSRPS (ECCC GeoMet, no auth) + ERA5-Land (Copernicus CDS — needs `CDS_API_KEY` in `10-timescaledb.yaml` and the ERA5-Land licence accepted on the CDS website) |
 
 ## First-time apply
 
@@ -81,6 +81,7 @@ kubectl create job -n freshet --from=cronjob/orrpb-station-history orrpb-station
 kubectl create job -n freshet --from=cronjob/wsc-ingest wsc-init
 kubectl create job -n freshet --from=cronjob/eccc-ingest eccc-init
 kubectl create job -n freshet --from=cronjob/swe-caldas-ingest swe-caldas-init
+kubectl create job -n freshet --from=cronjob/nbmca-ingest nbmca-init
 # (the ERA5-Land 1950→present backfill is a separate one-shot — see the comment
 #  block in 85-swe-ingest-cron.yaml)
 ```

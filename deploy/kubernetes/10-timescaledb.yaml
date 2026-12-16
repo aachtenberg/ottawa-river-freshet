@@ -312,6 +312,40 @@ data:
     FROM swe_daily
     ORDER BY region, source, time DESC;
 
+    -- What is normal for the date: 25th / 50th / 75th percentile of ERA5-Land SWE
+    -- over 1991-2020, per region and calendar day. ERA5-Land only, because it is the
+    -- one source with a full record; compare it with ERA5-Land readings, not with
+    -- CaLDAS points or field surveys.
+    CREATE OR REPLACE VIEW swe_normals AS
+    SELECT
+      region,
+      extract(month FROM time)::int AS month,
+      extract(day   FROM time)::int AS day,
+      percentile_cont(0.25) WITHIN GROUP (ORDER BY swe_mm) AS p25_mm,
+      percentile_cont(0.50) WITHIN GROUP (ORDER BY swe_mm) AS median_mm,
+      percentile_cont(0.75) WITHIN GROUP (ORDER BY swe_mm) AS p75_mm,
+      count(swe_mm)::int AS n_years
+    FROM swe_daily
+    WHERE source = 'era5land' AND time >= '1991-01-01' AND time < '2021-01-01'
+    GROUP BY 1, 2, 3;
+
+    -- Field snow surveys: depth and SWE measured by hand at fixed snow courses, about
+    -- twice a month in winter. Separate from swe_daily because a survey also carries a
+    -- depth and the surveyor's own rating against that course's history. station slugs
+    -- match the CaLDAS points in swe_daily / swe_locations, so model and measurement
+    -- join on (station = region, time). A few dozen rows a year, so a plain table.
+    --   'nbmca' -- North Bay-Mattawa Conservation Authority (files/swe-ingest/nbmca_ingest.py)
+    CREATE TABLE IF NOT EXISTS snow_surveys (
+      time          date NOT NULL,
+      station       text NOT NULL,
+      source        text NOT NULL,
+      depth_cm      double precision,
+      swe_mm        double precision,
+      depth_status  text,             -- as published: 'Normal', 'Below Normal', ...
+      swe_status    text,
+      PRIMARY KEY (station, source, time)
+    );
+
     -- ORRPB "Average Daily Flows (m3/s)" — main-stem Ottawa River discharge at the
     -- monitored points: Temiscaming, Otto Holden, Des Joachims, Chenaux, Chats
     -- Falls, Britannia, Carillon. Source: daily scrape of

@@ -1,16 +1,19 @@
-# Snow-water-equivalent ingesters
+# Snow ingesters
 
 Three scripts write the same table, `swe_daily (time, region, source,
 swe_mm, swe_dep_mm)`, one row per region per day, so the snowpack feeding
-a freshet can be compared across sources and years. They are the input to
-the case file's snowpack analyses (the "is the north carrying more than
-the maps showed" question), not to the dashboard.
+a freshet can be compared across sources and years. A fourth,
+`nbmca_ingest.py`, writes field snow surveys to `snow_surveys`. They feed the
+case file's snowpack analyses (the "is the north carrying more than the maps
+showed" question) and the dashboard's Snowpack section, which is shown from
+November to May.
 
 | Script | Source | Cadence | Auth | Regions |
 |---|---|---|---|---|
-| `caldas_ingest.py` | ECCC GeoMet, CaLDAS-NSRPS 2.5 km SWE analysis | daily, forward only | none | 16 named points across the sub-basins (`source='caldas-nsrps'`) |
+| `caldas_ingest.py` | ECCC GeoMet, CaLDAS-NSRPS 2.5 km SWE analysis | daily, forward only | none | 16 named points across the sub-basins, plus the 3 NBMCA snow courses (`source='caldas-nsrps'`) |
 | `era5_ingest.py` | Copernicus ERA5-Land `snow_depth_water_equivalent` | daily, history back to 1950 | CDS token + licence | `basin-total`, `north-half`, `south-half` means (`source='era5land'`) |
 | `canswe_ingest.py` | CanSWE in-situ archive (snow courses, pillows, gamma sensors) | one-shot, when a new release drops | manual download | Ottawa-basin stations (`source='canswe'`) |
+| `nbmca_ingest.py` | North Bay-Mattawa Conservation Authority snow surveys | daily check, surveys about twice a month | none | 3 snow courses, in `snow_surveys` (`source='nbmca'`) |
 
 ## CaLDAS-NSRPS (`caldas_ingest.py`)
 
@@ -75,9 +78,25 @@ private cluster keeps a suspended `swe-canswe-bootstrap` CronJob as the place
 to run it from, and the archive itself is checked in under
 [`data/canswe/`](../../data/canswe/).
 
+## NBMCA snow surveys (`nbmca_ingest.py`)
+
+Crews from the North Bay-Mattawa Conservation Authority measure depth and SWE
+at three snow courses (Chisholm, Corbeil, North Bay), normally on the 1st and
+15th from mid-November to mid-May. Each course has a page on
+[nbmca.ca](https://nbmca.ca/watershed-management/snow-survey/) with one table
+for the season; every run upserts the whole table into `snow_surveys`, with
+NBMCA's own rating as published. Stdlib only. Env: `POSTGREST_URL`,
+`SCRAPE_USER_AGENT`.
+
+This is the only measured snow for the current winter, so it is the check on
+the models: CaLDAS is sampled at the same three places under the same slugs,
+and the two join on `station = region` and `time`. Only Chisholm drains to the
+Ottawa; the other two drain to Lake Nipissing.
+
 ## Schema
 
-`swe_daily`, `swe_locations` and the `latest_swe_daily` view are in
+`swe_daily`, `swe_locations`, `snow_surveys`, the `latest_swe_daily` view and
+`swe_normals` (ERA5-Land 1991-2020 quartiles per region and calendar day) are in
 [`ingesters/river-history/bootstrap.sql`](../river-history/bootstrap.sql).
 CanSWE's `snw` is kg m⁻², which is mm of SWE 1:1; ERA5-Land's variable is
 metres of water equivalent and is converted to mm on write.

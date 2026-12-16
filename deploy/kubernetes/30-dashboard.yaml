@@ -160,12 +160,27 @@ data:
     .freeze-table td.night span { display: inline-block; min-width: 46px; padding: 3px 6px; border-radius: 6px; font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
     .freeze-table td.night.freeze span { background: var(--water); color: var(--text); font-weight: 700; }
     .freeze-table .has-note { cursor: help; border-bottom: 1px dotted var(--text-faint); }
+    #snow-tracker .corr-foot a { color: inherit; }
+    .snow-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 10px; font-size: 13px; color: var(--text-muted); }
+    .snow-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .snow-legend i { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid var(--blue); }
+    .snow-legend i.median { border-top: 2px dashed var(--text-muted); }
+    .snow-legend i.flood { border-top: 1.5px solid var(--grid-zero); }
+    .snow-legend i.band { height: 10px; border: 1px solid var(--border); background: var(--track); }
+    .snow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .snow-grid > * { min-width: 0; }
+    .snow-panel-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .snow-block { margin-top: 16px; }
+    .snow-table { min-width: 640px; }
+    .snow-table td { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .snow-table th.num, .snow-table td.num { text-align: right; white-space: nowrap; }
 
 
     .station-id { font-size: 0.78em; font-weight: 500; color: var(--text-faint); vertical-align: sub; margin-left: 3px; font-variant-numeric: tabular-nums; letter-spacing: 0.3px; }
     @media (max-width: 600px) {
       .freeze-lede { font-size: 15px; }
       .freeze-table { min-width: 680px; }
+      .snow-grid { grid-template-columns: 1fr; }
       .freeze-table td:first-child, .freeze-table tr:not(.group) th:first-child { padding-right: 4px; }
       .freeze-table .corr-role { display: none; }
       .freeze-table .corr-name { white-space: nowrap; }
@@ -891,6 +906,23 @@ data:
       <p class="corr-foot" id="thresh-foot"></p>
     </section>
 
+    <section class="freeze-tracker" id="snow-tracker" aria-labelledby="snow-h" hidden>
+      <h2 class="section-title" id="snow-h" data-i18n="snow_h">Snowpack</h2>
+      <p class="section-subtitle" data-i18n="snow_sub">How much water is waiting in the snow, the raw material of the spring freshet. All figures are the depth of water the snow would melt to.</p>
+      <p id="snow-lede" class="freeze-lede skeleton">Loading snowpack…</p>
+      <div id="snow-charts" hidden>
+        <p class="snow-legend" data-i18n="snow_legend"><span><i class="now"></i>This winter</span><span><i class="median"></i>Normal (1991–2020 median)</span><span><i class="band"></i>Usual range (middle half of years)</span><span><i class="flood"></i>Flood years 2017, 2019, 2023</span></p>
+        <div class="snow-grid">
+          <div class="chart-wrap"><h3 class="snow-panel-title" data-i18n="snow_north">North of the basin, mm of water</h3><div class="chart-container"><canvas id="snowNorthChart" role="img"></canvas></div></div>
+          <div class="chart-wrap"><h3 class="snow-panel-title" data-i18n="snow_south">South of the basin, mm of water</h3><div class="chart-container"><canvas id="snowSouthChart" role="img"></canvas></div></div>
+        </div>
+      </div>
+      <div class="corr-wrap snow-block" id="snow-surveys"></div>
+      <p class="corr-foot" data-i18n="snow_survey_foot">Model figures may be low.</p>
+      <div class="corr-wrap snow-block" id="snow-areas"></div>
+      <p class="corr-foot" data-i18n="snow_foot">Sources.</p>
+    </section>
+
     <section class="freeze-tracker" aria-labelledby="freeze-h">
       <h2 class="section-title" id="freeze-h" data-i18n="freeze_h">Basin freeze &amp; precipitation outlook</h2>
       <p class="section-subtitle" data-i18n="freeze_sub">Overnight lows + 48 h precipitation across the basin. The freeze-night counter uses upstream stations only (snowmelt signal); downstream rows are local forecast for visitors watching the lower-corridor gauges.</p>
@@ -1233,6 +1265,17 @@ data:
       freeze_h:       { en: 'Basin freeze & precipitation outlook', fr: 'Aperçu du gel et précipitations dans le bassin' },
       freeze_sub:     { en: 'Overnight lows + 48 h precipitation across the basin. The freeze-night counter uses upstream stations only (snowmelt signal); downstream rows are local forecast for visitors watching the lower-corridor gauges.',
                         fr: 'Minimums nocturnes + précipitations sur 48 h dans le bassin. Le compteur de nuits de gel n\'utilise que les stations en amont (signal de fonte); les stations en aval sont des prévisions locales pour les visiteurs surveillant les jauges du corridor inférieur.' },
+      snow_h:         { en: 'Snowpack', fr: 'Couverture de neige' },
+      snow_sub:       { en: 'How much water is waiting in the snow, the raw material of the spring freshet. All figures are the depth of water the snow would melt to.',
+                        fr: 'La quantité d\'eau en réserve dans la neige, matière première de la crue printanière. Toutes les valeurs sont la hauteur d\'eau que donnerait la fonte de la neige.' },
+      snow_legend:    { en: '<span><i class="now"></i>This winter</span><span><i class="median"></i>Normal (1991–2020 median)</span><span><i class="band"></i>Usual range (middle half of years)</span><span><i class="flood"></i>Flood years 2017, 2019, 2023</span>',
+                        fr: '<span><i class="now"></i>Cet hiver</span><span><i class="median"></i>Normale (médiane 1991–2020)</span><span><i class="band"></i>Plage habituelle (moitié centrale des années)</span><span><i class="flood"></i>Années de crue 2017, 2019, 2023</span>' },
+      snow_north:     { en: 'North of the basin, mm of water', fr: 'Nord du bassin, mm d\'eau' },
+      snow_south:     { en: 'South of the basin, mm of water', fr: 'Sud du bassin, mm d\'eau' },
+      snow_survey_foot: { en: '<strong>Model figures may be low.</strong> Crews measured 12 to 16 mm at these three sites on 15 December 2026; the next morning the model showed 1 to 9 mm. Surveys are by the <a href="https://nbmca.ca/watershed-management/snow-survey/" target="_blank">North Bay-Mattawa Conservation Authority</a>, about twice a month, and its rating compares each site with its own past surveys. The model point for North Bay is approximate.',
+                        fr: '<strong>Les valeurs du modèle peuvent être trop basses.</strong> Les équipes ont mesuré de 12 à 16 mm à ces trois sites le 15 décembre 2026; le lendemain matin, le modèle indiquait de 1 à 9 mm. Les relevés sont faits par la <a href="https://nbmca.ca/watershed-management/snow-survey/" target="_blank">North Bay-Mattawa Conservation Authority</a>, environ deux fois par mois, et sa cote compare chaque site à ses propres relevés passés. Le point du modèle pour North Bay est approximatif.' },
+      snow_foot:      { en: 'Season curves: Copernicus ERA5-Land, about a week behind, averaged over a box around the basin and split at 46.7° N, near Témiscaming. Model by area: Environment Canada CaLDAS, updated daily.',
+                        fr: 'Courbes saisonnières : Copernicus ERA5-Land, avec environ une semaine de retard, en moyenne sur un rectangle entourant le bassin, divisé à 46,7° N, près de Témiscaming. Modèle par secteur : CaLDAS d\'Environnement Canada, mis à jour chaque jour.' },
       corr_live:      { en: 'Live gauges',   fr: 'Jauges en direct' },
       corr_orrpb_btn: { en: 'ORRPB 24:00 h', fr: 'CPRBO 24 h 00' },
       ops_all:        { en: 'Hydro-Québec generating stations', fr: 'Centrales d\'Hydro-Québec' },
@@ -1283,6 +1326,7 @@ data:
       if (lastData && typeof renderCorridor === 'function') renderCorridor();
       // Tables built in JS carry their own bilingual text; repaint the visible ones.
       if (typeof lastWeatherCache !== 'undefined' && lastWeatherCache) renderFreezePanel(lastWeatherCache);
+      if (typeof paintSnow === 'function') paintSnow();
       if (typeof paintThresholds === 'function') paintThresholds();
       if (document.querySelector('.tab-panel[data-tab="flow"].active') && typeof flowTabState !== 'undefined' && flowTabState.data) {
         renderFlowSmallMultiples(flowTabState.data); renderFlowHovmoller(flowTabState.data);
@@ -1346,7 +1390,8 @@ data:
       if (lastData) {
         if (typeof renderHeroCharts === 'function') renderHeroCharts();
       }
-      // The Reservoirs-tab storage chart keeps its own cache (not part of lastData).
+      // The snowpack and Reservoirs-tab storage charts keep their own caches (not part of lastData).
+      if (typeof paintSnow === 'function') paintSnow();
       if (typeof renderStorageProxyChart === 'function' && typeof storageProxyCache !== 'undefined' && storageProxyCache) renderStorageProxyChart();
     }
     // Apply persisted theme on load (must happen before paint to avoid flash).
@@ -1645,6 +1690,285 @@ data:
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>`;
+    }
+
+    // ---- Snowpack (Overview, November to May) ----
+    // Three kinds of evidence, never mixed in one number:
+    //   * ERA5-Land (model): means north and south of 46.7° N over a box around the
+    //     basin, with a record long enough for "normal for the date" (swe_normals,
+    //     1991-2020) and for the flood years. About a week behind.
+    //   * CaLDAS (model): today's value at named points.
+    //   * Snow surveys (measured): NBMCA crews at three courses, twice a month.
+    //     CaLDAS is sampled at the same three places, so the two can be compared.
+    // SWE is snow water equivalent: the depth of water the snow would melt to.
+    const SNOW_FLOOD_YEARS = [2017, 2019, 2023];
+    const SNOW_REGIONS = {
+      'north-half': { canvas: 'snowNorthChart', name: { en: 'North of the basin', fr: 'Nord du bassin' } },
+      'south-half': { canvas: 'snowSouthChart', name: { en: 'South of the basin', fr: 'Sud du bassin' } },
+    };
+    const SNOW_AREAS = [
+      { name: { en: 'Upper Ottawa', fr: 'Haut-Outaouais' },
+        points: { parent: 'Parent', 'val-dor': "Val-d'Or", 'rouyn-noranda': 'Rouyn-Noranda', dozois: 'Dozois', 'ville-marie': 'Ville-Marie', temiscaming: 'Témiscaming', mattawa: 'Mattawa' } },
+      { name: { en: 'Gatineau', fr: 'Gatineau' },
+        points: { baskatong: 'Baskatong', 'sainte-anne-du-lac': 'Sainte-Anne-du-Lac', maniwaki: 'Maniwaki' } },
+      { name: { en: 'Lièvre', fr: 'Lièvre' },
+        points: { 'mont-laurier': 'Mont-Laurier', 'lac-du-cerf': 'Lac-du-Cerf' } },
+      { name: { en: 'Lower Ottawa', fr: 'Bas-Outaouais' },
+        points: { petawawa: 'Petawawa', pembroke: 'Pembroke', 'fort-coulonge': 'Fort-Coulonge', ottawa: 'Ottawa' } },
+    ];
+    const SNOW_SURVEY_SITES = [
+      { id: 'chisholm',  name: 'Chisholm',  drains: { en: 'Drains to the Ottawa, via the Mattawa', fr: 'Se draine vers l\'Outaouais, par la Mattawa' } },
+      { id: 'corbeil',   name: 'Corbeil',   drains: { en: 'Drains to Lake Nipissing', fr: 'Se draine vers le lac Nipissing' } },
+      { id: 'north-bay', name: 'North Bay', drains: { en: 'Drains to Lake Nipissing', fr: 'Se draine vers le lac Nipissing' } },
+    ];
+    // NBMCA's published ratings. Anything else is shown as a dash, not injected.
+    const SNOW_RATINGS = {
+      'below historic minimum': { en: 'Below record low',  fr: 'Sous le minimum historique' },
+      'well below normal':      { en: 'Well below normal', fr: 'Très inférieur à la normale' },
+      'below normal':           { en: 'Below normal',      fr: 'Inférieur à la normale' },
+      'normal':                 { en: 'Normal',            fr: 'Normal' },
+      'above normal':           { en: 'Above normal',      fr: 'Supérieur à la normale' },
+      'well above normal':      { en: 'Well above normal', fr: 'Très supérieur à la normale' },
+      'above historic maximum': { en: 'Above record high', fr: 'Au-dessus du maximum historique' },
+    };
+
+    // The snow season runs 1 November to 31 May. Off season the section is hidden
+    // and nothing is fetched. `year` is the spring it leads to.
+    function snowSeason(now) {
+      const m = now.getUTCMonth(), y = now.getUTCFullYear();
+      if (m >= 5 && m <= 9) return null;
+      const year = m >= 10 ? y + 1 : y;
+      return { year, start: `${year - 1}-11-01`, end: `${year}-05-31` };
+    }
+    // 'MM-DD' for every day of the season. 29 February only when that spring has one.
+    function snowDays(season) {
+      const out = [];
+      for (let t = Date.parse(season.start); t <= Date.parse(season.end); t += 86400000) out.push(new Date(t).toISOString().slice(5, 10));
+      return out;
+    }
+    const snowMonthDay = r => `${String(r.month).padStart(2, '0')}-${String(r.day).padStart(2, '0')}`;
+
+    // Latest ERA5-Land reading for a region against normal for that calendar day.
+    // No percentage while normal is under 5 mm: a ratio of two traces means nothing.
+    function snowHeadline(rows, normals, region, season) {
+      const mine = (rows || []).filter(r => r.region === region && r.swe_mm != null && r.time >= season.start && r.time <= season.end);
+      if (!mine.length) return null;
+      const last = mine.reduce((a, r) => (r.time > a.time ? r : a));
+      const n = (normals || []).find(r => r.region === region && snowMonthDay(r) === last.time.slice(5));
+      const median = n && n.median_mm != null ? n.median_mm : null;
+      return { date: last.time, mm: last.swe_mm, median, pct: median != null && median >= 5 ? Math.round((last.swe_mm / median) * 100) : null };
+    }
+
+    // Each area's latest CaLDAS points: spread, mean, and change over seven days.
+    // The change uses only points present on both days, so a point that failed to
+    // load cannot pass for snowfall or melt.
+    function snowAreaRows(points) {
+      const rows = (points || []).filter(r => r.swe_mm != null);
+      if (!rows.length) return null;
+      const date = rows.reduce((a, r) => (r.time > a ? r.time : a), rows[0].time);
+      const before = new Date(Date.parse(date) - 7 * 86400000).toISOString().slice(0, 10);
+      const at = day => Object.fromEntries(rows.filter(r => r.time === day).map(r => [r.region, r.swe_mm]));
+      const now = at(date), then = at(before);
+      const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+      const areas = SNOW_AREAS.map(area => {
+        const ids = Object.keys(area.points).filter(id => now[id] != null);
+        if (!ids.length) return null;
+        const vals = ids.map(id => now[id]);
+        const both = ids.filter(id => then[id] != null);
+        return { area, min: Math.min(...vals), max: Math.max(...vals), mean: mean(vals),
+                 change: both.length ? mean(both.map(id => now[id] - then[id])) : null };
+      }).filter(Boolean);
+      return areas.length ? { date, areas } : null;
+    }
+
+    // Latest survey at each course, with the model's value there on the same day.
+    function snowSurveyRows(surveys, model) {
+      return SNOW_SURVEY_SITES.map(site => {
+        const mine = (surveys || []).filter(r => r.station === site.id);
+        if (!mine.length) return null;
+        const s = mine.reduce((a, r) => (r.time > a.time ? r : a));
+        const m = (model || []).find(r => r.region === site.id && r.time === s.time);
+        return { site, date: s.time, depth_cm: s.depth_cm, swe_mm: s.swe_mm, rating: s.swe_status, model_mm: m && m.swe_mm != null ? m.swe_mm : null };
+      }).filter(Boolean);
+    }
+
+    const SNOW_TTL_MS = 60 * 60 * 1000;   // every feed here is daily at most
+    let snowCache = null;                 // { season, at, era5, normals, points, surveys, model }
+    const snowCharts = {};
+
+    async function fetchSnow(season) {
+      const get = (path, label) => fetch(`/history/${path}`, { cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+        .catch(e => { console.warn(`snow ${label}: ${e.message}`); return null; });
+      const span = y => `and(time.gte.${y - 1}-11-01,time.lte.${y}-05-31)`;
+      const years = [...new Set([...SNOW_FLOOD_YEARS, season.year])];
+      const lately = new Date(Date.now() - 10 * 86400000).toISOString().slice(0, 10);
+      const sites = SNOW_SURVEY_SITES.map(s => s.id).join(',');
+      const [era5, normals, points, surveys, model] = await Promise.all([
+        get(`swe_daily?source=eq.era5land&region=in.(${Object.keys(SNOW_REGIONS).join(',')})&or=(${years.map(span).join(',')})&select=time,region,swe_mm&order=time.asc`, 'season'),
+        get('swe_normals?select=region,month,day,p25_mm,median_mm,p75_mm', 'normals'),
+        get(`swe_daily?source=eq.caldas-nsrps&time=gte.${lately}&select=time,region,swe_mm&order=time.asc`, 'points'),
+        get(`snow_surveys?time=gte.${season.start}&select=time,station,depth_cm,swe_mm,swe_status&order=time.asc`, 'surveys'),
+        get(`swe_daily?source=eq.caldas-nsrps&region=in.(${sites})&time=gte.${season.start}&select=time,region,swe_mm&order=time.asc`, 'model at courses'),
+      ]);
+      return { season, at: Date.now(), era5, normals, points, surveys, model };
+    }
+
+    async function renderSnow() {
+      const box = document.getElementById('snow-tracker');
+      if (!box) return;
+      const season = snowSeason(new Date());
+      box.hidden = !season;
+      if (!season) return;
+      if (!snowCache || Date.now() - snowCache.at > SNOW_TTL_MS || snowCache.season.year !== season.year) {
+        const next = await fetchSnow(season);
+        // A feed that fails keeps its last good rows; they carry their own dates.
+        if (snowCache && snowCache.season.year === season.year) {
+          for (const k of ['era5', 'normals', 'points', 'surveys', 'model']) next[k] = next[k] || snowCache[k];
+        }
+        // Retry at the next refresh, not in an hour, while anything is missing.
+        if (['era5', 'normals', 'points', 'surveys', 'model'].some(k => !next[k])) next.at = 0;
+        snowCache = next;
+      }
+      paintSnow();
+    }
+
+    function paintSnow() {
+      if (!snowCache) return;
+      const { season, era5, normals, points, surveys, model } = snowCache;
+      const el = id => document.getElementById(id);
+      const months = MONTHS_SHORT[pageLang] || MONTHS_SHORT.en;
+      const day = iso => `${Number(iso.slice(8, 10))} ${months[Number(iso.slice(5, 7)) - 1]}`;
+      const mm = v => (v > 0 && v < 0.5 ? '<1' : String(Math.round(v)));
+
+      const north = snowHeadline(era5, normals, 'north-half', season);
+      const south = snowHeadline(era5, normals, 'south-half', season);
+      const lede = el('snow-lede');
+      lede.className = 'freeze-lede';
+      if (north && south) {
+        const normal = h => (h.pct == null ? '' : enfr(` (${h.pct}% of normal for the date)`, ` (${h.pct} % de la normale à cette date)`));
+        lede.innerHTML = enfr(
+          `The model estimate for ${day(north.date)} is <strong>${mm(north.mm)} mm</strong> of water in the snow across the north of the basin${normal(north)}, and <strong>${mm(south.mm)} mm</strong> across the south${normal(south)}.`,
+          `Selon le modèle, le ${day(north.date)}, la neige contenait <strong>${mm(north.mm)} mm</strong> d'eau dans le nord du bassin${normal(north)}, et <strong>${mm(south.mm)} mm</strong> dans le sud${normal(south)}.`);
+      } else {
+        lede.textContent = enfr('The season comparison is unavailable right now.', 'La comparaison saisonnière est indisponible pour le moment.');
+      }
+      el('snow-charts').hidden = !(north && south);
+      if (north && south) renderSnowCharts();
+
+      const courses = snowSurveyRows(surveys, model);
+      const surveyBox = el('snow-surveys');
+      surveyBox.innerHTML = courses.length ? `<table class="corr-table snow-table">
+        <thead><tr>
+          <th scope="col">${enfr('Measured by crews', 'Mesuré sur le terrain')}</th>
+          <th scope="col" class="num">${enfr('Water, mm', 'Eau, mm')}</th>
+          <th scope="col" class="num">${enfr('Depth, cm', 'Épaisseur, cm')}</th>
+          <th scope="col">${enfr('Surveyed', 'Relevé')}</th>
+          <th scope="col">${enfr('Water, against its history', 'Eau, selon l\'historique')}</th>
+          <th scope="col" class="num">${enfr('Model that day, mm', 'Modèle ce jour-là, mm')}</th>
+        </tr></thead>
+        <tbody>${courses.map(c => {
+          const rating = SNOW_RATINGS[String(c.rating || '').trim().toLowerCase()];
+          return `<tr>
+            <td><span class="corr-name" style="cursor:default">${c.site.name}</span><span class="corr-role">${c.site.drains[pageLang] || c.site.drains.en}</span></td>
+            <td class="num"><strong>${c.swe_mm == null ? '—' : mm(c.swe_mm)}</strong></td>
+            <td class="num">${c.depth_cm == null ? '—' : c.depth_cm.toFixed(1)}</td>
+            <td>${day(c.date)}</td>
+            <td>${rating ? (rating[pageLang] || rating.en) : '—'}</td>
+            <td class="num">${c.model_mm == null ? '—' : mm(c.model_mm)}</td>
+          </tr>`;
+        }).join('')}</tbody></table>`
+        : `<p class="corr-msg" style="padding: 14px 16px;">${surveys ? enfr('No snow survey published yet this season.', 'Aucun relevé de neige publié cette saison.') : enfr('Snow surveys are unavailable right now.', 'Les relevés de neige sont indisponibles pour le moment.')}</p>`;
+
+      const now = snowAreaRows(points);
+      el('snow-areas').innerHTML = now ? `<table class="corr-table snow-table">
+        <thead><tr>
+          <th scope="col">${enfr(`Model, ${day(now.date)}`, `Modèle, ${day(now.date)}`)}</th>
+          <th scope="col" class="num">${enfr('Average, mm', 'Moyenne, mm')}</th>
+          <th scope="col" class="num">${enfr('Lowest to highest, mm', 'Du plus bas au plus haut, mm')}</th>
+          <th scope="col" class="num">${enfr('7-day change, mm', 'Variation 7 jours, mm')}</th>
+        </tr></thead>
+        <tbody>${now.areas.map(a => `<tr>
+          <td><span class="corr-name" style="cursor:default">${a.area.name[pageLang] || a.area.name.en}</span><span class="corr-role">${Object.values(a.area.points).join(', ')}</span></td>
+          <td class="num"><strong>${mm(a.mean)}</strong></td>
+          <td class="num">${mm(a.min) === mm(a.max) ? mm(a.max) : `${mm(a.min)} ${enfr('to', 'à')} ${mm(a.max)}`}</td>
+          <td class="num">${a.change == null ? '—' : `${changeArrow(a.change)} ${signedCm(a.change)}`}</td>
+        </tr>`).join('')}</tbody></table>`
+        : `<p class="corr-msg" style="padding: 14px 16px;">${enfr('Model readings are unavailable right now.', 'Les valeurs du modèle sont indisponibles pour le moment.')}</p>`;
+    }
+
+    function renderSnowCharts() {
+      const { season, era5, normals } = snowCache;
+      const css = getComputedStyle(document.documentElement);
+      const ink = name => css.getPropertyValue(name).trim();
+      const days = snowDays(season);
+      const narrow = window.innerWidth < 560;
+      const months = MONTHS_SHORT[pageLang] || MONTHS_SHORT.en;
+      const series = (region, year) => {
+        const by = {};
+        for (const r of era5) if (r.region === region && r.time >= `${year - 1}-11-01` && r.time <= `${year}-05-31`) by[r.time.slice(5)] = r.swe_mm;
+        return days.map(d => by[d] ?? null);
+      };
+      // One scale for both panels, so the north's larger snowpack looks larger.
+      const top = Math.max(50, ...era5.map(r => r.swe_mm || 0), ...(normals || []).map(r => r.p75_mm || 0));
+      for (const [region, cfg] of Object.entries(SNOW_REGIONS)) {
+        const canvas = document.getElementById(cfg.canvas);
+        if (!canvas) continue;
+        const by = Object.fromEntries((normals || []).filter(r => r.region === region).map(r => [snowMonthDay(r), r]));
+        const pick = key => days.map(d => (by[d] ? by[d][key] : null));
+        const current = series(region, season.year);
+        const last = current.reduce((a, v, i) => (v == null ? a : i), -1);
+        const line = { pointRadius: 0, pointHoverRadius: 0, tension: 0.2, spanGaps: true, fill: false };
+        if (snowCharts[region]) snowCharts[region].destroy();
+        snowCharts[region] = new Chart(canvas, {
+          type: 'line',
+          data: {
+            labels: days,
+            datasets: [
+              { ...line, label: String(season.year), kind: 'now', data: current, borderColor: ink('--blue'), backgroundColor: ink('--blue'), borderWidth: 2.5,
+                pointRadius: current.map((v, i) => (i === last ? 4 : 0)), pointBorderColor: ink('--surface'), pointBorderWidth: current.map((v, i) => (i === last ? 2 : 0)) },
+              { ...line, kind: 'median', data: pick('median_mm'), borderColor: ink('--text-muted'), borderWidth: 1.5, borderDash: [6, 4] },
+              ...SNOW_FLOOD_YEARS.map(y => ({ ...line, label: String(y), kind: 'flood', data: series(region, y), borderColor: ink('--grid-zero'), borderWidth: 1.25 })),
+              { ...line, kind: 'p25', data: pick('p25_mm'), borderWidth: 0 },
+              { ...line, kind: 'p75', data: pick('p75_mm'), borderWidth: 0, fill: '-1', backgroundColor: ink('--track') },
+            ],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, animation: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                displayColors: false,
+                backgroundColor: ink('--surface'), titleColor: ink('--text'), bodyColor: ink('--text'), borderColor: ink('--border'), borderWidth: 1,
+                filter: item => item.parsed.y != null && item.dataset.kind !== 'p25' && item.dataset.kind !== 'p75',
+                callbacks: {
+                  title: items => { const d = items[0]?.label; return d ? `${Number(d.slice(3))} ${months[Number(d.slice(0, 2)) - 1]}` : ''; },
+                  label: item => {
+                    const v = `${Math.round(item.parsed.y)} mm`;
+                    if (item.dataset.kind !== 'median') return `${item.dataset.label}: ${v}`;
+                    const n = by[item.label];
+                    return enfr(`Normal: ${v} (usually ${Math.round(n.p25_mm)} to ${Math.round(n.p75_mm)})`, `Normale : ${v} (habituellement ${Math.round(n.p25_mm)} à ${Math.round(n.p75_mm)})`);
+                  },
+                },
+              },
+            },
+            scales: {
+              x: { grid: { color: ink('--border') }, ticks: { color: ink('--text-muted'), font: { size: 11 }, autoSkip: false, maxRotation: 0,
+                   callback: (v, i) => {
+                     if (days[i].slice(3) !== '01') return null;
+                     const m = Number(days[i].slice(0, 2));
+                     return narrow && m % 2 === 0 ? null : months[m - 1];
+                   } } },
+              y: { min: 0, suggestedMax: top, grid: { color: ink('--border') }, ticks: { color: ink('--text-muted'), font: { size: 11 }, maxTicksLimit: 5 } },
+            },
+          },
+        });
+        const h = snowHeadline(era5, normals, region, season);
+        canvas.setAttribute('aria-label', h ? enfr(
+          `${cfg.name.en}: ${Math.round(h.mm)} mm of water in the snow on ${h.date}${h.median == null ? '' : `, normal ${Math.round(h.median)} mm`}`,
+          `${cfg.name.fr} : ${Math.round(h.mm)} mm d'eau dans la neige le ${h.date}${h.median == null ? '' : `, normale ${Math.round(h.median)} mm`}`) : cfg.name[pageLang] || cfg.name.en);
+      }
     }
 
     // Fire all regional fetches in parallel and return an array of per-station
@@ -5585,6 +5909,9 @@ data:
           document.getElementById('thresh-foot').textContent = '';
         }
         updateChartTitles();
+
+        // Snowpack (non-blocking; hidden off season).
+        renderSnow().catch(e => console.warn(`snowpack: ${e.message}`));
 
         // Freeze + precipitation tracker (non-blocking). Cache the result so the
         // Stations tab can pull per-gauge precip context off the same fetch.

@@ -63,6 +63,17 @@ POINTS = [
     ("petawawa",           "Petawawa R. headwaters, ON", "lower-mainstem", 45.90, -78.00),
     ("fort-coulonge",      "Fort-Coulonge, QC",          "lower-mainstem", 45.84, -76.73),
     ("ottawa",             "Ottawa, ON",                 "lower-mainstem", 45.42, -75.70),
+    # --- NBMCA snow courses, so each field survey (nbmca_ingest.py -> snow_surveys,
+    # same slugs) can be read against the model at the same place. Coordinates are
+    # CanSWE's for these courses (ONR-6009, ONR-6005, ONR-6006). The North Bay one
+    # predates the course's 2012 move to the golf club, so that pairing is approximate.
+    # Corbeil and North Bay drain to Lake Nipissing, not the Ottawa: hence their own
+    # sub-basin, to keep them out of any basin mean. (CanSWE's own rows for these
+    # courses say lower-mainstem: canswe_ingest.py assigns sub-basins by latitude
+    # alone, so do not average across sources by sub-basin.)
+    ("chisholm",           "Chisholm, ON (NBMCA)",       "upper-ottawa",   46.13974, -79.15807),
+    ("corbeil",            "Corbeil, ON (NBMCA)",        "nipissing",      46.26667, -79.30000),
+    ("north-bay",          "North Bay, ON (NBMCA)",      "nipissing",      46.34724, -79.43966),
 ]
 
 

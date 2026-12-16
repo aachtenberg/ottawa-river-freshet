@@ -206,7 +206,22 @@ Ingester: [`ingesters/swe-ingest/era5_ingest.py`](../ingesters/swe-ingest/era5_i
 — supports a one-shot 1950→present backfill via `ERA5_START` / `ERA5_END`
 (fetched year-by-year, resumable). Needs `cdsapi` + `netCDF4`.
 
-## 11. ntfy (outbound, alerter only)
+## 11. Field snow surveys — North Bay-Mattawa Conservation Authority
+
+- **Pages**: one per snow course, under
+  https://nbmca.ca/watershed-management/snow-survey/ (Chisholm, Corbeil,
+  North Bay), each with a table for the season.
+- **Cadence**: surveyed about twice a month, mid-November to mid-May, and
+  posted that afternoon; checked daily.
+- **Auth**: none.
+- **Quirks**: dates carry no year (the table header names the season). Only
+  the Chisholm course drains to the Ottawa; the others drain to Lake Nipissing.
+
+Used for: checking the snow models against measured depth and water. CaLDAS is
+sampled at the same three places. Lands in `snow_surveys` (source `nbmca`).
+Ingester: [`ingesters/swe-ingest/nbmca_ingest.py`](../ingesters/swe-ingest/nbmca_ingest.py).
+
+## 12. ntfy (outbound, alerter only)
 
 - **Default**: `https://ntfy.sh` (public free tier)
 - **Self-host option**: any ntfy instance reachable from your cron.
@@ -239,4 +254,5 @@ view layer is the API.
 | ORRPB | HTML scraping | Fix parser if structure changes |
 | KiWIS (MVCA) | Per-instance | Skip if endpoint moves |
 | CaLDAS-NSRPS (GeoMet) | Layer name / domain could change; current-analysis only | Re-point to a new layer; ERA5-Land covers the gap |
+| NBMCA snow surveys | Page redesign or a new table layout | The run fails and alerts; update the parser in `nbmca_ingest.py` |
 | ERA5-Land (CDS) | Needs CDS token + licence accepted; ~5-day lag; CDS queue latency | If `CDS_API_KEY` missing the cron just fails loudly; backfill is resumable |

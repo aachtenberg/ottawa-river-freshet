@@ -1,11 +1,11 @@
 # Docker Compose deploy
 
 Single-host deployment of the freshet stack. Brings up TimescaleDB, PostgREST,
-nginx serving the dashboard, plus nine cron-style sidecars: river ingester
+nginx serving the dashboard, plus ten cron-style sidecars: river ingester
 (Vigilance + KiWIS + open-meteo), reservoir scraper, Hydro-Québec open-data
 ingester, WSC realtime ingester, ECCC daily-climate ingester, ORRPB
 main-stem flows scraper, ORRPB per-station history scraper, CaLDAS
-snow-water-equivalent ingester, and the threshold-crossing alerter.
+snow-water-equivalent ingester, NBMCA snow-survey ingester, and the threshold-crossing alerter.
 
 ## Prerequisites
 
@@ -33,7 +33,8 @@ schedules:
 | `cron-eccc` | every 6h | ECCC daily-climate bulk CSV |
 | `cron-orrpb-river` | daily | ORRPB conditions page, main-stem average daily flows + levels (Temiscaming … Carillon) → Flow tab |
 | `cron-orrpb-station-history` | daily | ORRPB per-location pages: observed / median / historic envelope for 13 stations + 12 reservoirs, reservoir operating limits → cascade storage proxy |
-| `cron-swe-caldas` | daily | ECCC GeoMet CaLDAS-NSRPS snow-water-equivalent at 16 basin points → `swe_daily` |
+| `cron-swe-caldas` | daily | ECCC GeoMet CaLDAS-NSRPS snow-water-equivalent at 19 points → `swe_daily` |
+| `cron-snow-surveys` | daily | NBMCA field snow surveys (depth and water) at three snow courses → `snow_surveys` |
 | `cron-alerter` | hourly | Vigilance + ntfy POST on threshold crossing |
 
 Not in compose: the ERA5-Land SWE history feed. It needs a Copernicus CDS
@@ -54,6 +55,7 @@ docker compose exec cron-eccc                  python /app/ingest.py
 docker compose exec cron-orrpb-river           python /app/ingest.py
 docker compose exec cron-orrpb-station-history python /app/scrape.py
 docker compose exec cron-swe-caldas            python /app/caldas_ingest.py
+docker compose exec cron-snow-surveys          python /app/nbmca_ingest.py
 ```
 
 ## Upgrading the schema on an existing volume
@@ -62,7 +64,9 @@ docker compose exec cron-swe-caldas            python /app/caldas_ingest.py
 When a newer checkout adds tables or views, re-apply it once — the file is
 idempotent, so this is safe to repeat. Tables added since the first public
 release that a sidecar will 404 against until you do: `swe_daily`,
-`swe_locations` and `latest_swe_daily` (for `cron-swe-caldas`), and
+`swe_locations` and `latest_swe_daily` (for `cron-swe-caldas`),
+`snow_surveys` (for `cron-snow-surveys`), `swe_normals` (for the Snowpack
+section; empty without ERA5-Land history), and
 `orrpb_station_history`, `orrpb_station_limits`, `reservoir_capacity` and the
 `reservoir_storage_proxy` views (for `cron-orrpb-station-history` and the
 Reservoirs tab's storage chart).

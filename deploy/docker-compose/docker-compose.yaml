@@ -194,7 +194,7 @@ services:
     volumes:
       - ../../ingesters/orrpb-station-history:/app:ro
 
-  # CaLDAS-NSRPS snow-water-equivalent, 16 basin points sampled from ECCC
+  # CaLDAS-NSRPS snow-water-equivalent, 19 points sampled from ECCC
   # GeoMet (no auth) → swe_daily. The ERA5-Land companion (CDS account,
   # licence, multi-decade backfill) is Kubernetes-only in this tier; see
   # ingesters/swe-ingest/README.md.
@@ -208,6 +208,23 @@ services:
         echo "CaLDAS SWE ingester starting; will run every 24h"
         while true; do
           python /app/caldas_ingest.py || echo "swe-caldas failed: $$?"
+          sleep 86400
+        done
+    volumes:
+      - ../../ingesters/swe-ingest:/app:ro
+
+  # Field snow surveys (depth and SWE) at three NBMCA snow courses (no auth)
+  # → snow_surveys.
+  cron-snow-surveys:
+    <<: *cron-base
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        echo "NBMCA snow-survey ingester starting; will run every 24h"
+        while true; do
+          python /app/nbmca_ingest.py || echo "nbmca failed: $$?"
           sleep 86400
         done
     volumes:
