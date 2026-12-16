@@ -1877,13 +1877,18 @@ function getOrrpbContext(meta) {
 // annual peaks from ECCC and bucket the current reading by percentile —
 // the same intuition as USGS's "much above normal" classification.
 const eccPeakCache = {};
+// fetchData() waits for these peaks before it draws the summary and cards, and
+// they only add a flood badge. On 2026-12-15 the ECCC host went unreachable (a
+// TCP black-hole, not an error) and the whole page sat on "Loading…". Cap it so
+// the page draws without the badge, as KIWIS_TIMEOUT_MS does for Buckhams Bay.
+const ECCC_TIMEOUT_MS = 8000;
 const WSC_ID_PATTERN = /^\d{2}[A-Z]{2}\d{3}$/;
 
 async function ensureEcccPeaks(wscId) {
   if (eccPeakCache[wscId] !== undefined) return eccPeakCache[wscId];
   try {
     const url = `https://api.weather.gc.ca/collections/hydrometric-annual-statistics/items?STATION_NUMBER=${wscId}&limit=200&f=json`;
-    const r = await fetch(url);
+    const r = await fetch(url, { signal: AbortSignal.timeout(ECCC_TIMEOUT_MS) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
     const peaks = (data.features || [])
