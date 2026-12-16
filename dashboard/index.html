@@ -129,8 +129,10 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-s
 
 .freeze-tracker { margin-top: 28px; }
 .freeze-tracker .section-title { margin: 0; }
-.freeze-tracker .section-subtitle { margin: 4px 0 12px; font-size: 14px; max-width: 760px; }
+.freeze-tracker .section-subtitle { margin: 4px 0 12px; font-size: 14px; }
 .freeze-lede { font-size: 16px; line-height: 1.45; margin-bottom: 12px; max-width: 760px; }
+/* Snowpack and freeze sections: text runs as wide as the charts and tables under it. */
+.freeze-tracker .freeze-lede, .freeze-tracker .corr-foot { max-width: none; }
 .freeze-lede strong { font-variant-numeric: tabular-nums; }
 .freeze-table { min-width: 760px; }
 .freeze-table th.num, .freeze-table td.num { text-align: right; }
