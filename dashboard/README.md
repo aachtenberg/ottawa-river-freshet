@@ -39,8 +39,9 @@ The dashboard's "shape" comes from a handful of constants near the top of the
 |---|---|
 | `STATIONS` | Which stations get a per-station chart on the Overview tab |
 | `PROPERTY_THRESHOLDS` | Property-specific level thresholds (status banner + property-thresholds card) |
-| `HISTORICAL_PEAKS` | Peak years to overlay on the primary chart |
-| `HISTORICAL_ANNUAL_MAX_DESC` | Sorted historical peaks for percentile rank |
+| `HISTORICAL_PEAKS` | Peak years to overlay on the primary chart. Later flood years join by themselves (`pastFloodPeaks`) |
+| `lcAnnualPeaks` | Lac Coulonge's highest level of each year since 1972, for ranks and the "years reached" counts. A year joins the record when it ends; from 2027 its peak is read from the history tier |
+| `floodPhase` | Which year's flood the summary describes: last year's in January and February, this year's from 1 March |
 | `FREEZE_STATIONS` | Basin weather points (lat/lon, role, group) |
 | `REGIONAL_STATIONS` | Stations on the regional context row |
 | `MAP_STATIONS` / `MAP_STATION_ROLES` | Stations on the map drawer |

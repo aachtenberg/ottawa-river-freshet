@@ -399,6 +399,7 @@ button.corr-name:hover { text-decoration: underline; }
 .thresh-table td { font-variant-numeric: tabular-nums; }
 .thresh-table td.lvl { font-size: 15px; font-weight: 700; white-space: nowrap; }
 .thresh-table tr.official td.desc { color: var(--text-muted); }
+.thresh-table .op-sub.yrs { white-space: normal; }
 .thresh-table tr.crossed td { background: var(--surface-2); }
 .thresh-mini { position: relative; width: 90px; height: 8px; margin-top: 4px; border-radius: 2px; background: var(--track); overflow: hidden; }
 .thresh-mini b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink-bar); }
@@ -1099,33 +1100,32 @@ let STATIONS = {
   [BRYSON_AMONT_ID]: { ...HERO_SLOTS.third }
 };
 
-// Property thresholds. `histCount` = number of years out of HISTORICAL_RECORD_YEARS
-// where the annual daily max equalled or exceeded `level`. Sourced from
-// data/lac-coulonge-monthly-1972-2025.csv.
+// Property thresholds. How many years the lake has reached each one is
+// counted from the yearly record (yearsReached).
 // The 109.05 / 109.34 m rows are NOT personal observations: they are the
 // surveyed 20-yr / 100-yr flood-recurrence elevations from the 2019 Lebel
 // land survey (geodetic MSL). The property sits on Lac Coulonge itself, so
 // the gauge datum and survey datum align to within ~5 cm (the surveyed 20-yr
 // line lands 4 cm above the personally-observed "water inside" level), which
-// is why they can be read directly off this gauge. The histCount cross-check
-// is a real signal: the surveyor's "20-yr" line has been reached only once in
-// 54 years of record and the "100-yr" line never.
+// is why they can be read directly off this gauge. The count is a real
+// cross-check: the surveyor's "20-yr" line has been reached once since 1972
+// and the "100-yr" line never.
 const PROPERTY_THRESHOLDS = [
-  { level: 108.30, desc: 'Water approaching property (2019: Apr 25)',     histCount: 6,
+  { level: 108.30, desc: 'Water approaching property (2019: Apr 25)',
     fr: 'Eau qui approche du terrain (2019 : 25 avr.)' },
-  { level: 108.48, desc: 'Water in backyard, driveway, big tree (2019: Apr 26)', histCount: 4,
+  { level: 108.48, desc: 'Water in backyard, driveway, big tree (2019: Apr 26)',
     fr: 'Eau dans la cour, l\'entrée et au gros arbre (2019 : 26 avr.)' },
-  { level: 108.52, desc: 'Crawl space to floor joists (2017 peak)',       histCount: 4,
+  { level: 108.52, desc: 'Crawl space to floor joists (2017 peak)',
     fr: 'Vide sanitaire jusqu\'aux solives (pointe de 2017)' },
-  { level: 108.75, desc: 'Water at end of bricks on cottage (2019: Apr 27)', histCount: 3,
+  { level: 108.75, desc: 'Water at end of bricks on cottage (2019: Apr 27)',
     fr: 'Eau au bout des briques du chalet (2019 : 27 avr.)' },
-  { level: 109.01, desc: 'WATER INSIDE cottage, garage, RV (2019: Apr 28)', histCount: 1,
+  { level: 109.01, desc: 'WATER INSIDE cottage, garage, RV (2019: Apr 28)',
     fr: 'EAU À L\'INTÉRIEUR du chalet, du garage, du VR (2019 : 28 avr.)' },
-  { level: 109.05, desc: '20-year flood line (2019 Lebel land survey)',   histCount: 1,
+  { level: 109.05, desc: '20-year flood line (2019 Lebel land survey)',
     fr: 'Cote de crue de 20 ans (arpentage Lebel 2019)' },
-  { level: 109.17, desc: '2019 record, the highest known',                histCount: 1,
+  { level: 109.17, desc: '2019 record, the highest known',
     fr: 'Record de 2019, le plus haut niveau connu' },
-  { level: 109.34, desc: '100-year flood line, whole lot under water (2019 survey)', histCount: 0,
+  { level: 109.34, desc: '100-year flood line, whole lot under water (2019 survey)',
     fr: 'Cote de crue de 100 ans, tout le terrain inondé (2019)' }
 ];
 // Vigilance's flood lines at the property gauge, listed with the property
@@ -1135,35 +1135,90 @@ const LC_FLOOD_LINES = [
   { level: 107.50, desc: 'Minor flood (Vigilance)',    fr: 'Crue mineure (Vigilance)',  official: true },
   { level: 108.00, desc: 'Moderate flood (Vigilance)', fr: 'Crue modérée (Vigilance)', official: true },
 ];
-const HISTORICAL_RECORD_YEARS = 54; // 1972-2025
+// Highest reading of each calendar year at Lac Coulonge (m), from the ORRPB
+// daily record (data/lac-coulonge-monthly-1972-2026.csv, column daily_max).
+// 2026 agrees with our own readings: 108.63 m on 20 April.
+//
+// Nothing here needs editing each January. A year joins the record the moment
+// it ends (peakRecord), and from 2027 a finished year's peak is read from our
+// own history and added to this map (loadFinishedYears).
+const LC_RECORD_START = 1972;
+const lcAnnualPeaks = {
+  1972: 107.87, 1973: 107.64, 1974: 108.27, 1975: 107.46, 1976: 107.72, 1977: 107.46,
+  1978: 107.15, 1979: 108.85, 1980: 107.52, 1981: 107.85, 1982: 107.00, 1983: 108.16,
+  1984: 106.65, 1985: 108.40, 1986: 107.02, 1987: 106.64, 1988: 107.05, 1989: 107.20,
+  1990: 107.21, 1991: 107.50, 1992: 107.36, 1993: 106.61, 1994: 106.60, 1995: 107.27,
+  1996: 107.88, 1997: 107.78, 1998: 107.79, 1999: 106.78, 2000: 106.66, 2001: 107.01,
+  2002: 108.32, 2003: 106.94, 2004: 107.44, 2005: 107.23, 2006: 107.63, 2007: 106.77,
+  2008: 107.49, 2009: 107.72, 2010: 106.74, 2011: 107.55, 2012: 107.58, 2013: 107.96,
+  2014: 108.01, 2015: 107.38, 2016: 107.60, 2017: 108.52, 2018: 107.84, 2019: 109.17,
+  2020: 107.44, 2021: 106.67, 2022: 107.61, 2023: 108.77, 2024: 107.49, 2025: 108.15,
+  2026: 108.63,
+};
+// Day of the peak where we can date it. Later years get theirs from history.
+const lcPeakDays = { 2026: '2026-04-20T16:00:00Z' };
 
-// All 54 annual daily-maximum levels, sorted descending. Used to rank the
-// current season's peak against history.
-const HISTORICAL_ANNUAL_MAX_DESC = [
-  109.17, 108.85, 108.77, 108.52, 108.40, 108.32, 108.27, 108.16, 108.15, 108.01,
-  107.96, 107.88, 107.87, 107.85, 107.84, 107.79, 107.78, 107.72, 107.72, 107.64,
-  107.63, 107.61, 107.60, 107.58, 107.55, 107.52, 107.50, 107.49, 107.49, 107.46,
-  107.46, 107.44, 107.44, 107.38, 107.36, 107.27, 107.23, 107.21, 107.20, 107.15,
-  107.05, 107.02, 107.01, 107.00, 106.94, 106.78, 106.77, 106.74, 106.67, 106.66,
-  106.65, 106.64, 106.61, 106.60
-];
-
-// Years in the 1972–2025 record whose annual peak reached `level`. Equals each
-// property line's hand-entered histCount; computed so the Vigilance lines get
-// the same figure.
-function yearsReached(level) {
-  return HISTORICAL_ANNUAL_MAX_DESC.filter(p => p >= level - 1e-9).length;
+// The record a year is compared with: every finished year before it, from
+// 1972, stopping at the first year with no peak on file.
+function peakRecord(year) {
+  const years = [];
+  for (let y = LC_RECORD_START; y < year && lcAnnualPeaks[y] != null; y++) years.push(y);
+  return years;
+}
+// Years in that record whose peak reached `level`, oldest first.
+function yearsReached(level, year) {
+  return peakRecord(year).filter(y => lcAnnualPeaks[y] >= level - 1e-9);
+}
+// Where a peak in `year` ranks among every year up to and including it.
+// Rank 1 is the highest; `of` counts the year itself.
+function rankPeak(level, year) {
+  const rec = peakRecord(year);
+  return { rank: rec.filter(y => lcAnnualPeaks[y] > level).length + 1, of: rec.length + 1 };
 }
 
-function rankPeak(level) {
-  // 1-indexed rank: number of historical years with peak > level, plus 1.
-  let above = 0;
-  for (const p of HISTORICAL_ANNUAL_MAX_DESC) {
-    if (p > level) above++;
-    else break;
-  }
-  return above + 1;
+// ---- Which year's flood the page is talking about -------------------------
+// The record runs by calendar year, but on 1 January the new year has had no
+// flood. Left alone, the page would rank a few hours of January readings
+// against every flood peak since 1972 and report each level as not reached.
+// So through January and February it keeps last year's flood on screen. From
+// 1 March, when the forecast's flood window opens, or sooner if the lake
+// reaches minor flood, it follows this year's. Pure, for testing.
+const FLOOD_WINDOW_OPENS_MONTH = 2;   // March, counting from 0
+const FLOOD_WINDOW_CLOSES_MONTH = 5;  // June
+const LC_MINOR_FLOOD_M = 107.50;
+function floodPhase(now, yearHighM) {
+  const m = now.getUTCMonth();
+  if (m < FLOOD_WINDOW_OPENS_MONTH && !(yearHighM >= LC_MINOR_FLOOD_M)) return 'before';
+  return m <= FLOOD_WINDOW_CLOSES_MONTH ? 'during' : 'after';
 }
+// The year whose flood the Lac Coulonge figures describe, and that year's
+// highest and lowest readings. `thisYear` and `lastYear` are fetchYearRange()
+// results, or null when a fetch failed.
+function lcSeasonView(now, thisYear, lastYear, latestM) {
+  const year = now.getUTCFullYear();
+  const high = Math.max(thisYear && thisYear.max ? thisYear.max.valeur : -Infinity, latestM == null ? -Infinity : latestM);
+  const phase = floodPhase(now, high);
+  if (phase !== 'before') return { phase, year, range: thisYear };
+  // Last year's range from our history; failing that, its peak from the record.
+  const peak = lcAnnualPeaks[year - 1];
+  const range = lastYear || (peak == null ? null
+    : { max: { valeur: peak, date_prise_valeur: lcPeakDays[year - 1] || null }, min: null, wholeYear: true });
+  return range ? { phase, year: year - 1, range } : { phase: 'during', year, range: thisYear };
+}
+let lcSeason = null;   // lcSeasonView() from the last refresh
+// The peak the Lac Coulonge card and map marker rank: the year on screen, or
+// today's level if that is higher. Null until the year has matched the lowest
+// peak on record, because "56th of 56" says nothing about a flood.
+function lcPeakNote(latestM) {
+  const thisYear = new Date().getUTCFullYear();
+  const yrMax = lcSeason && lcSeason.range ? lcSeason.range.max : null;
+  const mine = !!yrMax && yrMax.valeur > latestM;
+  const level = mine ? yrMax.valeur : latestM;
+  const year = mine ? lcSeason.year : thisYear;
+  const rk = rankPeak(level, year);
+  return rk.rank < rk.of ? { year, level, rank: rk.rank, of: rk.of } : null;
+}
+
 function ordinal(n) {
   const s = ['th', 'st', 'nd', 'rd'];
   const v = n % 100;
@@ -1186,6 +1241,16 @@ const HISTORICAL_PEAKS = [
   { year: 2017, level: 108.52 },
   { year: 2025, level: 108.15 }
 ];
+// The list grows by itself: a finished year after these joins it if its peak
+// reached moderate flood (108.00 m), as each of the four above did.
+function pastFloodPeaks(year) {
+  const out = HISTORICAL_PEAKS.slice();
+  const newest = Math.max(...out.map(p => p.year));
+  for (const y of peakRecord(year)) {
+    if (y > newest && lcAnnualPeaks[y] >= 108.00) out.push({ year: y, level: lcAnnualPeaks[y] });
+  }
+  return out;
+}
 
 // Weather stations for the basin panel (open-meteo forecasts). Two groups:
 //   upstream  — drives the basin-wide freeze-night counter (snowmelt signal)
@@ -1553,12 +1618,12 @@ function heroLevelDecimals(stationId) { return HERO_CM_STATIONS.has(stationId) ?
 // days — an axis fitted to that turned each step into a quarter-height riser
 // (2026-10-24). The floor runs LAST so an overlay can't shrink the axis back
 // under it. Pure; covered by tests/test_dashboard_heroaxis.mjs.
-function heroYBounds(plotted, stationId) {
+function heroYBounds(plotted, stationId, peaks = pastFloodPeaks(new Date().getUTCFullYear())) {
   const dataMin = Math.min(...plotted);
   const dataMax = Math.max(...plotted);
   let lo = dataMin, hi = dataMax, bounded = false;
   if (stationId === 1195) {
-    const nearby = HISTORICAL_PEAKS.filter(p => p.level >= dataMin - 0.5 && p.level <= dataMax + 0.5);
+    const nearby = peaks.filter(p => p.level >= dataMin - 0.5 && p.level <= dataMax + 0.5);
     if (nearby.length) {
       lo = Math.min(dataMin, ...nearby.map(p => p.level)) - 0.03;
       hi = Math.max(dataMax, ...nearby.map(p => p.level)) + 0.03;
@@ -3040,7 +3105,7 @@ function renderChart(stationId, d) {
         // Historical peaks — only on Lac Coulonge (1195)
         if (stationId === 1195) {
           const peakColor = isDark ? 'rgba(200,200,200,0.55)' : 'rgba(100,100,100,0.6)';
-          HISTORICAL_PEAKS.forEach(p => {
+          pastFloodPeaks(new Date().getUTCFullYear()).forEach(p => {
             const y = yA.getPixelForValue(p.level);
             if (y < yA.top || y > yA.bottom) return;
             ctx.save();
@@ -3093,11 +3158,21 @@ function paintThresholds() {
   const { lcLatest, trendPerHour } = thresholdsNow;
   const fc = freshetForecastData;
   const live = forecastIsLive(fc);
-  const yrMax = lastYearRanges[1195]?.max || null;
-  const year = new Date().getFullYear();
+  // The season column and the footnote describe the year lcSeason has on
+  // screen: last year's flood in January and February, this year's after.
+  const thisYear = new Date().getUTCFullYear();
+  const year = lcSeason ? lcSeason.year : thisYear;
+  const before = !!lcSeason && lcSeason.phase === 'before';
+  const yrMax = (lcSeason ? lcSeason.range?.max : lastYearRanges[1195]?.max) || null;
+  const rec = peakRecord(thisYear);
+  const recSpan = rec.length ? `${rec[0]}–${rec[rec.length - 1]}` : '';
   const lines = [...LC_FLOOD_LINES, ...PROPERTY_THRESHOLDS].sort((a, b) => a.level - b.level);
   const rows = lines.map(t => {
-    const n = yearsReached(t.level);
+    const hit = yearsReached(t.level, thisYear);
+    const n = hit.length;
+    // Name the years: all of them when there are few, else the latest three.
+    const which = !n ? '' : n <= 5 ? hit.join(', ')
+      : `${enfr('most recently', 'dernièrement')} ${hit.slice(-3).join(', ')}`;
     const crossed = lcLatest >= t.level;
     const cm = Math.round(Math.abs(t.level - lcLatest) * 100);
     let now;
@@ -3131,19 +3206,27 @@ function paintThresholds() {
     return `<tr class="${t.official ? 'official' : ''}${crossed ? ' crossed' : ''}">
       <td class="lvl">${t.level.toFixed(2)} m</td>
       <td class="desc">${enfr(t.desc, t.fr || t.desc)}</td>
-      <td title="${enfr(`Annual peak reached this level in ${n} of ${HISTORICAL_RECORD_YEARS} years (1972–2025)`, `La pointe annuelle a atteint ce niveau ${n} années sur ${HISTORICAL_RECORD_YEARS} (1972–2025)`)}">${enfr(`${n} of ${HISTORICAL_RECORD_YEARS} years`, `${n} ans sur ${HISTORICAL_RECORD_YEARS}`)}</td>
+      <td title="${enfr(`The year's peak reached this level in ${n} of ${rec.length} years (${recSpan})${n ? `: ${hit.join(', ')}` : ''}`, `La pointe annuelle a atteint ce niveau ${n} années sur ${rec.length} (${recSpan})${n ? ` : ${hit.join(', ')}` : ''}`)}">${enfr(`${n} of ${rec.length} years`, `${n} ans sur ${rec.length}`)}${which ? `<div class="op-sub yrs">${which}</div>` : ''}</td>
       <td>${now}</td>
       <td>${season}</td>
     </tr>`;
   }).join('');
   el.innerHTML = `<table class="corr-table thresh-table"><thead><tr>
       <th scope="col">${enfr('Level', 'Niveau')}</th><th scope="col">${enfr('What it means', 'Ce que cela signifie')}</th>
-      <th scope="col">${enfr('Years reached, 1972–2025', 'Atteint, 1972–2025')}</th><th scope="col">${enfr('Lac Coulonge now', 'Lac Coulonge actuel')}</th>
-      <th scope="col">${live ? enfr('Chance this season', 'Probabilité cette saison') + tipBtn(enfr('From the Forecast tab. ≤ marks a level the forecast does not cover, so it shows the chance of the next lower one that it does.', 'Voir l\'onglet Prévision. ≤ indique un niveau non couvert : c\'est la probabilité du niveau couvert juste en dessous.')) : enfr(`${year} season`, `Saison ${year}`)}</th>
+      <th scope="col">${enfr(`Years reached, ${recSpan}`, `Atteint, ${recSpan}`)}</th><th scope="col">${enfr('Lac Coulonge now', 'Lac Coulonge actuel')}</th>
+      <th scope="col">${live ? enfr('Chance this season', 'Probabilité cette saison') + tipBtn(enfr('From the Forecast tab. ≤ marks a level the forecast does not cover, so it shows the chance of the next lower one that it does.', 'Voir l\'onglet Prévision. ≤ indique un niveau non couvert : c\'est la probabilité du niveau couvert juste en dessous.')) : enfr(`${year} season`, `Saison ${year}`)
+          + (before ? tipBtn(enfr(`Last year's flood. The ${thisYear} column starts on 1 March, or sooner if the lake reaches minor flood.`, `La crue de l'an dernier. La colonne ${thisYear} commence le 1er mars, ou plus tôt si le lac atteint la crue mineure.`)) : '')}</th>
     </tr></thead><tbody>${rows}</tbody></table>`;
   if (!foot) return;
-  const peakTxt = yrMax ? enfr(`The ${year} peak was ${yrMax.valeur.toFixed(2)} m on ${dayMonth(yrMax.date_prise_valeur)}.`,
-                            `La pointe de ${year} a été de ${yrMax.valeur.toFixed(2)} m le ${dayMonth(yrMax.date_prise_valeur)}.`) : '';
+  const on = yrMax && yrMax.date_prise_valeur ? dayMonth(yrMax.date_prise_valeur) : '';
+  // While this year's flood may still be rising, its high is only "so far".
+  const soFar = !!lcSeason && lcSeason.phase === 'during';
+  const peakTxt = !yrMax ? ''
+    : soFar ? enfr(`The highest level so far in ${year} is ${yrMax.valeur.toFixed(2)} m${on ? `, on ${on}` : ''}.`,
+                   `Le plus haut niveau de ${year} jusqu'ici est de ${yrMax.valeur.toFixed(2)} m${on ? `, le ${on}` : ''}.`)
+    : enfr(`The ${year} peak was ${yrMax.valeur.toFixed(2)} m${on ? ` on ${on}` : ''}.`,
+           `La pointe de ${year} a été de ${yrMax.valeur.toFixed(2)} m${on ? ` le ${on}` : ''}.`)
+      + (before ? ' ' + enfr(`The ${thisYear} flood has not started.`, `La crue de ${thisYear} n'a pas commencé.`) : '');
   const src = enfr('Property levels are personal observations from 2019 and a 2019 land survey. Vigilance levels are the official Quebec flood stages.',
     'Les niveaux de la propriété viennent d\'observations personnelles et d\'un arpentage de 2019. Les niveaux Vigilance sont les seuils de crue officiels du Québec.');
   foot.textContent = `${peakTxt} ${live ? enfr(`Forecast of ${fc.asof}.`, `Prévision du ${fc.asof}.`) : ''} ${src}`.replace(/\s+/g, ' ').replace(/\.\./g, '.').trim();
@@ -3200,9 +3283,17 @@ function paintForecastTab() {
   const lines = (d.thresholds || []).slice().sort((a, b) => a.threshold_m - b.threshold_m);
   const year = String(d.asof || '').slice(0, 4);
   const peak = d.actual_peak_m;
-  const yrMax = lastYearRanges[1195]?.max;
-  const peakOn = yrMax && peak != null && Math.abs(yrMax.valeur - peak) < 0.02
-    && String(yrMax.date_prise_valeur).startsWith(year) ? dayMonth(yrMax.date_prise_valeur) : null;
+  // The day of that year's peak: from the range on screen when it is the same
+  // year, else from the yearly record.
+  const fcYear = Number(year);
+  const yrMax = lcSeason && lcSeason.year === fcYear ? lcSeason.range?.max : null;
+  const peakDayIso = yrMax && yrMax.date_prise_valeur && peak != null && Math.abs(yrMax.valeur - peak) < 0.02
+    ? yrMax.date_prise_valeur : lcPeakDays[fcYear];
+  const peakOn = peakDayIso ? dayMonth(peakDayIso) : null;
+  // A file from an earlier year is last year's result, not this year's
+  // forecast. That is expected in January and February and worth saying after.
+  const thisYear = new Date().getUTCFullYear();
+  const missed = !live && fcYear < thisYear && !(fcYear === thisYear - 1 && lcSeason && lcSeason.phase === 'before');
   const asofTxt = d.asof ? new Intl.DateTimeFormat(enfr('en-GB', 'fr-CA'), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d.asof + 'T12:00:00Z')) : NA();
   const reached = t => peak != null && peak >= t.threshold_m - 1e-9;
   const pct = v => Math.max(0, Math.min(100, Math.round((v || 0) * 100)));
@@ -3235,6 +3326,9 @@ function paintForecastTab() {
   status.innerHTML = live
     ? enfr(`As of <strong>${asofTxt}</strong>: Lac Coulonge at <strong>${lvl}</strong>, peak so far <strong>${peakTxt}</strong>.`,
         `Au <strong>${asofTxt}</strong> : lac Coulonge à <strong>${lvl}</strong>, pointe jusqu'ici <strong>${peakTxt}</strong>.`)
+    : missed
+    ? enfr(`<strong>No ${thisYear} forecast yet.</strong> The table shows ${year}, when the spring flood peaked at <strong>${peakTxt}</strong>${peakOn ? ` on ${peakOn}` : ''} and reached ${n} of these ${lines.length} levels.`,
+        `<strong>Pas encore de prévision pour ${thisYear}.</strong> Le tableau montre ${year} : la crue a culminé à <strong>${peakTxt}</strong>${peakOn ? ` le ${peakOn}` : ''} et a atteint ${n} de ces ${lines.length} niveaux.`)
     : enfr(`<strong>Off season.</strong> The ${year} spring flood peaked at <strong>${peakTxt}</strong>${peakOn ? ` on ${peakOn}` : ''} and reached ${n} of these ${lines.length} levels. Daily forecasts resume with the next one.`,
         `<strong>Hors saison.</strong> La crue de ${year} a culminé à <strong>${peakTxt}</strong>${peakOn ? ` le ${peakOn}` : ''} et a atteint ${n} de ces ${lines.length} niveaux. Les prévisions quotidiennes reprendront à la prochaine crue.`);
   const method = `<a href="https://github.com/aachtenberg/ottawa-river-freshet/blob/main/ingesters/climate-history/FRESHET_PROBABILITY.md" target="_blank" rel="noopener noreferrer">${enfr('How the forecast works', 'Fonctionnement de la prévision (en anglais)')}</a>`;
@@ -3373,7 +3467,10 @@ function summaryState(level, isDeclined, fcst) {
 
 // Overview hero: the Lac Coulonge reading, what it means against the property
 // thresholds, and a staff gauge that places it among the reference levels.
-function renderSummary(lcData, yearRange) {
+// `season` is lcSeasonView(): the year whose flood the tiles describe (last
+// year's in January and February) and that year's highest and lowest readings.
+function renderSummary(lcData, season) {
+  const yearRange = season && season.range;
   const box = document.getElementById('summary-box');
   box.classList.remove('skeleton');
   const latest = lcData.readings[lcData.readings.length - 1];
@@ -3390,18 +3487,22 @@ function renderSummary(lcData, yearRange) {
   const yearWins = yearMax && yearMax.valeur > windowPk.peak.valeur;
   const peak = yearWins ? yearMax : windowPk.peak;
   const isDeclined = yearWins || windowPk.isPeaked;
-  const rangeYear = new Date().getUTCFullYear();
+  const thisYear = new Date().getUTCFullYear();
+  const rangeYear = season ? season.year : thisYear;
   // Only claim the year when the range actually spans it (see YEAR_SEED).
   const wholeYear = !!(yearRange && yearRange.wholeYear);
   const rangeScope = wholeYear ? `${rangeYear}` : `since ${LIVE_TIER_START_LABEL}`;
   const peakText = yearWins
     ? (wholeYear ? `${rangeYear} peak` : `Peak ${rangeScope}`)
     : (isDeclined ? 'Recent peak' : 'High so far');
-  const peakDay = dayMonth(peak.date_prise_valeur);
+  const peakDay = peak.date_prise_valeur ? dayMonth(peak.date_prise_valeur) : '';
   const peakCaption = peakDay ? `${peakText}, ${peakDay}` : peakText;
-  // Ranks against 54 years of ANNUAL maxima, so it is only meaningful against
-  // the year's own crest — which is exactly what yearMax now is.
-  const rank = rankPeak(peak.valeur);
+  // Ranks against the yearly peaks since 1972, so it only means something for
+  // a year's own crest. A year whose high is still under every peak on record
+  // has no rank worth printing until it is over.
+  const rk = rankPeak(peak.valeur, yearWins ? rangeYear : thisYear);
+  const rankText = rk.rank < rk.of ? `${ordinal(rk.rank)} highest of ${rk.of} years`
+    : (season && season.phase === 'after' ? `Lowest of ${rk.of} years` : '');
 
   // Forecast-aware messaging. forecastData is loaded by the data pipeline
   // before renderSummary runs (see refreshAll); when fresh, the note beside
@@ -3439,7 +3540,7 @@ function renderSummary(lcData, yearRange) {
   const marginRef = isDeclined ? peak.valeur : latest.valeur;
   const marginCm = (BRICKS_M - marginRef) * 100;
   const marginTile = marginCm > 0
-    ? { v: `${marginCm.toFixed(0)} cm`, l: isDeclined ? 'Room left below the cottage bricks at the peak' : 'Room left below the cottage bricks now' }
+    ? { v: `${marginCm.toFixed(0)} cm`, l: isDeclined ? `Room left below the cottage bricks at the ${yearWins && wholeYear ? `${rangeYear} ` : ''}peak` : 'Room left below the cottage bricks now' }
     : { v: 'Reached', l: `Water at the cottage bricks (${BRICKS_M.toFixed(2)} m)` };
   let thirdTile = '';
   if (yearLow) {
@@ -3471,6 +3572,11 @@ function renderSummary(lcData, yearRange) {
     { v: latest.valeur, cls: 'now', text: 'Now' },
   ];
   if (showPeakSeparate) marks.push({ v: peak.valeur, cls: 'peak', text: peakCaption });
+  // Last year's peak, for comparison, once the page has moved on to this year.
+  const prevPeak = rangeYear === thisYear ? lcAnnualPeaks[thisYear - 1] : null;
+  if (prevPeak != null && marks.every(k => Math.abs(k.v - prevPeak) >= 0.01)) {
+    marks.push({ v: prevPeak, cls: '', text: `${thisYear - 1} peak` });
+  }
   if (showLowSeparate) marks.push({ v: yearLow.valeur, cls: '', text: wholeYear ? `${rangeYear} low` : `Low ${rangeScope}` });
   const STAFF_H = 440;
   const LABEL_H = 18;
@@ -3529,7 +3635,7 @@ function renderSummary(lcData, yearRange) {
       <p class="hero-lede">${lede}</p>
       ${hgauge}
       <div class="hero-stats">
-        <div class="hero-stat"><div class="v">${peak.valeur.toFixed(2)} m</div><div class="l">${peakCaption}</div><div class="x">${ordinal(rank)} highest of ${HISTORICAL_RECORD_YEARS} years</div></div>
+        <div class="hero-stat"><div class="v">${peak.valeur.toFixed(2)} m</div><div class="l">${peakCaption}</div>${rankText ? `<div class="x">${rankText}</div>` : ''}</div>
         <div class="hero-stat"><div class="v">${marginTile.v}</div><div class="l">${marginTile.l}</div></div>
         ${thirdTile}
       </div>
@@ -4274,17 +4380,20 @@ async function fetchStationHistory(stationId, hours) {
 // silently stops meaning "this year": Lac Coulonge's freshet crest (108.63 m on
 // 20 Apr) aged out of it on 2026-08-28, after which the card labelled the 6 Jul
 // summer crest of 106.60 m "Season peak" — and fed that to rankPeak, which
-// ranks against 54 years of ANNUAL maxima. The result was the dashboard calling
+// ranks against the ANNUAL maxima since 1972. The result was the dashboard calling
 // 2026 a 2nd-percentile year when its freshet was actually 94th. A calendar
 // anchor can't decay that way.
 //
 // `level_m > 0` is load-bearing, not cosmetic: the minimum is far more fragile
 // than the maximum. Britannia (548) carries a literal 0 at 2026-08-10 16:00
 // from the MSP migration, which would otherwise publish as the year's low.
-async function fetchYearRange(stationId) {
+async function fetchYearRange(stationId, year = new Date().getUTCFullYear()) {
   if (stationId === BRYSON_AMONT_ID) return fetchYearRangeDamLevel(stationId);
-  const since = new Date(Date.UTC(new Date().getUTCFullYear(), 0, 1)).toISOString();
-  const q = dir => `/history/river_readings?station_id=eq.${stationId}&time=gte.${since}`
+  const since = new Date(Date.UTC(year, 0, 1)).toISOString();
+  // A finished year is closed at both ends; the current one runs to now.
+  const until = year < new Date().getUTCFullYear()
+    ? `&time=lt.${new Date(Date.UTC(year + 1, 0, 1)).toISOString()}` : '';
+  const q = dir => `/history/river_readings?station_id=eq.${stationId}&time=gte.${since}${until}`
     + `&level_m=gt.0&order=level_m.${dir}&limit=1&select=time,level_m`;
   const [hiR, loR] = await Promise.all([
     fetch(q('desc'), { cache: 'no-store' }),
@@ -4298,15 +4407,46 @@ async function fetchYearRange(stationId) {
 
   // Fold in the pre-ingest seed where we have one, so the range covers the
   // whole calendar year rather than only the part we happened to record.
-  const seed = (YEAR_SEED[new Date().getUTCFullYear()] || {})[stationId];
+  const seed = (YEAR_SEED[year] || {})[stationId];
   if (seed) {
     if (seed.max && (!max || seed.max.valeur > max.valeur)) max = seed.max;
     if (seed.min && (!min || seed.min.valeur < min.valeur)) min = seed.min;
   }
   if (!max || !min) return null;
-  // `wholeYear` drives the label: without a seed the range starts when our
-  // ingest did, and calling that "2026" would overstate what we know.
-  return { max, min, wholeYear: !!seed };
+  // `wholeYear` drives the label. Our readings begin on 19 April 2026, so a
+  // 2026 range spans the year only where a seed fills January to April, and
+  // calling the rest "2026" would overstate what we know. Every later year
+  // is covered from 1 January.
+  return { max, min, wholeYear: !!seed || year > LIVE_TIER_START_YEAR };
+}
+
+// Range of a finished year at Lac Coulonge. It cannot change, so one good
+// answer is kept for the session. A failure is retried at the next refresh.
+const finishedYearRanges = {};
+async function finishedYearRange(year) {
+  if (finishedYearRanges[year]) return finishedYearRanges[year];
+  try {
+    const r = await fetchYearRange(1195, year);
+    if (r) finishedYearRanges[year] = r;
+    return r;
+  } catch (e) {
+    console.warn(`year range 1195/${year}: ${e.message}`);
+    return null;
+  }
+}
+// Add each finished year after 2026 to the yearly record, from our own
+// history. 2026 and earlier are in lcAnnualPeaks already.
+async function loadFinishedYears(now) {
+  const jobs = [];
+  for (let y = LIVE_TIER_START_YEAR + 1; y < now.getUTCFullYear(); y++) {
+    if (lcAnnualPeaks[y] != null) continue;
+    jobs.push(finishedYearRange(y).then(r => {
+      if (!r || !r.max) return;
+      lcAnnualPeaks[y] = Math.round(r.max.valeur * 100) / 100;
+      lcPeakDays[y] = r.max.date_prise_valeur;
+    }));
+  }
+  await Promise.all(jobs);
 }
 
 // Merge server history with the latest in-memory Vigilance readings.
@@ -4488,8 +4628,8 @@ const SEASONAL_LOW_BAND = {
 // tier both put the freshet crest at 108.63 m on 20 Apr.
 //
 // Baked rather than fetched: the CSV is 644 KB and is already a build-time
-// source, not a runtime one. Self-retiring — from 2027 the live tier covers
-// 1 January on its own and this whole map can be deleted.
+// source, not a runtime one. Still read in January and February 2027, when
+// the summary shows the 2026 range (see floodPhase). It can be deleted in 2028.
 //
 // Stations absent here have no pre-ingest data, so their range is labelled by
 // real coverage instead of being passed off as the full year.
@@ -4503,6 +4643,7 @@ const YEAR_SEED = {
 };
 // When a station has no seed, its range starts here rather than 1 January.
 const LIVE_TIER_START_LABEL = '19 Apr';
+const LIVE_TIER_START_YEAR = 2026;
 
 // Low-water advisory signals for a gauge: rate of fall (all gauges) and the
 // seasonal median band (gauges with a baked climatology). Each is
@@ -4564,10 +4705,8 @@ function stationRowHTML(id, i) {
   // Context: year-peak rank (Lac Coulonge) or ECCC percentile, ORRPB reference, 48 h precipitation.
   const ctx = [];
   if (id === 1195) {
-    const yrMax = lastYearRanges[1195]?.max;
-    const peak = yrMax && yrMax.valeur > latest.valeur ? yrMax.valeur : latest.valeur;
-    const rank = rankPeak(peak);
-    ctx.push(enfr(`Year's peak: ${ordinal(rank)} of ${HISTORICAL_RECORD_YEARS} years`, `Pointe de l'année : ${rank === 1 ? 'la' : rangFr(rank)} plus haute sur ${HISTORICAL_RECORD_YEARS}`));
+    const p = lcPeakNote(latest.valeur);
+    if (p) ctx.push(enfr(`${p.year} peak: ${ordinal(p.rank)} of ${p.of} years`, `Pointe de ${p.year} : ${p.rank === 1 ? 'la' : rangFr(p.rank)} plus haute sur ${p.of}`));
   } else if (m.label && WSC_ID_PATTERN.test(m.label) && eccPeakCache[m.label]) {
     const peaks = eccPeakCache[m.label];
     const pctl = Math.round(peaks.filter(p => latest.valeur >= p).length / peaks.length * 100);
@@ -6007,11 +6146,16 @@ async function fetchData() {
     // best-effort — fall back to null on failure so the cards still render.
     const rangeOrNull = id => fetchYearRange(id).catch(e => { console.warn(`year range ${id}: ${e.message}`); return null; });
     const stationOrNull = id => fetchStation(id).catch(e => { console.warn(`station ${id}: ${e.message}`); return null; });
-    let [lc, cr, wa, mt, br, lcRange, crRange, waRange, mtRange, brRange] = await Promise.all([
+    // In January and February the summary shows last year's flood (see
+    // floodPhase), so its range is fetched too.
+    const refreshedAt = new Date();
+    const lastYearRange = refreshedAt.getUTCMonth() < FLOOD_WINDOW_OPENS_MONTH
+      ? finishedYearRange(refreshedAt.getUTCFullYear() - 1) : null;
+    let [lc, cr, wa, mt, br, lcRange, crRange, waRange, mtRange, brRange, lcLastYear] = await Promise.all([
       stationOrNull(1195), stationOrNull(1004), stationOrNull(1279), stationOrNull(545),
       fetchBrysonAmont(FALLBACK_LOOKBACK_H).catch(e => { console.warn(`Bryson amont: ${e.message}`); return null; }),
       rangeOrNull(1195), rangeOrNull(1004), rangeOrNull(1279), rangeOrNull(545),
-      rangeOrNull(BRYSON_AMONT_ID)
+      rangeOrNull(BRYSON_AMONT_ID), lastYearRange, loadFinishedYears(refreshedAt)
     ]);
     // One failed primary (HTTP 503, network error) degrades to a no-data card;
     // only a total wipeout of all three is a page-level error worth the banner.
@@ -6033,6 +6177,8 @@ async function fetchData() {
     }
     lastData = { ...carried, ...data };
     lastYearRanges = yearRanges;
+    lcSeason = lcSeasonView(refreshedAt, lcRange, lcLastYear,
+      lc.readings.length ? lc.readings[lc.readings.length - 1].valeur : null);
     // Pull ECCC annual peaks for any station Vigilance can't classify (etat_niv=0).
     // Cached after first call, so subsequent refreshes are free.
     // Also kick off the ORRPB forecast snapshot fetch in parallel — it's a
@@ -6045,7 +6191,7 @@ async function fetchData() {
     // Fresh fetch — blow away cached history so the next >72h render re-pulls.
     Object.keys(historyCache).forEach(k => delete historyCache[k]);
 
-    renderSummary(lc, lcRange);
+    renderSummary(lc, lcSeason);
     renderCards(data, yearRanges);
     renderCorridor();
     if (document.querySelector('.tab-panel[data-tab="stations"].active')) renderStationsTab();
@@ -6212,8 +6358,8 @@ const MAP_LABELS = {
     fr: 'La <strong>couleur de la pulsation</strong> est la dernière heure : rouge en hausse, vert en baisse, gris stable (moins de 1 mm).'
   },
   about_pctl: {
-    en: '<strong>Lac Coulonge</strong> also shows where this year\'s peak ranks among 54 years of peaks (1972–2025).',
-    fr: 'La fiche du <strong>lac Coulonge</strong> indique aussi le rang de la pointe de l\'année parmi 54 ans de pointes (1972–2025).'
+    en: '<strong>Lac Coulonge</strong> also shows where the year\'s peak ranks among the yearly peaks since 1972. In January and February that is last year\'s peak.',
+    fr: 'La fiche du <strong>lac Coulonge</strong> indique aussi le rang de la pointe de l\'année parmi les pointes annuelles depuis 1972. En janvier et en février, c\'est la pointe de l\'an dernier.'
   },
   about_releases: {
     en: '<strong>Releases</strong> shows the water leaving each Hydro-Québec dam. The outline turns orange when over half is spilled, red over three quarters.',
@@ -6395,12 +6541,12 @@ async function renderMapMarkers() {
     // Percentile line — only Lac Coulonge has the historical depth (54-yr CSV).
     let percentileLine = '';
     if (id === 1195 && latest) {
-      const yrMax = lastYearRanges[1195] && lastYearRanges[1195].max;
-      const peakLevel = (yrMax && yrMax.valeur > latest.valeur) ? yrMax.valeur : latest.valeur;
-      const rank = rankPeak(peakLevel);
-      const pctl = Math.round(((HISTORICAL_RECORD_YEARS - rank + 1) / HISTORICAL_RECORD_YEARS) * 100);
-      const cls = pctl >= 90 ? 'percentile high' : 'percentile';
-      percentileLine = `<div class="${cls}" title="Year's peak ${peakLevel.toFixed(2)} m ranks ${ordinal(rank)} of ${HISTORICAL_RECORD_YEARS} on record (1972–2025)">${mapLang === 'fr' ? `Pointe : <strong>${rangFr(rank)}</strong> sur ${HISTORICAL_RECORD_YEARS} ans` : `Peak: <strong>${ordinal(rank)}</strong> of ${HISTORICAL_RECORD_YEARS} years`}</div>`;
+      const p = lcPeakNote(latest.valeur);
+      if (p) {
+        const pctl = Math.round(((p.of - p.rank + 1) / p.of) * 100);
+        const cls = pctl >= 90 ? 'percentile high' : 'percentile';
+        percentileLine = `<div class="${cls}" title="The ${p.year} peak of ${p.level.toFixed(2)} m ranks ${ordinal(p.rank)} of ${p.of} years (${LC_RECORD_START}–${p.year})">${mapLang === 'fr' ? `Pointe ${p.year} : <strong>${rangFr(p.rank)}</strong> sur ${p.of} ans` : `${p.year} peak: <strong>${ordinal(p.rank)}</strong> of ${p.of} years`}</div>`;
+      }
     }
     // Card divIcon — placed at an offset latLng we recompute on zoom/pan.
     const levelLine = latest

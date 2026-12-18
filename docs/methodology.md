@@ -102,21 +102,41 @@ dashboard falls back through three layers in priority order:
 Synthetic classifications are flagged with `(est.)` in the badge text so
 users know it's not Vigilance-canonical.
 
-## 4. Lac Coulonge percentile rank
+## 4. Lac Coulonge peak rank
 
-The map's Lac Coulonge callout shows e.g. *"94 th %ile (1972–2025)"* — the
-season's peak ranked against the 54-year ORRPB record stored in
-[`data/lac-coulonge-monthly-1972-2026.csv`](../data/lac-coulonge-monthly-1972-2026.csv).
+The Lac Coulonge summary, station card and map callout rank a year's peak
+against the yearly peaks since 1972, e.g. *"2026 peak: 4th of 55 years"*. The
+peaks to 2026 are the annual daily maxima of the ORRPB record in
+[`data/lac-coulonge-monthly-1972-2026.csv`](../data/lac-coulonge-monthly-1972-2026.csv),
+held in the page as `lcAnnualPeaks`.
 
-Computed as:
+Computed by `rankPeak(level, year)`:
 
 ```
-rank = number of historical annual peaks > current_peak, plus 1
-percentile = round((54 - rank + 1) / 54 × 100)
+record = every finished year from 1972 up to the year before `year`
+rank   = number of peaks in the record > level, plus 1
+of     = number of years in the record + 1      (the year itself counts)
 ```
 
-So a 94th-percentile reading means "higher than 94 % of the 54 historical
-annual peaks." Used to communicate "is this an unusual year?" at a glance.
+So 2026's 108.63 m is 4th of 55: three years (2019, 1979, 2023) peaked
+higher, out of 1972 to 2026.
+
+Three rules keep the rank honest across the turn of the year:
+
+- **The record rolls forward by itself.** A year joins it the moment it ends.
+  From 2027 a finished year's peak is read from the history tier
+  (`loadFinishedYears`), so the table in the page needs no yearly edit. The
+  record stops at the first year with no peak on file and never skips one.
+- **January and February show last year.** On 1 January the new year has had
+  no flood, so `floodPhase` keeps last year's peak, rank and low on screen
+  until 1 March, when the forecast model's flood window opens, or until the
+  lake reaches minor flood (107.50 m) if that comes sooner.
+- **No rank until there is something to rank.** A year whose high is still
+  below every peak on record gets no rank (`lcPeakNote` returns nothing). The
+  page used to print "55th highest of 54 years" for this case.
+
+The map marker also takes a stronger style when the peak is in the top tenth
+of the record, `(of - rank + 1) / of >= 0.9`.
 
 ## 5. Daily change (delta vs ~24 h ago)
 
