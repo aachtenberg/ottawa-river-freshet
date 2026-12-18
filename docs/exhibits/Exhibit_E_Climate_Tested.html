@@ -78,7 +78,6 @@ html, body {
   font-size: 21px;
   line-height: 1.4;
   color: var(--ink-soft);
-  max-width: 950px;
   margin-bottom: 36px;
   letter-spacing: -0.005em;
 }
@@ -115,7 +114,6 @@ html, body {
   color: var(--ink-soft);
   line-height: 1.5;
   margin-bottom: 14px;
-  max-width: 920px;
 }
 .station-table table {
   width: 100%;
@@ -283,6 +281,13 @@ svg.fig {
   white-space: nowrap;
 }
 .footer strong { color: var(--ink); font-weight: 600; }
+
+/* Wrapping: text runs to the full width of its container and never ends on a stranded word. */
+body { text-wrap: pretty; }
+/* Headings and figure subtitles that run to a second line split evenly instead. */
+h1, h2, h3, .driver-headline, .question, .heading, .lead,
+.chart-subtitle, .comparison-subtitle, .timeline-subtitle, .hydraulic-subtitle,
+.figure-subtitle, .bars-subtitle { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -300,7 +305,7 @@ svg.fig {
 </h1>
 
 <p class="deck">
-  Britannia annual volume is up ~17% post-2017 and the rise is preserved through the regulated chain (Test C). <strong>That explains throughput, not peak shape.</strong> Four tests on the peak step: <strong>(1)</strong> pre-2017 cold-season precipitation predicts the post-2017 peaks 58 cm too low on average (Figs 7–8). <strong>(2)</strong> April–May precipitation shifts across the watershed run from −4% to +36%, with no coherent step (Fig 9). <strong>(3)</strong> Upper-basin March snow trends <em>down</em>. <strong>(4)</strong> The basin-peak-flow step concentrates sharply at 2017, and no climate variable shares that shape (Fig 10). Exhibit&nbsp;H shows the same finding as paired time series.
+  Britannia annual volume is up ~17% post-2017 and the rise is preserved through the regulated chain (Test C). <strong>That explains throughput, not peak shape.</strong> Four tests on the peak step: <strong>(1)</strong> pre-2017 cold-season precipitation predicts the post-2017 peaks 58 cm too low on average (Figs 7–8). <strong>(2)</strong> April–May precipitation shifts across the watershed run from −4% to +36%, with no coherent step (Fig 9). <strong>(3)</strong> March snow is <em>down</em> at two of the three upper-basin stations. <strong>(4)</strong> The basin-peak-flow step concentrates sharply at 2017, and no climate variable shares that shape (Fig 10). Exhibit&nbsp;H shows the same finding as paired time series.
 </p>
 
 <!-- HEADLINE STATS BAND -->
@@ -338,7 +343,7 @@ svg.fig {
     </svg>
   </div>
   <div class="figure-takeaway">
-    <strong>The pattern.</strong> Average regime-era residual: <strong>+58 cm</strong>. The four super-flood years carry residuals of <strong>+90 to +157 cm</strong> — far beyond what their precipitation could deliver. Ottawa CDA explains only ~4% of Lac Coulonge variance (r² = 0.04), so this is a conservative test; upstream data (Témiscamingue, Maniwaki, Val-d'Or — now in the repo) would tighten the model but not change the conclusion.
+    <strong>The pattern.</strong> Average regime-era residual: <strong>+58 cm</strong>. The four super-flood years carry residuals of <strong>+90 to +157 cm</strong> — far beyond what their precipitation could deliver. Ottawa CDA explains only ~4% of Lac Coulonge variance (r² = 0.04), so on its own this test is weak; the upstream stations in Figure 9 are the stronger one.
   </div>
 </div>
 
@@ -346,7 +351,7 @@ svg.fig {
 <div class="station-table">
   <div class="station-table-title">Figure 9 · Watershed climate stations — pre vs post 2017 (April+May precipitation, March peak snow on ground)</div>
   <div class="station-table-subtitle">
-    Ottawa CDA (Figures 7–8) is in the southern basin; the stronger test is upstream. Across nine ECCC stations spanning the Lièvre, Gatineau, upper Ottawa, and headwater areas, <strong>the climate signal is mixed and station-dependent — and upper-basin snow is trending the wrong way</strong>.
+    Ottawa CDA (Figures 7–8) is in the southern basin; the stronger test is upstream. Across the six ECCC stations with enough record, spanning the Gatineau, upper Ottawa and headwater areas, <strong>the climate signal is mixed and station-dependent — and snow is down at two of the three upper-basin stations</strong>.
   </div>
   <table>
     <thead>
@@ -363,7 +368,7 @@ svg.fig {
     </tbody>
   </table>
   <div class="station-table-caption">
-    <strong>What this means.</strong> Downstream stations (Ottawa CDA, Rouyn) show modest precipitation increases. Upstream snow stations that actually drive the Ottawa freshet (Témiscamingue, Val-d'Or) trend <strong>down</strong>. <strong>No climate pattern across this watershed mathematically requires a +19% basin-flow step at 2017</strong> (the Britannia magnitude — Exhibit D Fig 7). Source: ECCC bulk CSVs; station set in <code>ingesters/eccc-ingest/</code>.
+    <strong>What this means.</strong> April–May precipitation is up at four of five stations, most at Rouyn (+36%) and Ottawa CDA (+21%), and down at Parent. March snow is <strong>down</strong> at Témiscamingue and Val-d'Or, the upper-Ottawa stations, and up at Parent and Ottawa CDA. <strong>No climate pattern across this watershed mathematically requires a +19% basin-flow step at 2017</strong> (the Britannia magnitude — Exhibit D Fig 7). Source: ECCC bulk CSVs; station set in <code>ingesters/eccc-ingest/</code>.
   </div>
 </div>
 
@@ -404,10 +409,11 @@ svg.fig {
   <div class="left">
     <strong>Sources</strong> · ECCC daily climate (climate.weather.gc.ca) — Ottawa CDA 4333 + watershed stations Barrage Témiscamingue, Maniwaki, Mont-Laurier, Parent, Val-d'Or, Rouyn — processed by <code>ingesters/climate-history/stepchange_analysis.py</code>. Britannia annual peak: <code>data/wsc-hydrometric/britannia-ottawa-river/daily.csv</code>. Lac Coulonge: <code>data/lac-coulonge-monthly-1972-2026.csv</code>. Regression detail in <code>docs/analysis/Freshet_2026_Complete_Summary.md</code>.
     <strong>What this is not</strong> · A claim that climate is irrelevant. Test C confirms Britannia annual flow rose ~17% post-2017 (39 → 46 km³/yr): Donald Haines's public claim that "the river is bigger now" is directionally right, at a smaller magnitude than his 30 → 40 framing. About half of the rise tracks annual precipitation at watershed stations; the rest is unexplained at station level. The <em>peak-step</em> regime change has a sharp 2017 shape and a regulated-reach spatial concentration that climate forcing cannot reproduce. The two findings are additive, not competing — a bigger river, plus spring peaks that operations are not holding down.
+    <strong>Corrected December 2026</strong> · Figure 9 said nine stations (six have enough record), called Rouyn a downstream station and its +36% "modest", and said upper-basin snow trends down without noting Parent's rise. Figure 8 called a regression that explains 4% of the variance a "conservative test".
   </div>
   <div class="right">
     github.com/aachtenberg/<br>ottawa-river-freshet<br>
-    <span style="opacity:0.5">v7 · DEC 2026</span>
+    <span style="opacity:0.5">v8 · DEC 2026</span>
   </div>
 </div>
 

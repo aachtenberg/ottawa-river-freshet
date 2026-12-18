@@ -77,7 +77,6 @@ html, body {
   font-size: 21px;
   line-height: 1.4;
   color: var(--ink-soft);
-  max-width: 950px;
   margin-bottom: 36px;
   letter-spacing: -0.005em;
 }
@@ -365,7 +364,6 @@ svg.hydraulic {
   color: var(--ink-soft);
   line-height: 1.55;
   margin-bottom: 16px;
-  max-width: 920px;
 }
 .regression-subtitle strong { color: var(--ink); font-weight: 600; }
 .regression-finding-grid {
@@ -435,7 +433,6 @@ svg.hydraulic {
   color: var(--ink-soft);
   line-height: 1.5;
   margin-bottom: 18px;
-  max-width: 920px;
 }
 .cascade-grid {
   display: grid;
@@ -532,7 +529,6 @@ svg.hydraulic {
   line-height: 1.35;
   color: var(--ink);
   margin-bottom: 14px;
-  max-width: 920px;
   letter-spacing: -0.01em;
 }
 .live-kpi-grid {
@@ -575,7 +571,6 @@ svg.hydraulic {
   font-size: 12px;
   line-height: 1.55;
   color: var(--ink-soft);
-  max-width: 920px;
 }
 .live-callout .body p { margin-bottom: 6px; }
 .live-callout .body p:last-child { margin-bottom: 0; }
@@ -610,6 +605,13 @@ svg.hydraulic {
   white-space: nowrap;
 }
 .footer strong { color: var(--ink); font-weight: 600; }
+
+/* Wrapping: text runs to the full width of its container and never ends on a stranded word. */
+body { text-wrap: pretty; }
+/* Headings and figure subtitles that run to a second line split evenly instead. */
+h1, h2, h3, .driver-headline, .question, .heading, .lead,
+.chart-subtitle, .comparison-subtitle, .timeline-subtitle, .hydraulic-subtitle,
+.figure-subtitle, .bars-subtitle { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -742,7 +744,7 @@ svg.hydraulic {
     <div class="regression-finding refutes">
       <div class="k">Test 3 · Climate forcing</div>
       <div class="v">No coherent step</div>
-      <div class="ctx">Apr+May precipitation across watershed ECCC stations: <strong>−4% to +36%</strong>. March snow: <strong>−15% Témiscamingue, +20% Ottawa CDA</strong>. Mixed, station-dependent, with snow trending <em>down</em> at the upper basin. No climate step that could mathematically deliver a +19% basin-flow step.</div>
+      <div class="ctx">Apr+May precipitation across watershed ECCC stations: <strong>−4% to +36%</strong>. March snow: <strong>−15% Témiscamingue, +20% Ottawa CDA</strong>. Mixed, station-dependent, with snow <em>down</em> at two of three upper-basin stations. No climate step that could mathematically deliver a +19% basin-flow step.</div>
     </div>
   </div>
 
@@ -809,7 +811,7 @@ svg.hydraulic {
   </div>
   <div class="right">
     github.com/aachtenberg/<br>ottawa-river-freshet<br>
-    <span style="opacity:0.5">v6 · DEC 2026</span>
+    <span style="opacity:0.5">v7 · DEC 2026</span>
   </div>
 </div>
 

@@ -8,6 +8,14 @@ data — method and sources at the bottom. Companion to Exhibit B (Winter
 Baseline) in the case file and to the daily-brief series in
 `freshet-public/data/daily-briefs/`.*
 
+*Corrected 2026-12-18: Exhibit B has been corrected since this note was
+written. Against 2017–2025 the 2026 winter level was +10 cm, not +14, so
+the range under Question 2 is "5 to 10 cm". The exhibit no longer argues
+that a high winter baseline carries forward onto the peak: across
+1973–2025 the winter level explains under 1% of the variation in the
+spring peak. Its Figure 2b also shows 2026 dipping below the median at
+the turn of March before rising, not staying elevated throughout.*
+
 ---
 
 ## In plain language

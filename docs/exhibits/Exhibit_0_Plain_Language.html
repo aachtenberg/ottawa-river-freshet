@@ -79,7 +79,6 @@ html, body {
   font-size: 22px;
   line-height: 1.4;
   color: var(--ink-soft);
-  max-width: 950px;
   margin-bottom: 36px;
   letter-spacing: -0.005em;
 }
@@ -115,7 +114,6 @@ html, body {
   line-height: 1.6;
   color: var(--ink-soft);
   margin-bottom: 14px;
-  max-width: 900px;
 }
 .body-text strong { color: var(--ink); font-weight: 600; }
 .body-text em { color: var(--ink); font-style: italic; }
@@ -403,6 +401,13 @@ html, body {
   white-space: nowrap;
 }
 .footer strong { color: var(--ink); font-weight: 600; }
+
+/* Wrapping: text runs to the full width of its container and never ends on a stranded word. */
+body { text-wrap: pretty; }
+/* Headings and figure subtitles that run to a second line split evenly instead. */
+h1, h2, h3, .driver-headline, .question, .heading, .lead,
+.chart-subtitle, .comparison-subtitle, .timeline-subtitle, .hydraulic-subtitle,
+.figure-subtitle, .bars-subtitle { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -589,7 +594,7 @@ html, body {
   <h2 class="section-heading">Five tests, one consistent picture.</h2>
   <ol class="numbered-list">
     <li><strong>Count the floods.</strong> One super-flood in 45 years, then four in ten: an 18-fold jump in rate, dated to 2016–2017. (Exhibit A)</li>
-    <li><strong>Look upstream of the freshet.</strong> Reservoir levels going into spring have been higher than they used to be, before any snow melts. (Exhibit B)</li>
+    <li><strong>Look at the starting line.</strong> Lac Coulonge went into the 2026 freshet 10 cm above its 2017–2025 winter average, before any snow melted. On its own that settles little: over 53 years the winter level has not predicted the peak. (Exhibit B)</li>
     <li><strong>Compare storage to inflow.</strong> The 130 km of river above Bryson holds a great deal of water, and in the 30-year record the lake is barely lowered before the melt: about 7 cm. Whether it could be lowered further is one of the questions put to the operators. (Exhibits C and D)</li>
     <li><strong>Test the climate alternative.</strong> Cold-season precipitation is roughly flat. Headwater snow is trending down, not up. The jump in peak flow lands sharply at 2017, and no climate record has that shape. (Exhibit E; Exhibit H shows it as a picture.)</li>
     <li><strong>Test the "river is bigger" claim head-on.</strong> Yes, annual flow is up about 17%. But that is a smooth ramp through the 2010s, not a sharp 2017 step: different shape, different cause. (Exhibit E, Test C addendum)</li>
@@ -600,7 +605,7 @@ html, body {
   <div class="label">The fair question · 1</div>
   <div class="question">"If the river is bigger, isn't the flooding inevitable?"</div>
   <div class="answer">
-    No — and the planning board's own number proves it. They say their reservoir management took <strong>120 cm</strong> off the 2019 Lac Coulonge peak. That is a working lever roughly four times bigger than the +17% volume increase would imply. <strong>The river being bigger doesn't mean the spring peaks have to be higher.</strong> It means adapting the timing and depth of the drawdown as the river changes. That hasn't happened: the pre-2017 playbook is still being run against about 17% more water.
+    No — and the planning board's own number proves it. They say their reservoir management took <strong>120 cm</strong> off the 2019 Lac Coulonge peak. That lever is twice the 59 cm by which the average peak has risen. <strong>The river being bigger doesn't mean the spring peaks have to be higher.</strong> It means adapting the timing and depth of the drawdown as the river changes. That hasn't happened: the pre-2017 playbook is still being run against about 17% more water.
   </div>
 </div>
 
@@ -622,7 +627,7 @@ html, body {
   <ol class="numbered-list">
     <li><strong>Move the spring drawdown target earlier — to mid-March instead of April 1.</strong> A bigger river with an earlier freshet needs a bigger buffer, ready sooner: lower the reservoirs further in the low-flow winter window, when operators have full control. (This is Dan Poole / ORFA's specific ask.)</li>
     <li><strong>Index the drawdown depth to the snowpack.</strong> Deeper in a heavy snow year, lighter in a light one. The snowpack data is available months in advance; the current playbook doesn't use it.</li>
-    <li><strong>Enforce the rules that already exist.</strong> Hydro-Québec's own published plan for Carillon sets a spring-flood ceiling of 40.08 m on the headpond once the Hull dock passes 42.61 m, as it did throughout the 2026 freshet. The headpond sat <strong>about 40 cm above</strong> that ceiling the whole time. On 9 May it was still <strong>44 cm above</strong> and rising while Carillon cut its releases by 8.3%: moving away from compliance, not toward it. The framework exists; no one is enforcing it. (Exhibit F)</li>
+    <li><strong>Enforce the rules that already exist.</strong> Hydro-Québec's own published plan for Carillon sets a spring-flood ceiling of 40.08 m on the headpond once the Hull dock passes 42.61 m, as it did throughout the 2026 freshet. The headpond sat <strong>about 40 cm above</strong> that ceiling the whole time, and barely moved. The framework exists; no one is enforcing it. (Exhibit F)</li>
   </ol>
 </div>
 
@@ -637,7 +642,7 @@ html, body {
   <div class="read-next-label">If you want the receipts, read these next</div>
   <div class="read-next-list">
     <div class="row"><div class="badge">A</div><div><strong>Regime Change</strong> — the 18-fold jump in super-floods.</div></div>
-    <div class="row"><div class="badge">B</div><div><strong>Winter Baseline</strong> — pre-freshet levels are up.</div></div>
+    <div class="row"><div class="badge">B</div><div><strong>Winter Baseline</strong> — where the 2026 freshet started from.</div></div>
     <div class="row"><div class="badge">C</div><div><strong>Storage Capacity</strong> — how much water the reach above Bryson holds.</div></div>
     <div class="row"><div class="badge">D</div><div><strong>Bryson Timeline</strong> — the refurbishment, the floods, and what the dam's readings show.</div></div>
     <div class="row"><div class="badge">E</div><div><strong>Climate Tested</strong> — five ways climate can't be the sole explanation.</div></div>
@@ -649,11 +654,11 @@ html, body {
 
 <div class="footer">
   <div class="left">
-    <strong>About this exhibit.</strong> Compiled May 2026 by a Lac Coulonge property owner with contributions from a multi-year flood watch group. Every number is sourced and reproducible from <code>github.com/aachtenberg/ottawa-river-freshet</code>: the full case file is <code>docs/analysis/Freshet_2026_Complete_Summary.md</code>, the scripts are in <code>ingesters/climate-history/</code>, and live telemetry is at <code>freshet.xgrunt.com</code>. <strong>This is not a polished government report. It is a homeowner's investigation made open so others can verify it, build on it, or refute it.</strong> <strong>Corrected December 2026:</strong> earlier versions said the Bryson dam pond was held high through the 2026 flood. Eight months of readings show it ran about a metre lower during the flood than since, and that the lake follows the river's flow, not the pond. That claim is withdrawn.
+    <strong>About this exhibit.</strong> Compiled May 2026 by a Lac Coulonge property owner with contributions from a multi-year flood watch group. Every number is sourced and reproducible from <code>github.com/aachtenberg/ottawa-river-freshet</code>: the full case file is <code>docs/analysis/Freshet_2026_Complete_Summary.md</code>, the scripts are in <code>ingesters/climate-history/</code>, and live telemetry is at <code>freshet.xgrunt.com</code>. <strong>This is not a polished government report. It is a homeowner's investigation made open so others can verify it, build on it, or refute it.</strong> <strong>Corrected December 2026:</strong> earlier versions said the Bryson dam pond was held high through the 2026 flood. Eight months of readings show it ran about a metre lower during the flood than since, and that the lake follows the river's flow, not the pond. That claim is withdrawn. Also corrected: the Carillon overshoot (about 40 cm; earlier versions said 40 to 50), what the winter baseline shows, and a comparison of the reservoir lever with the rise in volume that had no stated basis.
   </div>
   <div class="right">
     github.com/aachtenberg/<br>ottawa-river-freshet<br>
-    <span style="opacity:0.5">v7 · DEC 2026</span>
+    <span style="opacity:0.5">v8 · DEC 2026</span>
   </div>
 </div>
 

@@ -81,7 +81,6 @@ html, body {
   font-size: 21px;
   line-height: 1.4;
   color: var(--ink-soft);
-  max-width: 950px;
   margin-bottom: 36px;
   letter-spacing: -0.005em;
 }
@@ -380,6 +379,13 @@ html, body {
   white-space: nowrap;
 }
 .footer strong { color: var(--ink); font-weight: 600; }
+
+/* Wrapping: text runs to the full width of its container and never ends on a stranded word. */
+body { text-wrap: pretty; }
+/* Headings and figure subtitles that run to a second line split evenly instead. */
+h1, h2, h3, .driver-headline, .question, .heading, .lead,
+.chart-subtitle, .comparison-subtitle, .timeline-subtitle, .hydraulic-subtitle,
+.figure-subtitle, .bars-subtitle { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -589,7 +595,7 @@ html, body {
   </div>
   <div class="right">
     github.com/aachtenberg/<br>ottawa-river-freshet<br>
-    <span style="opacity:0.5">v3 · DEC 2026</span>
+    <span style="opacity:0.5">v4 · DEC 2026</span>
   </div>
 </div>
 

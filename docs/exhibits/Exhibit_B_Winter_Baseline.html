@@ -77,7 +77,6 @@ html, body {
   font-size: 22px;
   line-height: 1.35;
   color: var(--ink-soft);
-  max-width: 920px;
   margin-bottom: 36px;
   letter-spacing: -0.005em;
 }
@@ -233,6 +232,13 @@ svg.chart {
   background: var(--ink);
   margin: 4px 0 16px;
 }
+
+/* Wrapping: text runs to the full width of its container and never ends on a stranded word. */
+body { text-wrap: pretty; }
+/* Headings and figure subtitles that run to a second line split evenly instead. */
+h1, h2, h3, .driver-headline, .question, .heading, .lead,
+.chart-subtitle, .comparison-subtitle, .timeline-subtitle, .hydraulic-subtitle,
+.figure-subtitle, .bars-subtitle { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -246,43 +252,43 @@ svg.chart {
 
 <h1 class="headline">
   Before the snow even melted,<br>
-  the river was already <span class="accent">too high.</span>
+  the river was <span class="accent">already high.</span>
 </h1>
 
 <p class="deck">
-  Lac Coulonge spent January and February 2026 sitting consistently above its prior-decade winter band.
-  This is before any spring runoff. It is the level the freshet starts from. A higher starting line means a higher peak — every centimetre.
+  Through January and February 2026 Lac Coulonge averaged higher than in any winter since 2016, and 10 cm above its 2017–2025 average.
+  This is before any spring runoff. It is the level the freshet starts from.
 </p>
-<p class="deck" style="font-size:15px; font-style:normal; max-width:950px; margin-bottom:30px; color:var(--ink); border-left:3px solid var(--ink); padding-left:14px;">
+<p class="deck" style="font-size:15px; font-style:normal; margin-bottom:30px; color:var(--ink); border-left:3px solid var(--ink); padding-left:14px;">
   <strong>Scope note.</strong> Lac Coulonge alone does not have the storage capacity to absorb a freshet on its own — that is exactly the case file's point. The community's policy ask is for snowpack-indexed drawdown across the system (Baskatong, Bark Lake, Cabonga, and the run-of-river headponds together), not a Lac Coulonge–only intervention. This exhibit is purely descriptive: the river was already higher than usual when the freshet started.
 </p>
 
 <div class="stats">
   <div class="stat">
     <div class="label">2026 Winter avg</div>
-    <div class="figure">106.56</div>
+    <div class="figure">106.55</div>
     <div class="unit">metres above sea level<br>(Jan 1 – Feb 27)</div>
   </div>
   <div class="stat">
     <div class="label">2017–2025 avg</div>
-    <div class="figure">106.42</div>
+    <div class="figure">106.45</div>
     <div class="unit">metres above sea level<br>(prior nine years)</div>
   </div>
   <div class="stat hot">
     <div class="label">Baseline shift</div>
-    <div class="figure">+14<span style="font-size:24px">cm</span></div>
-    <div class="unit">2026 winter mean above<br>recent-decade winter mean</div>
+    <div class="figure">+10<span style="font-size:24px">cm</span></div>
+    <div class="unit">2026 winter mean above<br>the 2017–2025 winter mean</div>
   </div>
   <div class="stat hot">
-    <div class="label">Translates to</div>
-    <div class="figure">+14<span style="font-size:24px">cm</span></div>
-    <div class="unit">on the freshet peak,<br>under same melt conditions</div>
+    <div class="label">Peak that followed</div>
+    <div class="figure">108.63</div>
+    <div class="unit">metres on April 20,<br>fourth-highest since 1972</div>
   </div>
 </div>
 
 <div class="chart-block">
   <div class="chart-title">Figure 2 · Daily water level at Lac Coulonge · Jan 1 – Feb 27</div>
-  <div class="chart-subtitle">Each line is one year. 2026 in bold. The river ran higher all winter than in any recent year.</div>
+  <div class="chart-subtitle">Each line is one year, 2026 in bold. Only 2016 averaged higher; on February 27, 2026 stood within a centimetre of 2017 and 2019.</div>
   <div class="chart-wrap">
     <svg class="chart" viewBox="0 0 1080 460" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
       <g id="chart-content"></g>
@@ -292,7 +298,7 @@ svg.chart {
 
 <div class="chart-block">
   <div class="chart-title">Figure 2b · Pre-freshet trajectory · Feb 27 – Apr 14, 2026 vs prior super-flood years vs ORRPB long-run median</div>
-  <div class="chart-subtitle">The buffer was never released. 2026 stayed elevated through March and into April; prior super-flood years drew down to or below median first.</div>
+  <div class="chart-subtitle">2026 dipped below the long-run median in early March, then rose to 41 cm above it by April 14. On that date 2019 and 2023 sat at the median, and 2017 was already 47 cm higher than 2026.</div>
   <div class="chart-wrap">
     <svg class="chart2b" viewBox="0 0 1080 460" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
       <g id="chart2b-content"></g>
@@ -314,7 +320,7 @@ svg.chart {
     <div class="label">What followed</div>
     <div class="divider" style="background: var(--accent);"></div>
     <div class="quote">
-      Lac Coulonge peaked at <strong>108.63 m</strong> on April 20 — the fourth-highest peak in the modern era. The 2026 winter baseline was approximately 14 cm above the recent-decade average. The 2026 freshet peak was approximately 14 cm above the average of the four super-flood years.
+      Lac Coulonge peaked at <strong>108.63 m</strong> on April 20 — the fourth-highest peak since 1972. That is 67 cm above the average peak of the nine years before it, and lower than two of the three earlier super-floods (2019 and 2023).
     </div>
     <div class="source">— Source: ORRPB and Quebec MSP Vigilance gauge data (station 1195)</div>
   </div>
@@ -322,20 +328,21 @@ svg.chart {
 
 <div class="footer">
   <div class="left">
-    <strong>Sources</strong> · Fig 2: daily Lac Coulonge level Jan 1–Feb 27, 2016–2026, from HQ records via ORRPB and Vigilance API (station 1195). Fig 2b: ORRPB daily values for Feb 27–Apr 14 in 2016, 2017, 2018, 2019, 2023, 2026 + ORRPB long-run daily median; 2026 daily = mean of 24 hourly readings.
-    <strong>Why this matters</strong> · Winter baseline can't be snowmelt or spring rain — neither has occurred yet. It reflects how much water upstream reservoirs and headponds hold before the freshet starts. Higher baseline = less buffer = higher peak under any melt scenario. Operational signal, not weather signal.
+    <strong>Sources</strong> · Both figures: ORRPB's daily Lac Coulonge record, <code>data/lac-coulonge-daily-1990-2026.csv</code>. Fig 2: Jan 1–Feb 27, 2016–2026. Fig 2b: Feb 27–Apr 14 in 2016, 2017, 2018, 2019, 2023 and 2026, with ORRPB's long-run daily median.
+    <strong>What it shows, and what it does not</strong> · A winter level can't be snowmelt or spring rain — neither has occurred yet. It reflects how much water is coming down the regulated river before the freshet starts, which in a cold, dry winter like 2025–26 is mostly what upstream operators release. It does not set the peak: across 1973–2025 the January–February level explains under 1% of the year-to-year variation in the spring peak (r² = 0.004), and 2023, the lowest winter of the decade, produced the third-highest peak on record.
     <strong>Corrected December 2026</strong> · A May 2026 note here said live Bryson telemetry confirmed the high baseline, with the headpond "held in a 47 cm band at 104.20–104.67 m". That is withdrawn. The band was the range of ten days of flood readings; the dam pond ran about a metre lower through the flood than it has since, and it is a different water level from the lake this exhibit measures. See <code>data/community-notes/2026-12-18_bryson_pond_is_not_the_lake.md</code>.
+    <strong>Also corrected December 2026</strong> · In versions 1 to 4, Figure 2's lines for 2016–2025 did not match ORRPB's daily record. Both figures are now drawn from it, and the baseline shift is 10 cm, not 14. Those versions also said 2026 sat "consistently above its prior-decade winter band" (2016 ran higher on 31 of the 58 days), that the baseline "translates to +14 cm on the freshet peak", that the peak was about 14 cm above the average of the four super-flood years (it was 14 cm <em>below</em>), and that "the buffer was never released" (2026 dipped below the median at the turn of March). Those claims are withdrawn.
   </div>
   <div class="right">
     github.com/aachtenberg/<br>ottawa-river-freshet<br>
-    <span style="opacity:0.5">v4 · DEC 2026</span>
+    <span style="opacity:0.5">v5 · DEC 2026</span>
   </div>
 </div>
 
 </div>
 
 <script>
-const dataRaw = {"days": ["Jan 01", "Jan 02", "Jan 03", "Jan 04", "Jan 05", "Jan 06", "Jan 07", "Jan 08", "Jan 09", "Jan 10", "Jan 11", "Jan 12", "Jan 13", "Jan 14", "Jan 15", "Jan 16", "Jan 17", "Jan 18", "Jan 19", "Jan 20", "Jan 21", "Jan 22", "Jan 23", "Jan 24", "Jan 25", "Jan 26", "Jan 27", "Jan 28", "Jan 29", "Jan 30", "Jan 31", "Feb 01", "Feb 02", "Feb 03", "Feb 04", "Feb 05", "Feb 06", "Feb 07", "Feb 08", "Feb 09", "Feb 10", "Feb 11", "Feb 12", "Feb 13", "Feb 14", "Feb 15", "Feb 16", "Feb 17", "Feb 18", "Feb 19", "Feb 20", "Feb 21", "Feb 22", "Feb 23", "Feb 24", "Feb 25", "Feb 26", "Feb 27"], "years": {"2016": [106.63, 106.55, 106.48, 106.5, 106.51, 106.53, 106.55, 106.55, 106.55, 106.5, 106.55, 106.6, 106.62, 106.71, 106.73, 106.74, 106.76, 106.81, 106.83, 106.85, 106.84, 106.78, 106.7, 106.65, 106.6, 106.59, 106.61, 106.63, 106.64, 106.62, 106.62, 106.63, 106.61, 106.6, 106.55, 106.55, 106.58, 106.6, 106.58, 106.55, 106.55, 106.56, 106.55, 106.54, 106.53, 106.55, 106.56, 106.57, 106.56, 106.54, 106.52, 106.5, 106.45, 106.42, 106.43, 106.42, 106.4, 106.3], "2017": [106.18, 106.17, 106.17, 106.18, 106.18, 106.2, 106.18, 106.16, 106.18, 106.2, 106.22, 106.24, 106.27, 106.3, 106.33, 106.36, 106.4, 106.42, 106.44, 106.45, 106.46, 106.45, 106.46, 106.45, 106.44, 106.45, 106.46, 106.47, 106.48, 106.48, 106.46, 106.46, 106.46, 106.45, 106.44, 106.42, 106.4, 106.38, 106.42, 106.45, 106.46, 106.46, 106.46, 106.46, 106.46, 106.46, 106.47, 106.47, 106.46, 106.45, 106.46, 106.47, 106.47, 106.46, 106.46, 106.46, 106.47, 106.47], "2018": [106.55, 106.5, 106.45, 106.42, 106.4, 106.38, 106.42, 106.5, 106.5, 106.5, 106.5, 106.5, 106.42, 106.4, 106.4, 106.42, 106.45, 106.42, 106.4, 106.42, 106.45, 106.46, 106.48, 106.5, 106.52, 106.5, 106.45, 106.45, 106.45, 106.45, 106.5, 106.5, 106.48, 106.42, 106.42, 106.45, 106.5, 106.55, 106.55, 106.55, 106.55, 106.55, 106.5, 106.45, 106.42, 106.42, 106.42, 106.45, 106.45, 106.45, 106.4, 106.38, 106.3, 106.27, 106.25, 106.3, 106.32, 106.3], "2019": [106.47, 106.46, 106.45, 106.44, 106.42, 106.42, 106.5, 106.5, 106.55, 106.6, 106.55, 106.5, 106.5, 106.5, 106.51, 106.49, 106.48, 106.47, 106.45, 106.5, 106.55, 106.5, 106.48, 106.45, 106.45, 106.43, 106.44, 106.45, 106.46, 106.46, 106.46, 106.46, 106.45, 106.45, 106.46, 106.5, 106.5, 106.55, 106.6, 106.58, 106.5, 106.45, 106.45, 106.5, 106.55, 106.55, 106.55, 106.5, 106.5, 106.55, 106.5, 106.48, 106.46, 106.45, 106.46, 106.48, 106.5, 106.46], "2020": [106.34, 106.33, 106.32, 106.3, 106.3, 106.27, 106.27, 106.3, 106.34, 106.42, 106.45, 106.5, 106.51, 106.52, 106.5, 106.48, 106.5, 106.49, 106.45, 106.45, 106.5, 106.5, 106.5, 106.5, 106.51, 106.5, 106.51, 106.51, 106.5, 106.51, 106.51, 106.5, 106.51, 106.5, 106.5, 106.55, 106.5, 106.5, 106.46, 106.46, 106.45, 106.46, 106.5, 106.5, 106.55, 106.52, 106.51, 106.5, 106.51, 106.5, 106.48, 106.47, 106.46, 106.45, 106.43, 106.45, 106.48, 106.5], "2021": [106.35, 106.34, 106.35, 106.32, 106.3, 106.3, 106.32, 106.34, 106.3, 106.29, 106.28, 106.29, 106.3, 106.32, 106.3, 106.27, 106.3, 106.32, 106.31, 106.32, 106.3, 106.32, 106.32, 106.32, 106.32, 106.32, 106.32, 106.45, 106.42, 106.45, 106.46, 106.45, 106.42, 106.4, 106.42, 106.42, 106.42, 106.43, 106.43, 106.42, 106.45, 106.45, 106.45, 106.46, 106.46, 106.46, 106.5, 106.5, 106.5, 106.5, 106.51, 106.49, 106.46, 106.43, 106.43, 106.46, 106.5, 106.49], "2022": [106.15, 106.14, 106.18, 106.2, 106.3, 106.34, 106.4, 106.42, 106.42, 106.4, 106.42, 106.45, 106.45, 106.42, 106.4, 106.39, 106.42, 106.45, 106.45, 106.42, 106.42, 106.45, 106.5, 106.55, 106.55, 106.5, 106.5, 106.5, 106.5, 106.55, 106.5, 106.42, 106.42, 106.45, 106.5, 106.5, 106.5, 106.55, 106.55, 106.55, 106.55, 106.55, 106.55, 106.55, 106.55, 106.5, 106.45, 106.42, 106.4, 106.42, 106.45, 106.42, 106.42, 106.42, 106.42, 106.4, 106.4, 106.4], "2023": [106.18, 106.18, 106.2, 106.2, 106.2, 106.22, 106.22, 106.3, 106.3, 106.27, 106.25, 106.27, 106.3, 106.3, 106.3, 106.3, 106.32, 106.32, 106.32, 106.31, 106.3, 106.32, 106.32, 106.3, 106.27, 106.27, 106.27, 106.3, 106.32, 106.32, 106.32, 106.32, 106.32, 106.3, 106.32, 106.3, 106.32, 106.32, 106.3, 106.31, 106.32, 106.3, 106.3, 106.3, 106.3, 106.3, 106.32, 106.3, 106.32, 106.3, 106.3, 106.32, 106.45, 106.45, 106.46, 106.45, 106.45, 106.46], "2024": [106.24, 106.27, 106.42, 106.5, 106.46, 106.5, 106.55, 106.42, 106.42, 106.45, 106.5, 106.5, 106.45, 106.45, 106.42, 106.42, 106.45, 106.45, 106.46, 106.45, 106.42, 106.4, 106.42, 106.4, 106.42, 106.42, 106.4, 106.4, 106.42, 106.4, 106.36, 106.38, 106.4, 106.4, 106.36, 106.34, 106.34, 106.32, 106.34, 106.36, 106.34, 106.36, 106.36, 106.34, 106.34, 106.34, 106.4, 106.42, 106.43, 106.45, 106.45, 106.45, 106.42, 106.4, 106.4, 106.43, 106.45, 106.25], "2025": [106.46, 106.43, 106.42, 106.44, 106.42, 106.45, 106.46, 106.5, 106.52, 106.52, 106.52, 106.52, 106.52, 106.5, 106.5, 106.51, 106.52, 106.53, 106.53, 106.53, 106.5, 106.5, 106.5, 106.45, 106.46, 106.45, 106.45, 106.42, 106.42, 106.46, 106.5, 106.5, 106.45, 106.45, 106.45, 106.45, 106.45, 106.5, 106.52, 106.52, 106.52, 106.5, 106.5, 106.45, 106.45, 106.5, 106.52, 106.52, 106.52, 106.52, 106.52, 106.52, 106.52, 106.52, 106.52, 106.52, 106.52, 106.53], "2026": [106.35, 106.39, 106.42, 106.45, 106.49, 106.52, 106.54, 106.55, 106.54, 106.54, 106.53, 106.53, 106.54, 106.56, 106.56, 106.57, 106.57, 106.58, 106.59, 106.6, 106.6, 106.58, 106.56, 106.55, 106.55, 106.57, 106.59, 106.59, 106.58, 106.58, 106.57, 106.55, 106.54, 106.55, 106.55, 106.57, 106.58, 106.58, 106.58, 106.58, 106.58, 106.58, 106.59, 106.58, 106.57, 106.58, 106.58, 106.58, 106.58, 106.58, 106.59, 106.59, 106.6, 106.61, 106.61, 106.6, 106.59, 106.59]}};
+const dataRaw = {"days": ["Jan 01", "Jan 02", "Jan 03", "Jan 04", "Jan 05", "Jan 06", "Jan 07", "Jan 08", "Jan 09", "Jan 10", "Jan 11", "Jan 12", "Jan 13", "Jan 14", "Jan 15", "Jan 16", "Jan 17", "Jan 18", "Jan 19", "Jan 20", "Jan 21", "Jan 22", "Jan 23", "Jan 24", "Jan 25", "Jan 26", "Jan 27", "Jan 28", "Jan 29", "Jan 30", "Jan 31", "Feb 01", "Feb 02", "Feb 03", "Feb 04", "Feb 05", "Feb 06", "Feb 07", "Feb 08", "Feb 09", "Feb 10", "Feb 11", "Feb 12", "Feb 13", "Feb 14", "Feb 15", "Feb 16", "Feb 17", "Feb 18", "Feb 19", "Feb 20", "Feb 21", "Feb 22", "Feb 23", "Feb 24", "Feb 25", "Feb 26", "Feb 27"], "years": {"2016": [106.63, 106.62, 106.6, 106.57, 106.55, 106.52, 106.47, 106.45, 106.44, 106.47, 106.52, 106.53, 106.63, 106.71, 106.73, 106.73, 106.75, 106.75, 106.77, 106.82, 106.85, 106.83, 106.78, 106.72, 106.67, 106.64, 106.63, 106.62, 106.64, 106.62, 106.56, 106.55, 106.58, 106.56, 106.55, 106.56, 106.58, 106.58, 106.55, 106.54, 106.56, 106.54, 106.51, 106.48, 106.54, 106.59, 106.58, 106.55, 106.55, 106.56, 106.55, 106.55, 106.55, 106.55, 106.55, 106.56, 106.55, 106.55], "2017": [106.38, 106.35, 106.34, 106.4, 106.45, 106.5, 106.54, 106.55, 106.52, 106.54, 106.56, 106.54, 106.55, 106.53, 106.49, 106.49, 106.48, 106.46, 106.48, 106.48, 106.48, 106.48, 106.49, 106.51, 106.52, 106.51, 106.51, 106.51, 106.5, 106.5, 106.51, 106.51, 106.5, 106.52, 106.48, 106.49, 106.48, 106.52, 106.55, 106.53, 106.51, 106.48, 106.49, 106.52, 106.53, 106.55, 106.56, 106.55, 106.56, 106.54, 106.56, 106.55, 106.57, 106.57, 106.57, 106.59, 106.59, 106.59], "2018": [106.44, 106.43, 106.47, 106.47, 106.45, 106.4, 106.44, 106.53, 106.48, 106.46, 106.48, 106.49, 106.5, 106.49, 106.5, 106.5, 106.51, 106.51, 106.5, 106.52, 106.52, 106.53, 106.54, 106.52, 106.5, 106.5, 106.5, 106.49, 106.51, 106.51, 106.5, 106.52, 106.47, 106.52, 106.53, 106.51, 106.5, 106.52, 106.52, 106.5, 106.5, 106.51, 106.52, 106.52, 106.52, 106.5, 106.49, 106.5, 106.53, 106.54, 106.52, 106.47, 106.47, 106.48, 106.5, 106.52, 106.53, 106.5], "2019": [106.47, 106.43, 106.41, 106.42, 106.49, 106.51, 106.51, 106.52, 106.54, 106.53, 106.48, 106.51, 106.51, 106.5, 106.51, 106.49, 106.52, 106.5, 106.49, 106.51, 106.5, 106.54, 106.53, 106.52, 106.49, 106.5, 106.5, 106.5, 106.53, 106.52, 106.53, 106.53, 106.53, 106.53, 106.53, 106.51, 106.5, 106.54, 106.57, 106.57, 106.6, 106.57, 106.54, 106.57, 106.57, 106.58, 106.57, 106.58, 106.57, 106.56, 106.57, 106.59, 106.6, 106.59, 106.59, 106.56, 106.55, 106.59], "2020": [106.36, 106.35, 106.32, 106.29, 106.27, 106.29, 106.34, 106.32, 106.35, 106.32, 106.29, 106.41, 106.44, 106.46, 106.45, 106.39, 106.43, 106.44, 106.51, 106.52, 106.51, 106.53, 106.53, 106.53, 106.52, 106.52, 106.5, 106.47, 106.46, 106.46, 106.47, 106.49, 106.52, 106.54, 106.54, 106.52, 106.52, 106.52, 106.51, 106.54, 106.55, 106.56, 106.56, 106.56, 106.56, 106.55, 106.55, 106.5, 106.49, 106.48, 106.47, 106.52, 106.53, 106.48, 106.46, 106.48, 106.5, 106.53], "2021": [106.34, 106.35, 106.34, 106.32, 106.31, 106.29, 106.29, 106.32, 106.33, 106.32, 106.32, 106.32, 106.32, 106.29, 106.29, 106.28, 106.25, 106.27, 106.31, 106.34, 106.41, 106.44, 106.46, 106.52, 106.49, 106.43, 106.43, 106.43, 106.43, 106.4, 106.37, 106.34, 106.33, 106.4, 106.46, 106.49, 106.49, 106.53, 106.5, 106.5, 106.46, 106.39, 106.48, 106.51, 106.53, 106.53, 106.51, 106.54, 106.55, 106.55, 106.52, 106.51, 106.5, 106.49, 106.46, 106.52, 106.56, 106.52], "2022": [106.16, 106.14, 106.28, 106.35, 106.34, 106.3, 106.32, 106.37, 106.39, 106.39, 106.4, 106.43, 106.45, 106.47, 106.5, 106.51, 106.53, 106.52, 106.53, 106.49, 106.49, 106.46, 106.45, 106.47, 106.49, 106.46, 106.42, 106.38, 106.41, 106.43, 106.45, 106.45, 106.48, 106.5, 106.54, 106.53, 106.55, 106.58, 106.52, 106.46, 106.43, 106.38, 106.34, 106.37, 106.42, 106.42, 106.41, 106.38, 106.34, 106.37, 106.37, 106.37, 106.36, 106.31, 106.28, 106.33, 106.4, 106.29], "2023": [106.19, 106.17, 106.17, 106.18, 106.17, 106.17, 106.18, 106.21, 106.2, 106.18, 106.19, 106.24, 106.25, 106.3, 106.32, 106.33, 106.33, 106.32, 106.31, 106.32, 106.32, 106.31, 106.29, 106.27, 106.29, 106.32, 106.32, 106.32, 106.31, 106.34, 106.37, 106.38, 106.35, 106.29, 106.39, 106.47, 106.51, 106.52, 106.52, 106.49, 106.43, 106.38, 106.35, 106.36, 106.37, 106.38, 106.37, 106.32, 106.32, 106.39, 106.46, 106.47, 106.47, 106.47, 106.49, 106.48, 106.48, 106.47], "2024": [106.24, 106.21, 106.22, 106.21, 106.17, 106.16, 106.21, 106.19, 106.25, 106.28, 106.3, 106.32, 106.41, 106.5, 106.56, 106.59, 106.58, 106.6, 106.58, 106.57, 106.54, 106.53, 106.56, 106.59, 106.57, 106.57, 106.58, 106.58, 106.57, 106.56, 106.55, 106.54, 106.51, 106.48, 106.47, 106.44, 106.39, 106.35, 106.33, 106.37, 106.37, 106.39, 106.39, 106.38, 106.31, 106.25, 106.24, 106.27, 106.33, 106.35, 106.35, 106.36, 106.34, 106.31, 106.36, 106.35, 106.32, 106.25], "2025": [106.38, 106.46, 106.43, 106.42, 106.48, 106.48, 106.46, 106.49, 106.56, 106.61, 106.59, 106.56, 106.54, 106.51, 106.51, 106.5, 106.51, 106.5, 106.43, 106.42, 106.44, 106.43, 106.45, 106.49, 106.49, 106.49, 106.45, 106.45, 106.45, 106.47, 106.47, 106.47, 106.48, 106.48, 106.48, 106.48, 106.48, 106.5, 106.51, 106.5, 106.47, 106.44, 106.4, 106.41, 106.44, 106.45, 106.46, 106.46, 106.43, 106.47, 106.5, 106.52, 106.54, 106.54, 106.51, 106.52, 106.55, 106.56], "2026": [106.35, 106.38, 106.41, 106.42, 106.44, 106.49, 106.53, 106.54, 106.53, 106.54, 106.56, 106.56, 106.55, 106.57, 106.58, 106.57, 106.59, 106.58, 106.55, 106.55, 106.6, 106.56, 106.53, 106.53, 106.57, 106.59, 106.58, 106.58, 106.57, 106.59, 106.56, 106.58, 106.58, 106.57, 106.53, 106.51, 106.56, 106.54, 106.54, 106.58, 106.56, 106.54, 106.56, 106.59, 106.57, 106.53, 106.57, 106.58, 106.57, 106.59, 106.59, 106.57, 106.56, 106.57, 106.61, 106.61, 106.59, 106.58]}};
 const days = dataRaw.days;
 const yearsData = dataRaw.years;
 const yearKeys = Object.keys(yearsData).map(Number).sort();
@@ -515,7 +522,8 @@ content.appendChild(annoVal);
 // Use the median of all prior-year final values
 const priorFinals = yearKeys.filter(yr => yr !== 2026).map(yr => yearsData[yr][N - 1]).sort((a,b) => a-b);
 const medianPriorFinal = priorFinals[Math.floor(priorFinals.length / 2)];
-const priorY = y(medianPriorFinal);
+// Keep it clear of the 2026 label when the two endpoints are close
+const priorY = Math.max(y(medianPriorFinal), endpointY + 32);
 const priorAnno = document.createElementNS(SVG_NS, 'text');
 priorAnno.setAttribute('x', endpointX + 10);
 priorAnno.setAttribute('y', priorY - 4);
@@ -555,7 +563,7 @@ content.appendChild(priorRange);
     "2018": [106.50,106.52,106.52,106.53,106.52,106.51,106.50,106.50,106.52,106.52,106.51,106.50,106.50,106.49,106.50,106.49,106.48,106.45,106.42,106.39,106.43,106.46,106.47,106.45,106.48,106.52,106.49,106.45,106.46,106.43,106.45,106.42,106.36,106.26,106.26,106.26,106.28,106.24,106.25,106.24,106.23,106.23,106.23,106.21,106.22,106.21,106.18],
     "2019": [106.59,106.60,106.60,106.60,106.61,106.60,106.58,106.57,106.58,106.57,106.55,106.55,106.59,106.59,106.58,106.57,106.58,106.58,106.57,106.58,106.59,106.60,106.59,106.57,106.58,106.60,106.59,106.58,106.57,106.57,106.58,106.60,106.60,106.60,106.59,106.58,106.58,106.57,106.56,106.57,106.60,106.59,106.62,106.56,106.53,106.53,106.52],
     "2023": [106.47,106.47,106.48,106.51,106.50,106.51,106.51,106.53,106.53,106.53,106.53,106.55,106.56,106.56,106.57,106.57,106.54,106.54,106.56,106.51,106.42,106.37,106.33,106.28,106.20,106.18,106.22,106.21,106.20,106.19,106.20,106.20,106.21,106.22,106.22,106.25,106.25,106.28,106.33,106.29,106.26,106.24,106.26,106.30,106.27,106.27,106.46],
-    "2026": [106.58,106.56,106.48,106.47,106.49,106.46,106.41,106.38,106.44,106.59,106.60,106.58,106.58,106.58,106.56,106.57,106.57,106.58,106.59,106.59,106.58,106.56,106.58,106.58,106.57,106.57,106.55,106.56,106.56,106.55,106.54,106.51,106.48,106.48,106.46,106.48,106.46,106.49,106.52,106.60,106.67,106.70,106.69,106.65,106.64,106.67,106.78]
+    "2026": [106.58,106.51,106.47,106.49,106.48,106.44,106.39,106.37,106.54,106.61,106.59,106.56,106.60,106.56,106.57,106.57,106.57,106.58,106.59,106.60,106.56,106.57,106.58,106.57,106.57,106.56,106.54,106.58,106.55,106.55,106.53,106.49,106.48,106.47,106.48,106.47,106.48,106.48,106.56,106.63,106.70,106.69,106.67,106.63,106.65,106.69,106.90]
   };
   // Long-run daily median across the historical record (ORRPB-published)
   const median = [106.51,106.51,106.50,106.50,106.50,106.50,106.50,106.50,106.50,106.50,106.50,106.50,106.51,106.51,106.51,106.51,106.50,106.50,106.50,106.49,106.49,106.48,106.48,106.47,106.47,106.47,106.46,106.46,106.45,106.45,106.43,106.44,106.43,106.44,106.44,106.45,106.46,106.46,106.45,106.47,106.47,106.46,106.45,106.44,106.45,106.46,106.49];
@@ -721,7 +729,7 @@ content.appendChild(priorRange);
   }
   const last = N2 - 1;
   // Only annotate 2026 + median at the right edge — per-year labels live inline above each line
-  annotate(last, yrs["2026"][last], '2026', '+29 cm above median · still elevated', '#b3261e', '700');
+  annotate(last, yrs["2026"][last], '2026', '+41 cm above median', '#b3261e', '700');
   annotate(last, median[last], 'long-run median', null, '#2c333a', '600');
 
   // Title for the median line, near its midpoint

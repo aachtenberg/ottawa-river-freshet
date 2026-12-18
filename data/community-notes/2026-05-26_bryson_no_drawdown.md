@@ -4,6 +4,8 @@
 
 *Corrected 2026-12-18: this note treats the Fort-Coulonge gauge as "the head pond directly upstream of the Bryson dam" and says a 47 cm operating band "gets held year-round". Both are wrong. The lake and the dam pond are different water levels, and the band was only the range of ten days of flood readings. The numbers below are correct for the lake. See [The Bryson dam pond is not Lac Coulonge](2026-12-18_bryson_pond_is_not_the_lake.md).*
 
+*Also corrected 2026-12-18: this note quotes Exhibit B as saying "the buffer was never released", that prior super-flood years "drew down to or below median first" while 2026 did not, and that the higher starting line is worth "+14 cm on the freshet peak". Exhibit B has withdrawn all three. In ORRPB's daily record 2026 dipped below the median at the turn of March and 2019 never went below it, and across 1973–2025 the winter level does not predict the peak (r² = 0.004). The 30-year median figures below are unaffected.*
+
 ## Plain language summary
 
 Lac Coulonge (the property's lake, which is also the head pond directly upstream of the Bryson dam) shows essentially no operator-driven drawdown before freshet. The 30-year median (1991 to 2020) holds the lake at about 106.50 m through January and February, dips just 7 cm to a low of 106.43 m on March 29, then rises 54 cm to peak at 106.97 m in late April. For a dam that nominally participates in basin flood management, that is no flood-management posture at all.

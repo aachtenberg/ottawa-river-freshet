@@ -80,7 +80,6 @@ html, body {
   font-size: 21px;
   line-height: 1.4;
   color: var(--ink-soft);
-  max-width: 950px;
   margin-bottom: 36px;
   letter-spacing: -0.005em;
 }
@@ -157,13 +156,11 @@ html, body {
   line-height: 1.4;
   color: var(--ink-soft);
   margin-bottom: 16px;
-  max-width: 920px;
 }
 .layer-body {
   font-size: 13px;
   line-height: 1.6;
   color: var(--ink-soft);
-  max-width: 980px;
 }
 .layer-body strong { color: var(--ink); font-weight: 600; }
 .layer-body em { font-style: italic; }
@@ -313,6 +310,13 @@ html, body {
   font-size: 10px;
   white-space: nowrap;
 }
+
+/* Wrapping: text runs to the full width of its container and never ends on a stranded word. */
+body { text-wrap: pretty; }
+/* Headings and figure subtitles that run to a second line split evenly instead. */
+h1, h2, h3, .driver-headline, .question, .heading, .lead,
+.chart-subtitle, .comparison-subtitle, .timeline-subtitle, .hydraulic-subtitle,
+.figure-subtitle, .bars-subtitle { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -337,8 +341,8 @@ html, body {
 <div class="stats-band">
   <div class="stat">
     <div class="label">Carillon amont above WMP ceiling</div>
-    <div class="figure">+41 cm</div>
-    <div class="detail">Operating maximum 40.08 m during spring flood. Observed 40.49 m daily mean.<br><strong>13 of 13 days</strong> in observed window, with the Hull dock trigger met every day.</div>
+    <div class="figure">+42 cm</div>
+    <div class="detail">Operating maximum 40.08 m during spring flood. Observed 40.50 m daily mean.<br><strong>13 of 13 days</strong> in observed window, with the Hull dock trigger met every day.</div>
   </div>
   <div class="stat">
     <div class="label">McNeil ORRPB recs not implemented</div>
@@ -375,7 +379,7 @@ html, body {
   </table>
 
   <div class="layer-body">
-    <p>The 13-day daily-average comparison against live HQ open-data telemetry (Hull dock = station 1-3675; Carillon amont = station 1-2968):</p>
+    <p>Daily averages from HQ open-data telemetry (Hull dock = station 1-3675; Carillon amont = station 1-2968). Every third day of the 13 is shown; the report has them all:</p>
   </div>
 
   <table>
@@ -383,17 +387,17 @@ html, body {
       <tr><th>Day (UTC)</th><th>Hull dock (m)</th><th>Above 42.61?</th><th>Carillon amont (m)</th><th>vs 40.08 ceiling</th></tr>
     </thead>
     <tbody>
-      <tr><td class="cell-num">2026-04-22</td><td class="cell-num">44.466</td><td class="cell-violation"><strong>+1.86 m</strong></td><td class="cell-num">40.538</td><td class="cell-violation"><strong>+0.46 m</strong></td></tr>
-      <tr><td class="cell-num">2026-04-25</td><td class="cell-num">44.227</td><td class="cell-violation"><strong>+1.62 m</strong></td><td class="cell-num">40.467</td><td class="cell-violation"><strong>+0.39 m</strong></td></tr>
-      <tr><td class="cell-num">2026-04-28</td><td class="cell-num">44.074</td><td class="cell-violation"><strong>+1.46 m</strong></td><td class="cell-num">40.444</td><td class="cell-violation"><strong>+0.36 m</strong></td></tr>
-      <tr><td class="cell-num">2026-05-01</td><td class="cell-num">44.095</td><td class="cell-violation"><strong>+1.49 m</strong></td><td class="cell-num">40.451</td><td class="cell-violation"><strong>+0.37 m</strong></td></tr>
-      <tr><td class="cell-num">2026-05-04</td><td class="cell-num">43.973</td><td class="cell-violation"><strong>+1.36 m</strong></td><td class="cell-num">40.471</td><td class="cell-violation"><strong>+0.39 m</strong></td></tr>
-      <tr><td><strong>13-day range</strong></td><td class="cell-num"><strong>43.97 – 44.47</strong></td><td class="cell-violation"><strong>every day</strong></td><td class="cell-num"><strong>40.43 – 40.54</strong></td><td class="cell-violation"><strong>+0.36 to +0.46 m</strong></td></tr>
+      <tr><td class="cell-num">2026-04-22</td><td class="cell-num">44.466</td><td class="cell-violation"><strong>+1.86 m</strong></td><td class="cell-num">40.508</td><td class="cell-violation"><strong>+0.43 m</strong></td></tr>
+      <tr><td class="cell-num">2026-04-25</td><td class="cell-num">44.227</td><td class="cell-violation"><strong>+1.62 m</strong></td><td class="cell-num">40.500</td><td class="cell-violation"><strong>+0.42 m</strong></td></tr>
+      <tr><td class="cell-num">2026-04-28</td><td class="cell-num">44.074</td><td class="cell-violation"><strong>+1.46 m</strong></td><td class="cell-num">40.503</td><td class="cell-violation"><strong>+0.42 m</strong></td></tr>
+      <tr><td class="cell-num">2026-05-01</td><td class="cell-num">44.095</td><td class="cell-violation"><strong>+1.49 m</strong></td><td class="cell-num">40.503</td><td class="cell-violation"><strong>+0.42 m</strong></td></tr>
+      <tr><td class="cell-num">2026-05-04</td><td class="cell-num">43.952</td><td class="cell-violation"><strong>+1.34 m</strong></td><td class="cell-num">40.496</td><td class="cell-violation"><strong>+0.42 m</strong></td></tr>
+      <tr><td><strong>13-day range</strong></td><td class="cell-num"><strong>43.95 – 44.47</strong></td><td class="cell-violation"><strong>every day</strong></td><td class="cell-num"><strong>40.50 – 40.52</strong></td><td class="cell-violation"><strong>+0.42 to +0.44 m</strong></td></tr>
     </tbody>
   </table>
 
   <div class="layer-takeaway">
-    <strong>Hull dock was above the 42.61 m servitude threshold every day in the observed window — by 1.36 to 1.86 m, not borderline.</strong> The 40.08 m ceiling was in effect, and Carillon amont sat 36 to 46 cm above it the entire time. The case file's previous framing of the directive as a <em>floor</em> understated the constraint: the published envelope is a 46 cm <em>band</em> with a binding floor (39.62 m) and a binding ceiling (40.08 m), and operations sat outside the ceiling.
+    <strong>Hull dock was above the 42.61 m servitude threshold every day in the observed window — by 1.34 to 1.86 m, not borderline.</strong> The 40.08 m ceiling was in effect, and Carillon amont's daily mean sat 42 to 44 cm above it the entire time. The case file's previous framing of the directive as a <em>floor</em> understated the constraint: the published envelope is a 46 cm <em>band</em> with a binding floor (39.62 m) and a binding ceiling (40.08 m), and operations sat outside the ceiling.
   </div>
 
   <div class="layer-body" style="margin-top:14px; font-size:12px;">
@@ -480,7 +484,7 @@ html, body {
       </tr>
       <tr>
         <td class="cell-num">May 2026</td>
-        <td>Live telemetry shows Carillon amont 36–46 cm above the published spring-flood ceiling, with the trigger condition unambiguously met — see F.1.</td>
+        <td>Live telemetry shows Carillon amont 42–44 cm above the published spring-flood ceiling, with the trigger condition unambiguously met — see F.1.</td>
         <td><span class="status-pill fail">Same posture, observed</span></td>
       </tr>
     </tbody>
@@ -513,10 +517,12 @@ html, body {
     F.3 — Documented MNRF correspondence chain 2021–2023 (private case-file archive, paraphrased in summary doc); Ontario MNR ministerial letter ref 354-2025-356, May 30 2025.
     <strong>What this is not</strong>
     A claim that any specific official acted in bad faith. The pattern is structural: each layer cited a higher or parallel authority. The argument is that the system as a whole has not produced correction, not that any single actor failed individually.
+    <strong>Corrected December 2026</strong>
+    The Carillon column of the F.1 table in versions 1 to 4 did not match the gauge record. Recomputed from Hydro-Québec's 297 hourly readings, the daily mean was 40.50 to 40.52 m on all 13 days, 42 to 44 cm above the ceiling (hourly readings: 40 to 46 cm). Earlier versions showed 40.44 to 40.54 m and an overshoot of 36 to 46 cm. Hull on 4 May is now the full-day mean. The finding stands: above the ceiling every day.
   </div>
   <div class="right">
     github.com/aachtenberg/<br>ottawa-river-freshet<br>
-    <span style="opacity:0.5">v4 · DEC 2026</span>
+    <span style="opacity:0.5">v5 · DEC 2026</span>
   </div>
 </div>
 
