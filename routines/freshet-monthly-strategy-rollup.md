@@ -109,15 +109,17 @@ forward.
 
 Evidence-grade, dated, appendable to the case file.
 
-**Bryson headpond vs the 104.20–104.67 m operating band:**
+**Bryson dam pond level** (a record, not an exceedance: no operating band is
+published for Bryson, and the 104.20–104.67 m range used until 2026-12-18 was
+the first ten days of readings, taken during the 2026 flood; see
+`data/community-notes/2026-12-18_bryson_pond_is_not_the_lake.md`):
 
 | Measure | Value |
 |---|---|
-| Days in month with headpond above 104.67 m | N of M |
-| Longest consecutive run (with dates) | |
-| Max exceedance (cm above 104.67, date) | |
-| Mean exceedance on breach days (cm) | |
-| Month-end state + running streak (from last weekly rollup) | |
+| Month min, max and mean (m) | |
+| Largest one-day change (cm, date) | |
+| Lac Coulonge above the dam pond, month min and max (m) | |
+| Month-end level (m) | |
 
 **Carillon §15.3.5.1 (spring-flood ceiling 40.08 m, in force while Hull
 dock > 42.61 m):**

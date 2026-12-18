@@ -153,9 +153,15 @@ Then three lines of arithmetic:
 The single source of truth for multi-day state. The daily brief anchors its
 milestone bookkeeping on this table, so keep the format stable.
 
+The "Bryson headpond vs 104.20–104.67 m band" streak was retired on
+2026-12-18 and must not be carried forward from earlier rollups. No operating
+band is published for Bryson; that range was the first ten days of readings,
+taken during the 2026 flood (see
+`data/community-notes/2026-12-18_bryson_pond_is_not_the_lake.md`). Report the
+dam pond's weekly min–max in the level table below, with no breach count.
+
 | Streak | Current state | Since (date) | Days | Basis |
 |---|---|---|---|---|
-| Bryson headpond vs 104.20–104.67 m band | in band / above by X cm | | | dam_levels 1-2964 (this week) + prior-rollup anchor |
 | Hull dock vs 42.61 m servitude trigger | above / below | | | dam_levels 1-3675 + prior-rollup anchor |
 | Carillon amont vs 40.08 m ceiling (only meaningful while trigger active) | compliant / overshoot | | | dam_levels 1-2968 + prior-rollup anchor |
 | Témiscaming outflow vs 400 m³/s | above / below | | | orrpb_river_flows (full history — compute directly) |

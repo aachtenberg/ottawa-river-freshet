@@ -496,7 +496,6 @@ button.corr-name:hover { text-decoration: underline; }
 .tlog-axis span { position: absolute; top: 0; white-space: nowrap; padding-left: 4px; }
 .tlog .grid { stroke: var(--grid-dot); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .tlog .lvl { fill: none; stroke: var(--text); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
-.tlog .ceil { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 .a-turb { fill: var(--turb); } .a-spill { fill: var(--spill); } .a-track { fill: var(--track); }
 .op-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-muted); }
 .sw { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; vertical-align: -1px; }
@@ -1079,9 +1078,11 @@ button.corr-name:hover { text-decoration: underline; }
 const API_BASE = 'https://inedit.geo.securite.gouv.qc.ca';
 // Hydro-Québec Bryson headpond (amont). Distinct from Lac Coulonge 1195 —
 // the dam pond sits well downstream of the Mansfield/Fort-Coulonge reach.
+// The pond has no published operating limit. Until 2026-12 this page drew
+// one at 104.67 m: that was the top of the first ten days of readings, all
+// taken during the 2026 flood, when the pond ran about a metre below the
+// 105.4 to 105.6 m it has held since. See the community note of 2026-12-18.
 const BRYSON_AMONT_ID = '1-2964';
-const BRYSON_CEILING_M = 104.67;
-const BRYSON_BAND_LOW_M = 104.20;
 // Hydro Météo gauges that sit on the Overview as local heroes when transmitting.
 const LOCAL_HYDRO_METEO_IDS = [1279, 1004];
 const HERO_SLOTS = {
@@ -1547,7 +1548,7 @@ function heroLevelDecimals(stationId) { return HERO_CM_STATIONS.has(stationId) ?
 
 // Y-axis bounds for a hero chart, or null to let Chart.js fit the data.
 // Overlays widen the range first (Lac Coulonge historical peaks within
-// 0.5 m, the Bryson operating band), then the span is floored: the gauges
+// 0.5 m), then the span is floored: the gauges
 // report in 1 cm steps, and on a quiet week the lake moves ~4 cm in three
 // days — an axis fitted to that turned each step into a quarter-height riser
 // (2026-10-24). The floor runs LAST so an overlay can't shrink the axis back
@@ -1563,11 +1564,6 @@ function heroYBounds(plotted, stationId) {
       hi = Math.max(dataMax, ...nearby.map(p => p.level)) + 0.03;
       bounded = true;
     }
-  }
-  if (stationId === BRYSON_AMONT_ID) {
-    lo = Math.min(dataMin, BRYSON_BAND_LOW_M) - 0.05;
-    hi = Math.max(dataMax, BRYSON_CEILING_M) + 0.05;
-    bounded = true;
   }
   if (hi - lo < HERO_MIN_SPAN_M) {
     const mid = (hi + lo) / 2;
@@ -2789,14 +2785,22 @@ async function checkOrrpbStatus() {
   } catch (_) { /* best-effort */ }
 }
 
-function brysonCeilingDelta(levelM) {
-  const aboveCm = Math.round((levelM - BRYSON_CEILING_M) * 100);
-  const cm = Math.abs(aboveCm);
-  const dir = aboveCm >= 0 ? 'above' : 'below';
-  return {
-    aboveCm,
-    text: `${cm} cm ${dir} its ${BRYSON_CEILING_M.toFixed(2)} m operating limit`,
-  };
+// How far Lac Coulonge stands above the Bryson dam pond, in metres, or null
+// without a current reading of both. The two are different water levels: in
+// 2026 the gap ran from 0.3 m at low water to 4 m at the flood peak, because
+// the lake follows the river's flow and not the pond. Pure; covered by
+// tests/test_dashboard_brysongap.mjs.
+function brysonLakeGap(pondM, lakeSeries, nowMs) {
+  const r = lakeSeries && lakeSeries.readings;
+  const last = r && r.length ? r[r.length - 1] : null;
+  if (pondM == null || !last || last.valeur == null) return null;
+  const at = parseVigilance(last.date_prise_valeur);
+  if (!at || nowMs - at.getTime() > FALLBACK_STALE_H * 3600 * 1000) return null;
+  return last.valeur - pondM;
+}
+function brysonLakeGapText(pondM) {
+  const gap = brysonLakeGap(pondM, lastData && lastData[1195], Date.now());
+  return gap == null ? '' : enfr(`Lac Coulonge is ${gap.toFixed(2)} m higher`, `Le lac Coulonge est ${gap.toFixed(2)} m plus haut`);
 }
 
 // Bryson's turbine state for its watch point: whether the units are running,
@@ -2870,10 +2874,9 @@ function renderCards(data, yearRanges = {}) {
       : `${changeArrow(c24)} ${signedCm(c24)} cm / 24 h`;
     let chip, note;
     if (item.id === BRYSON_AMONT_ID) {
-      const { aboveCm } = brysonCeilingDelta(latest.valeur);
-      const side = aboveCm >= 0 ? 'above' : 'below';
-      chip = `<span class="chip ${aboveCm >= 0 ? 's2' : 's1'}">${aboveCm >= 0 ? 'Above its limit' : 'Within its limit'}</span>`;
-      note = `${Math.abs(aboveCm)} cm ${side} its ${BRYSON_CEILING_M.toFixed(2)} m operating limit. <span class="bryson-turbine">${brysonTurbineText()}</span>`;
+      const gap = brysonLakeGapText(latest.valeur);
+      chip = stateChip(0);
+      note = `${gap ? `${gap}. ` : ''}<span class="bryson-turbine">${brysonTurbineText()}</span>`;
     } else {
       chip = stateChip(getEffectiveEtat(m), isEffectiveEtatSynthetic(m));
       const windowPk = classifyPeak(d.readings, latest);
@@ -2921,10 +2924,7 @@ function renderChart(stationId, d) {
   const isBryson = stationId === BRYSON_AMONT_ID;
   const dp = heroLevelDecimals(stationId);
   const thresholds = isBryson
-    ? [
-        { val: BRYSON_CEILING_M, label: 'Operating limit', color: '#E24B4A' },
-        { val: BRYSON_BAND_LOW_M, label: 'Usual low', color: '#888' },
-      ]
+    ? []
     : (m.seuils_niv || []).map(s => ({
         val: s.valeur,
         label: THRESHOLD_COLORS[s.type]?.label || s.type,
@@ -2951,7 +2951,7 @@ function renderChart(stationId, d) {
     ? ` · ${yrScope}: high <strong>${displayLevel(m, yr.max.valeur).toFixed(2)}</strong>, low <strong>${displayLevel(m, yr.min.valeur).toFixed(2)} m</strong>`
     : '';
   const statusLbl = isBryson
-    ? brysonCeilingDelta(latest.valeur).text
+    ? brysonLakeGapText(latest.valeur)
     : m.etat_niv ? `Flood state: ${ETAT_LABELS[m.etat_niv]}` : '';
   document.getElementById(cfg.infoId).innerHTML =
     `${nowLbl} · ${peakLbl} <strong>${dispPeak.toFixed(dp)} m</strong> at ${timeLabel(peak.date_prise_valeur)}${yrLbl}${statusLbl ? ` · ${statusLbl}` : ''}`;
@@ -3441,13 +3441,8 @@ function renderSummary(lcData, yearRange) {
   const marginTile = marginCm > 0
     ? { v: `${marginCm.toFixed(0)} cm`, l: isDeclined ? 'Room left below the cottage bricks at the peak' : 'Room left below the cottage bricks now' }
     : { v: 'Reached', l: `Water at the cottage bricks (${BRICKS_M.toFixed(2)} m)` };
-  const br = lastData && lastData[BRYSON_AMONT_ID];
-  const brLatest = br && br.readings && br.readings[br.readings.length - 1];
   let thirdTile = '';
-  if (brLatest) {
-    const { aboveCm } = brysonCeilingDelta(brLatest.valeur);
-    thirdTile = `<div class="hero-stat wide-only"><div class="v">${Math.abs(aboveCm)} cm</div><div class="l">Bryson dam pond ${aboveCm >= 0 ? 'above' : 'below'} its ${BRYSON_CEILING_M.toFixed(2)} m operating limit</div></div>`;
-  } else if (yearLow) {
+  if (yearLow) {
     thirdTile = `<div class="hero-stat wide-only"><div class="v">${yearLow.valeur.toFixed(2)} m</div><div class="l">${wholeYear ? `${rangeYear} low` : `Low ${rangeScope}`}</div></div>`;
   }
 
@@ -5565,14 +5560,13 @@ async function renderBrysonFeature() {
   let lvlSvg = '', lvlCap = enfr('Water behind the dam', 'Niveau du bief amont');
   if (lv.length > 1) {
     const vals = lv.map(l => l.level_m);
-    const lo = Math.min(...vals, BRYSON_CEILING_M), hi = Math.max(...vals, BRYSON_CEILING_M);
+    const lo = Math.min(...vals), hi = Math.max(...vals);
     const yl = v => 20 + (1 - (v - lo) / ((hi - lo) || 1)) * 28;
     const step = Math.ceil(lv.length / 600);
     const pts = lv.filter((_, i) => i % step === 0 || i === lv.length - 1)
       .map(l => `${flow.x(new Date(l.time).getTime()).toFixed(1)},${yl(l.level_m).toFixed(1)}`).join(' ');
-    lvlSvg = `<line class="ceil" x1="0" x2="${W}" y1="${yl(BRYSON_CEILING_M).toFixed(1)}" y2="${yl(BRYSON_CEILING_M).toFixed(1)}"/><polyline class="lvl" points="${pts}"/>`;
-    lvlCap = enfr(`Water behind the dam, ${Math.min(...vals).toFixed(2)} to ${Math.max(...vals).toFixed(2)} m (dashed: ${BRYSON_CEILING_M.toFixed(2)} limit)`,
-      `Bief amont ${Math.min(...vals).toFixed(2)} à ${Math.max(...vals).toFixed(2)} m (pointillé : plafond ${BRYSON_CEILING_M.toFixed(2)})`);
+    lvlSvg = `<polyline class="lvl" points="${pts}"/>`;
+    lvlCap = enfr(`Water behind the dam, ${lo.toFixed(2)} to ${hi.toFixed(2)} m`, `Bief amont, de ${lo.toFixed(2)} à ${hi.toFixed(2)} m`);
   }
   const months = [];
   const d = new Date(flow.t0); d.setUTCDate(1); d.setUTCHours(5, 0, 0, 0); d.setUTCMonth(d.getUTCMonth() + 1);
@@ -5593,15 +5587,15 @@ async function renderBrysonFeature() {
   const first = new Date(rel[0].time).getTime();
   const since = opDay(first);
   const hpNow = lv.length ? lv[lv.length - 1].level_m : null;
-  const hpDelta = hpNow == null ? null : Math.round((hpNow - BRYSON_CEILING_M) * 100);
+  const hpGap = hpNow == null ? '' : brysonLakeGapText(hpNow);
   el.className = 'op-feature';
   el.innerHTML = `
-    <div class="hero-head"><h2 class="eyebrow">${enfr('Bryson dam: when the turbines ran', 'Barrage de Bryson : marche des turbines')}</h2><span class="hero-note">${enfr(`The dam that holds Lac Coulonge. Hourly, since ${since}.`, `Le barrage qui retient le lac Coulonge. Données horaires depuis le ${since}`)}</span></div>
+    <div class="hero-head"><h2 class="eyebrow">${enfr('Bryson dam: when the turbines ran', 'Barrage de Bryson : marche des turbines')}</h2><span class="hero-note">${enfr(`The dam downstream of Lac Coulonge. Hourly, since ${since}.`, `Le barrage en aval du lac Coulonge. Données horaires depuis le ${since}`)}</span></div>
     <p class="hero-lede">${lede}</p>
     <div class="hero-stats">
       <div class="hero-stat"><div class="v">${outages.length}</div><div class="l">${enfr(`Turbine stoppages since ${since}`, `Arrêts des turbines depuis le ${since}`)}</div></div>
       <div class="hero-stat"><div class="v">${opDuration(offMs)}</div><div class="l">${enfr(`Total time stopped, ${Math.round(offMs / spanMs * 100)}% of the record`, `Durée totale d'arrêt, ${Math.round(offMs / spanMs * 100)} % de la période`)}</div></div>
-      <div class="hero-stat"><div class="v">${hpNow != null ? hpNow.toFixed(2) + ' m' : NA()}</div><div class="l">${enfr('Water behind the dam now', 'Bief amont actuel')}${hpDelta == null ? '' : enfr(`, ${Math.abs(hpDelta)} cm ${hpDelta >= 0 ? 'above' : 'below'} its ${BRYSON_CEILING_M.toFixed(2)} m limit`, `, ${Math.abs(hpDelta)} cm ${hpDelta >= 0 ? 'au-dessus' : 'en dessous'} du plafond de ${BRYSON_CEILING_M.toFixed(2)} m`)}</div></div>
+      <div class="hero-stat"><div class="v">${hpNow != null ? hpNow.toFixed(2) + ' m' : NA()}</div><div class="l">${enfr('Water behind the dam now', 'Bief amont actuel')}${hpGap ? `. ${hpGap}` : ''}</div></div>
     </div>
     <div>
       <div class="tlog">

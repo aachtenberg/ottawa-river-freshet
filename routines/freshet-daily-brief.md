@@ -146,7 +146,7 @@ plain-language version above is for the lay reader.
 | Tailwater (aval, m) | | | |
 | Δh (head differential, m) | | | |
 
-Note any change of >5% in any value, or any breach of the 47-cm headpond operating band (104.20–104.67 m).
+Note any change of >5% in any value. Report the headpond as a level and its 24 h change only. **Do not describe it as above, below or within an operating band, limit or ceiling, and do not count days against one.** No operating band is published for Bryson: the 104.20–104.67 m range that briefs used until 2026-12-18 was the range of the first ten days of readings, taken during the 2026 flood, when the dam pond ran about a metre below the 105.3–105.6 m it has held since (see `data/community-notes/2026-12-18_bryson_pond_is_not_the_lake.md`). The "Bryson amont above band" streak in earlier briefs and rollups is retired; do not carry it forward. A high spill share at Bryson is also not a sign of a held pond: the turbines pass about 300 m³/s, so anything the river sends beyond that must spill.
 
 ## Main-stem cascade (HQ centrales, m³/s total release)
 
@@ -219,7 +219,7 @@ Quote any change in the forecast text or numeric forecasts at Lac Coulonge / Bri
 
 List anything that warrants attention. Examples:
 - Bryson posture change >5% in any series
-- Headpond breaks operating band
+- Bryson dam pond moves more than 15 cm in a day (its usual daily change is about 2 cm)
 - **Carillon §15.3.5.1 directive overshoot** when Hull dock > 42.61 m and Carillon amont > 40.08 m (report magnitude in cm). Conversely, if the trigger transitions from active to inactive (Hull falls below 42.61 m), note that explicitly — it changes which ceiling applies.
 - Lake deviates from ORRPB forecast by >3 cm
 - Any cascade site showing 0% spill suddenly going to high spill (or vice versa)

@@ -822,9 +822,9 @@ The strongest version of the operations indictment — *Bryson amplifies the lak
 
 1. **The +59 cm peak shift is real, but driven by changes in the inflow distribution** (more years with big freshets), not per-event amplification.
 2. **The basin-flow step concentrates sharply at 2017**, with no matching climate step.
-3. **The live Bryson telemetry** (HQ open-data feed, May 2026) shows the headpond held at the top of its operating band (104.20–104.67 m) through 10 days of peak inflow, with 86% spill share — the operating-regime change is now directly observable.
+3. **[Withdrawn December 2026: see *Correction, December 2026* under Exhibit D.]** **The live Bryson telemetry** (HQ open-data feed, May 2026) shows the headpond held at the top of its operating band (104.20–104.67 m) through 10 days of peak inflow, with 86% spill share — the operating-regime change is now directly observable.
 
-**The strengthened argument:** even granting whatever climate signal does exist, a dam built to manage river flow has an obligation to adapt its operating posture as inflow patterns change. Continuing the same posture — or, per the live data, moving to one that holds the headpond *higher* under bigger inflows — is the policy failure the community is asking about. The argument no longer requires winning the climate-attribution debate; it asks a governance question that stands independently. See Exhibit D Figure 7 + Live Observation panel and Exhibit E Figures 9–10.
+**The strengthened argument:** even granting whatever climate signal does exist, a dam built to manage river flow has an obligation to adapt its operating posture as inflow patterns change. Continuing the same posture under bigger inflows is the policy failure the community is asking about. The argument no longer requires winning the climate-attribution debate; it asks a governance question that stands independently. See Exhibit D Figure 7 + Live Observation panel and Exhibit E Figures 9–10.
 
 ### Snowpack-indexed drawdown — the missing rule
 
@@ -1193,9 +1193,40 @@ The Bryson Generating Station was rehabilitated 2017–2023 (planning ~2017, Uni
 
 4. **Lac Coulonge yearly peak data 1972–2026** compiled from ORRPB historical records (Exhibit A).
 
-5. **Live Hydro-Québec open-data feed** (May 2026 onward, ingested hourly to TimescaleDB): Bryson amont (1-2964), Bryson aval (1-2965), Bryson centrale release (3-46). Through the 2026 freshet peak, the headpond was held in a 47 cm operating band (104.20–104.67 m) with 86% spill share — the operating-regime change the case file infers from gauge data is now directly observable. See Exhibit D Live Observation panel.
+5. **Live Hydro-Québec open-data feed** (May 2026 onward, ingested hourly to TimescaleDB): Bryson amont (1-2964), Bryson aval (1-2965), Bryson centrale release (3-46). Through the 2026 freshet peak the headpond read 104.20–104.67 m. **[Withdrawn December 2026: see *Correction, December 2026* under Exhibit D.]** Through the 2026 freshet peak, the headpond was held in a 47 cm operating band (104.20–104.67 m) with 86% spill share — the operating-regime change the case file infers from gauge data is now directly observable. See Exhibit D Live Observation panel.
+
+### Correction, December 2026 — the Bryson headpond is not Lac Coulonge, and it was not held high
+
+The three subsections that follow were written in May 2026 from twelve days of telemetry and said so: "by next freshet there will be a year of accumulated telemetry". Eight months of it are now in, and they contradict the reading those subsections gave. Full numbers, figure and script: [`data/community-notes/2026-12-18_bryson_pond_is_not_the_lake.md`](../../data/community-notes/2026-12-18_bryson_pond_is_not_the_lake.md).
+
+| Finding (22 April to 17 December 2026, daily means) | Value |
+|---|---|
+| Headpond through the flood (22 April to 24 May) | 104.04–104.54 m |
+| Headpond since 15 June | 105.30–105.60 m |
+| Headpond on 28 May, then on 30 May (12:00 UTC) | 103.83 m, then 105.02 m |
+| Lac Coulonge above the headpond | 0.29 m (3 November) to 4.01 m (22 April) |
+| Lac Coulonge level explained by Chenaux flow alone | R² 0.987, RMSE 8.1 cm |
+| Lake's movement with the headpond 1.10 m higher (30 May–2 June against 25–28 May) | 1 cm, relative to the flow fit |
+| Bryson's share of the river at the peak | 1,360 of 3,770 m³/s (36%) |
+| Bryson turbined flow, 95th percentile of all hours | 298 m³/s |
+
+**What is withdrawn.**
+
+- *"Bryson's amont is Lac Coulonge — the same body of water at different vertical datums"*, and every statement that a change in the headpond *"translates 1:1"* to the lake during freshet. A datum offset is a constant. The gap between the two gauges changed by 3.7 m in one season.
+- *"The 47 cm operating band (104.20–104.67 m)"*. No such band is published, as the chain-wide table below already noted. It was the range of the first days of readings, taken during the flood. The headpond has been above it every day since 30 May.
+- **Observation 1** below, that the flat headpond is "a control setpoint" held through the peak. It is a setpoint, but a low one: about a metre under the level held for the rest of the year.
+- **Observation 3** below, and its table of property impacts. The headpond was already about a metre lower than usual, the lake stood four metres above it, and when the headpond was raised by about a metre at the end of May the lake did not move.
+- The reading of the 83–91% spill share as an operating choice. With turbines that pass about 300 m³/s and 1,360 m³/s arriving, at least 78% must spill.
+- The Bryson half of **the chain-wide pattern**. Carillon's exceedance of its documented 40.08 m ceiling stands on its own evidence. Bryson's "same operational signature" does not: its headpond was low, not high.
+- In **the hydraulic continuity point**, "water backs up across the entire 130 km reach" as a description of floods. At low water the two levels are within half a metre and the statement may hold; at 1,500 m³/s and above the readings show it does not.
+
+**What stands.** Observation 2 (turbining is a small share of throughput). The refurbishment timeline and the primary-source quotes. The November 2025 notice of a 30–50 cm rise that "could be felt as far as Coulonge Lake", which concerns low water. The per-event, step-location and climate-forcing tests. And the disclosure questions.
+
+**What is not settled.** The record starts two days after the peak, so the rising limb is uncovered. There is no test of the headpond's effect on the lake at low water. This is one season; the pre-2017 headpond history is still the record that would answer the question properly.
 
 ### Live Bryson telemetry — daily breakdown and property-impact translation (added May 2026)
+
+*Superseded in part by the correction above. Kept as written.*
 
 The Hydro-Québec open-data feed has been ingested hourly since 2026-05-02 into the freshet stack's `dam_releases` and `dam_levels` hypertables. The first window of accumulated data (2026-04-22 → 2026-05-03, "free backfill" from HQ's rolling 10-day buffer captured on first ingest) shows the Bryson operating posture day-by-day:
 
@@ -1216,11 +1247,11 @@ The Hydro-Québec open-data feed has been ingested hourly since 2026-05-02 into 
 
 Three observations sharpen the regime-change argument from gauge-data inference into direct telemetry observation.
 
-**Observation 1 — the amont level is a control setpoint, not a consequence.** The headpond held in an 11 cm band (104.429 m → 104.538 m) across 12 consecutive days during a major freshet event. That is not what unmanaged water does. Inflow averaged ~1,350 m³/s across the window — to hold the level flat, total release was matched to inflow within minutes-to-hours. The matching Lac Coulonge level at Fort-Coulonge (Vigilance Station 1195) spent the same window in the 108.5–108.7 m band, covering the 108.48 m "water in backyard" threshold and the 108.52 m "crawl space" threshold every single day. Bryson's amont and Lac Coulonge are the same body of water at different vertical datums.
+**[Withdrawn December 2026: see *Correction, December 2026* under Exhibit D.]** **Observation 1 — the amont level is a control setpoint, not a consequence.** The headpond held in an 11 cm band (104.429 m → 104.538 m) across 12 consecutive days during a major freshet event. That is not what unmanaged water does. Inflow averaged ~1,350 m³/s across the window — to hold the level flat, total release was matched to inflow within minutes-to-hours. The matching Lac Coulonge level at Fort-Coulonge (Vigilance Station 1195) spent the same window in the 108.5–108.7 m band, covering the 108.48 m "water in backyard" threshold and the 108.52 m "crawl space" threshold every single day. Bryson's amont and Lac Coulonge are the same body of water at different vertical datums.
 
 **Observation 2 — turbining is irrelevant to the upstream flooding question.** Bryson's turbines passed 119–237 m³/s — between 9% and 17% of total throughput. The other 83–91% — between **1,106 and 1,299 m³/s** — went over the spillway. Spillway flow is non-revenue water; it would have flowed downstream under any operating posture. The lever for upstream level control is *total* release (turbines + spillway), not turbines specifically. Whether HQ runs Bryson's turbines or doesn't has no bearing on whether the cottage floods. **The relevant choice is gate position, and gate position is a setpoint, not a constraint.**
 
-**Observation 3 — a 30–60 cm reduction in held level translates 1:1 to Lac Coulonge and would have dried the property in 2026.** Applied to the 2026 thresholds:
+**[Withdrawn December 2026: see *Correction, December 2026* under Exhibit D.]** **Observation 3 — a 30–60 cm reduction in held level translates 1:1 to Lac Coulonge and would have dried the property in 2026.** Applied to the 2026 thresholds:
 
 | held level reduction | Lac Coulonge peak would be | Property impact |
 |---|---|---|
@@ -1237,7 +1268,7 @@ This evidence covers 12 days of one freshet. With the live ingester running, by 
 
 ### The chain-wide pattern (Exhibit D, expanded — added May 2026)
 
-The Bryson held-headpond posture documented above is consistent with — and most cleanly explained by — a *basin-wide* operating-philosophy shift across the regulated Outaouais cascade, not a single-facility consequence of the 2017–2023 refurbishment alone. The Carillon evidence makes this explicit.
+*The Bryson half of this subsection is withdrawn (see the correction above); the Carillon evidence stands.* The Bryson held-headpond posture documented above is consistent with — and most cleanly explained by — a *basin-wide* operating-philosophy shift across the regulated Outaouais cascade, not a single-facility consequence of the 2017–2023 refurbishment alone. The Carillon evidence makes this explicit.
 
 Carillon was *not* part of the Bryson 2017–2023 refurbishment. The Carillon Generating Station is a separate facility ~200 km downstream, run-of-river within its own operating envelope, owned and operated by Hydro-Québec independently of the Bryson rehab program. Yet the 2026 telemetry at Carillon shows the same operational signature documented at Bryson: a tightly held headpond during major-flood freshet conditions.
 
@@ -1281,13 +1312,13 @@ The strongest version of Exhibit D's argument is structured by elimination. The 
 - HQ's own published acknowledgment (Generation page, January 2026): *"Refurbishment work may therefore change the water head value."*
 - The MRC Pontiac November 2025 notice confirms a 30–50 cm test rise was *implemented*, not theoretical — establishing that decimeter-scale operating decisions are made at Bryson post-refurb without preceding public consultation about upstream impact.
 
-**The cm-level sensitivity is structural, not analytical.** Bryson's amont is Lac Coulonge — the same body of water at different vertical datums. Any cm-level shift in Bryson's operating range translates 1:1 to Lac Coulonge level during freshet. The Mansfield property's 2019-calibrated thresholds are spaced at 15–30 cm intervals (108.30, 108.48, 108.52, 108.75, 109.01). A 30 cm shift in the headpond operating range translates directly into the difference between "approaching" and "crawl space flooded" at the property. **The harm mechanism does not require dramatic operational changes — modest decimeter-scale licensing shifts during refurb are sufficient to move the property across multiple thresholds.**
+**[Withdrawn December 2026: see *Correction, December 2026* under Exhibit D.]** **The cm-level sensitivity is structural, not analytical.** Bryson's amont is Lac Coulonge — the same body of water at different vertical datums. Any cm-level shift in Bryson's operating range translates 1:1 to Lac Coulonge level during freshet. The Mansfield property's 2019-calibrated thresholds are spaced at 15–30 cm intervals (108.30, 108.48, 108.52, 108.75, 109.01). A 30 cm shift in the headpond operating range translates directly into the difference between "approaching" and "crawl space flooded" at the property. **The harm mechanism does not require dramatic operational changes — modest decimeter-scale licensing shifts during refurb are sufficient to move the property across multiple thresholds.**
 
 **The refurb is not the *cause* of climate-era inflows; it is the *period during which the operating response to those inflows was re-licensed*.** Whatever climate contribution exists, the freshet operating posture (held headponds, 83% spill share, narrow operating bands) is the controllable variable. The post-refurb operating posture sets the upstream-flood buffer; pre-refurb practice maintained more buffer. The refurb-period decisions about where to set the new operating envelope — made by HQ engineers, approved by MNRF, supported by ORRPB coordination — collectively determine how much of the climate signal becomes a property-impact signal.
 
 This is the case file's central causal claim. It is the explanation that survives after the alternatives have been eliminated, and it rests entirely on primary-source evidence already on the record. The unanswered piece is *what specific operating-regime decisions were made during the refurb licensing*, by whom, and what trade-off analysis informed them — which is the question the next subsection names directly.
 
-**Limit of this chain (added December 2026).** The per-event test (Lac Coulonge peak against Britannia peak flow, in *Testing the climate alternative* above) finds the lake rising no more for a given river flow than it did before 2017: the two fits are 0–2 cm apart. So this chain does not show that the refurb-period operating envelope has raised flood peaks to date. It shows that the envelope was open to change in that period, that decimetre-scale changes are made at Bryson without public consultation, and that the trade-offs have not been disclosed. The operations findings that rest on measurement are chain-wide rather than specific to Bryson: the drawdown not adapted to a bigger river (Test D), and headponds held high through the 2026 freshet at both Bryson and Carillon.
+**Limit of this chain (added December 2026).** The per-event test (Lac Coulonge peak against Britannia peak flow, in *Testing the climate alternative* above) finds the lake rising no more for a given river flow than it did before 2017: the two fits are 0–2 cm apart. So this chain does not show that the refurb-period operating envelope has raised flood peaks to date. It shows that the envelope was open to change in that period, that decimetre-scale changes are made at Bryson without public consultation, and that the trade-offs have not been disclosed. The operations findings that rest on measurement are chain-wide rather than specific to Bryson: the drawdown not adapted to a bigger river (Test D), and the Carillon headpond held above its IWMP ceiling through the 2026 freshet. Bryson's own readings point the other way: its dam pond ran about a metre lower through the flood than it has since, and the lake did not respond when the pond was refilled (`data/community-notes/2026-12-18_bryson_pond_is_not_the_lake.md`).
 
 ### The unanswered question
 
@@ -1309,7 +1340,7 @@ The fully-detailed climate-alternative analysis is in the *Policy and Regulatory
 - **Within-year shift test (Lac Coulonge gauge specifically):** The post-2017 Lac Coulonge regime change is concentrated in the freshet peak — annual mean is unchanged (+2.6 cm), off-season is unchanged, only the spring peak is shifted (+59 cm). The change is in the freshet itself, not a permanent headpond raise that would also move other parts of the Lac Coulonge year. (Test C documents that *downstream of Bryson*, at Britannia and the Carillon-tailwater gauges, annual mean *is* up — the within-year flatness is specific to Lac Coulonge, where Bryson absorbs the off-season basin signal into headpond management.)
 - **Per-event test (Lac Coulonge peak against Britannia peak flow):** the pre-2017 and post-2017 fits are 0–2 cm apart at common flows. The lake rises no more for a given river flow than it did before, so the +59 cm comes from more years with big freshets, not from Bryson amplifying a freshet once it arrives. Source: `ingesters/climate-history/lc_brit_regression.py`.
 
-**Strengthened argument:** the operations indictment does not require winning the climate-attribution debate. Test C confirms a real climate co-driver in the form of basin-wide annual-volume increase (+17%, broad 2010s plateau). But the *peak-shape* step at Lac Coulonge remains sharply pinned to 2017, and climate testing cannot reproduce its sharp shape or its spatial concentration near Carillon. The per-event test rules out one mechanism — Bryson amplifying the lake's peak — and so moves the operational question upstream and chain-wide: how much of a big freshet the reservoirs absorb before it reaches the regulated reach (Test D: the same drawdown applied to a bigger river), and how the headponds are held while it passes (Bryson at the top of its band and Carillon above its IWMP ceiling in 2026). Combined with Exhibit D (a specific operational change happened with documented timing) and Exhibit F (corrective mechanisms have not corrected), the operations-driven hypothesis remains the most parsimonious explanation for the *peak-shape* component of the regime change.
+**Strengthened argument:** the operations indictment does not require winning the climate-attribution debate. Test C confirms a real climate co-driver in the form of basin-wide annual-volume increase (+17%, broad 2010s plateau). But the *peak-shape* step at Lac Coulonge remains sharply pinned to 2017, and climate testing cannot reproduce its sharp shape or its spatial concentration near Carillon. The per-event test rules out one mechanism — Bryson amplifying the lake's peak — and so moves the operational question upstream and chain-wide: how much of a big freshet the reservoirs absorb before it reaches the regulated reach (Test D: the same drawdown applied to a bigger river), and how the Carillon headpond is held while it passes (above its IWMP ceiling in 2026). Combined with Exhibit D (a specific operational change happened with documented timing) and Exhibit F (corrective mechanisms have not corrected), the operations-driven hypothesis remains the most parsimonious explanation for the *peak-shape* component of the regime change.
 
 Detailed methodology and figures: `Exhibit_E_Climate_Tested.{html,png}` — Figures 9–10 (watershed station table + Britannia step-change). Source code in `ingesters/climate-history/stepchange_analysis.py`.
 
