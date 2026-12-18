@@ -20,6 +20,8 @@ What this script computes, from the hourly record since 2026-04-22:
 
 Output:
   data/community-notes/figures/2026-12-18_bryson_pond_is_not_the_lake.png
+  data/hq-opendata/bryson-pond-vs-lake-daily-2026.csv   (the daily means; the
+      series Exhibit D's Figure 5 embeds)
   (and the tables, printed)
 
 Stdlib plus matplotlib. Run: python3 bryson_pond_vs_lake.py
@@ -114,6 +116,13 @@ def main() -> None:
 
     days = sorted(set(pond) & set(lake) & set(release) & set(river))
     print(f"{len(days)} days with all four series, {days[0]} to {days[-1]}\n")
+
+    ledger = ROOT / "data" / "hq-opendata" / "bryson-pond-vs-lake-daily-2026.csv"
+    with open(ledger, "w") as f:
+        f.write("date,lac_coulonge_m,bryson_pond_m,chenaux_flow_cms,bryson_release_cms\n")
+        for d in days:
+            f.write(f"{d},{lake[d]:.3f},{pond[d]:.3f},{river[d]:.0f},{release[d]:.1f}\n")
+    print(f"wrote {ledger}\n")
 
     print("month     lake    pond    gap   Chenaux  Bryson  Bryson share   pond range")
     by_month = defaultdict(list)

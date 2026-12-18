@@ -63,9 +63,10 @@ The case file decomposes that regime change into **two simultaneous co-drivers**
 2. **A sharp peak-shape step at exactly 2017** at Lac Coulonge (+59 cm in
    mean annual peak), spatially concentrated near the regulated reach, that
    dissipates by Pointe-Claire downstream of Beauharnois. Climate-forcing
-   tests cannot reproduce its shape or its spatial concentration. **This
-   part is operations-attributable and aligned in time with the Bryson
-   2017–2023 refurbishment.**
+   tests cannot reproduce its shape or its spatial concentration. **The case
+   file attributes this part to operations, by elimination.** It coincides in
+   time with the Bryson 2017–2023 refurbishment, but the dam's own readings
+   do not show Bryson holding the lake up (Exhibit D).
 
 The two findings are **additive, not competing**: a bigger river, plus spring
 peaks that operations are not holding down. The case file tested the stronger

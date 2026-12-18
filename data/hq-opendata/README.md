@@ -20,6 +20,14 @@ a frozen, primary-source artifact suitable for citation.
 
 ## Files in this directory
 
+### `bryson-pond-vs-lake-daily-2026.csv`
+
+Daily means, 22 April to 17 December 2026: Lac Coulonge (Vigilance 1195), the
+Bryson dam pond (HQ station `1-2964`), ORRPB flow at Chenaux and Bryson's total
+release (HQ site `3-46`). Written by
+`ingesters/climate-history/bryson_pond_vs_lake.py`; it is the series Exhibit D's
+Figure 5 draws. See `data/community-notes/2026-12-18_bryson_pond_is_not_the_lake.md`.
+
 ### `bryson-daily-2026-04-22_to_2026-05-03.csv`
 
 Bryson Generating Station (HQ site_id `3-46`) daily-mean release telemetry
