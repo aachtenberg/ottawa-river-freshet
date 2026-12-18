@@ -30,7 +30,7 @@ Used for: live river levels for 18 main-stem + Gatineau + Lièvre stations
 - **Discovery**: linked from `hydroquebec.com/production/debits-niveaux-eau.html` via the page's `crues.min.js` widget
 - **Format**: per-site JSON with hourly + daily series under `Composition.Donnees`
 - **Cadence**: HQ refreshes ~twice daily; rolling ~10-day window per pull
-- **License**: open-data; HQ's "use at your own risk" caveat applies
+- **License**: CC BY-NC 4.0 (attribution, non-commercial), as listed on [Données Québec](https://www.donneesquebec.ca/recherche/dataset/donnees-hydrometeorologiques); HQ's "use at your own risk" caveat applies
 - **Stability**: filename suggests "rating curves" (TARAGES) but content is pure level/flow telemetry — no Q-vs-H tables
 
 ### Access path: relay + fallback chain
