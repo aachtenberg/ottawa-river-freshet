@@ -48,5 +48,21 @@
       "label": "cottage bricks",
       "prior": 0.103,
       "likelihood": 0.045,
-
-[exited with code 0]
+      "posterior": 0.0
+    },
+    {
+      "threshold_m": 109.01,
+      "label": "water inside cottage",
+      "prior": 0.007,
+      "likelihood": 0.025,
+      "posterior": 0.0
+    },
+    {
+      "threshold_m": 109.17,
+      "label": "2019 record",
+      "prior": 0.007,
+      "likelihood": 0.025,
+      "posterior": 0.0
+    }
+  ]
+}
