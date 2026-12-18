@@ -325,8 +325,8 @@ the standard tables. Do not pad a flat day with restated history; the
 weekly ops rollup carries the multi-day narrative now.
 
 ⚠ markers are reserved for guardrail-passing anomalies and genuine state
-CHANGES. An ongoing condition being another day older (day-N headpond
-breach, day-N trigger inactive, day-N sub-400) is status, not a warning —
+CHANGES. An ongoing condition being another day older (day-N trigger
+inactive, day-N sub-400) is status, not a warning —
 carry it in the tables and streak lines without ⚠. Calibration check: the
 August 2026 steady-state briefs ran 4× longer than the freshet-peak briefs
 and carried 5× the ⚠ density. That is signal inversion — a reader skimming

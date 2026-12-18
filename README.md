@@ -170,8 +170,8 @@ or from the in-cluster cron jobs.
 
 ## Daily-brief routine
 
-A scheduled remote Claude Code agent runs at 22:00 UTC daily (5 PM EST, 6 PM
-EDT, after ORRPB's afternoon update), queries the
+A scheduled remote Claude Code agent runs daily at 6 PM Eastern (22:00 UTC in
+summer, 23:00 in winter), after ORRPB's afternoon update. It queries the
 PostgREST proxy, scrapes the ORRPB conditions page, and commits a structured
 markdown brief to [`data/daily-briefs/`](data/daily-briefs/). The brief
 auto-checks: Lac Coulonge level + flood state, Bryson operating posture,

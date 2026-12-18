@@ -171,8 +171,8 @@ actually tests them — never mark tested on your own inference.
 ## Case-file feed
 
 Bullet list: the month's evidence-grade items and where each would land —
-e.g. "August Bryson band-breach table → Complete_Summary § operating
-posture; extends the Day-73 streak documented in the dailies." Pointers
+e.g. "April Carillon overshoot table → Complete_Summary § The Carillon
+directive enforcement gap; extends the 39-day window documented for 2026." Pointers
 only; no drafting into the case file itself.
 
 ## Backlog check
