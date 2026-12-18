@@ -8,10 +8,10 @@ source='canswe', one row per (station, observation date). This is the
 passive-gamma SWE sensors run by Ontario MNR, OPG, Hydro-Québec, MSC, etc. —
 the thing the gridded analyses (CaLDAS, ERA5-Land) are meant to approximate.
 
-CanSWE is distributed as a single NetCDF on the Federated Research Data
-Repository (DOI 10.20383/103.0329), Open Government Licence — Canada, updated
-~annually. It is NOT cron-friendly to download (FRDR uses Globus auth), so this
-is a one-shot loader you run when a new CanSWE version drops:
+CanSWE is distributed as a single NetCDF on Zenodo (DOI 10.5281/zenodo.4734371,
+which always resolves to the latest version) under the Open Government Licence —
+Canada; Hydro-Québec's records in it are CC BY-NC-SA 4.0. It is updated about
+once a year, so this is a one-shot loader you run when a new version drops:
 
     python3 canswe_ingest.py /path/to/CanSWE-CanEEN_YYYY-YYYY_vN.nc
 
@@ -61,7 +61,7 @@ def main():
     src_arg = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("CANSWE_NC"))
     if not src_arg:
         print("Usage: canswe_ingest.py <CanSWE.nc | https://.../CanSWE.nc>  "
-              "(or set CANSWE_NC). Download from FRDR DOI 10.20383/103.0329.", file=sys.stderr)
+              "(or set CANSWE_NC). Download from https://doi.org/10.5281/zenodo.4734371.", file=sys.stderr)
         sys.exit(2)
     if src_arg.startswith("http://") or src_arg.startswith("https://"):
         import tempfile

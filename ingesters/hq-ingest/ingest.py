@@ -95,8 +95,15 @@ POST_BATCH = int(os.environ.get('HQ_POST_BATCH', '2000'))
 # A healthy feed's newest point lags real time by ~3 h. STALE_HOURS is the
 # threshold past which we stop trusting a path and try the next one;
 # ALERT_HOURS is when we conclude HQ itself is degraded and notify.
+#
+# HQ publishes nothing new overnight, so the age passes STALE_HOURS every
+# night without a fault: it peaked at 16.5 h at 12:27 UTC on 28 of the 29 days
+# to 2026-12-16 (19.5 h once) and was back to 2.5 h an hour later. ALERT_HOURS
+# has to sit above that nightly peak. At 10 it was crossed every night, which
+# makes the stale/recovered notifications daily noise (CFOP-869). 18 is below
+# the 19.5 h day on purpose: the feed was hours late then, worth one notice.
 STALE_HOURS = float(os.environ.get('HQ_STALE_HOURS', '6'))
-ALERT_HOURS = float(os.environ.get('HQ_ALERT_HOURS', '10'))
+ALERT_HOURS = float(os.environ.get('HQ_ALERT_HOURS', '18'))
 
 NTFY_URL = os.environ.get('NTFY_URL', 'http://ntfy.infrastructure.svc.cluster.local')
 NTFY_TOPIC = os.environ.get('NTFY_TOPIC', 'freshet-mansfield')

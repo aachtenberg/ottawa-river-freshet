@@ -114,8 +114,9 @@ have shifted ~2 weeks later post-2017.
 
 ### Possible deliverable
 
-A new exhibit in the editorial style: *"Exhibit H — The Ecological
-Regime Change"*. Structure:
+A new exhibit in the editorial style: *"Exhibit I — The Ecological
+Regime Change"*. (First scoped as Exhibit H; that letter has since gone to
+the climate overlay.) Structure:
 
 1. Lead with the gauge data: May +41 cm / June +2 cm shape, two-week
    recession delay

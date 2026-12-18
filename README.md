@@ -67,8 +67,12 @@ The case file decomposes that regime change into **two simultaneous co-drivers**
    part is operations-attributable and aligned in time with the Bryson
    2017–2023 refurbishment.**
 
-The two findings are **additive, not competing** — bigger river plus
-operator-amplified peaks. The policy ask is correspondingly two-part: yes,
+The two findings are **additive, not competing**: a bigger river, plus spring
+peaks that operations are not holding down. The case file tested the stronger
+claim, that Bryson amplifies the lake's peak, and it did not hold: for a given
+river flow the lake rises no more than it did before 2017. What changed is how
+often a big freshet arrives, under an operating playbook that was not adapted
+to it. The policy ask is correspondingly two-part: yes,
 adapt to climate; AND adapt the operating playbook (snowpack-indexed earlier
 drawdown, enforce HQ's own published Carillon Water Management Plan
 ceilings during freshet).
@@ -155,7 +159,7 @@ constants. The four things to customize for your own watershed or property:
 | [Kisters KiWIS](https://www.kisters.net/kiwis/) | Per-instance terms (this repo uses the public MVCA endpoint) | Optional: Mississippi Valley Conservation Authority gauges |
 | [ECCC GeoMet, CaLDAS-NSRPS](https://eccc-msc.github.io/open-data/msc-geomet/readme_en/) | Open Government Licence — Canada | Modelled snow water equivalent today, sampled at named points |
 | [Copernicus ERA5-Land](https://cds.climate.copernicus.eu/) | Copernicus licence (free account and token) | Modelled snow water equivalent back to 1950, for "normal for the date" |
-| [CanSWE](data/canswe/) | Open Government Licence — Canada | Historical snow surveys and snow-sensor records |
+| [CanSWE](https://doi.org/10.5281/zenodo.4734371) | Open Government Licence — Canada (Hydro-Québec's records: CC BY-NC-SA 4.0) | Historical snow surveys and snow-sensor records |
 | [NBMCA snow surveys](https://nbmca.ca/watershed-management/snow-survey/) | Public web pages (scraped daily) | Field snow surveys near North Bay, about twice a month in winter |
 
 See [`docs/data-sources.md`](docs/data-sources.md) for endpoint shapes and
@@ -213,8 +217,8 @@ particularly the Northern Reservoirs / Ottawa River / Tourism / Wildlife /
 Flood Watch Facebook group. Major threads, technical exchanges, and named
 contributors are archived in [`data/community-notes/`](data/community-notes/)
 with engagement-validation tables tying community claims to repository
-analyses. Active investigation tracks (e.g. a proposed exhibit on the
-**ecological regime change**) are scoped in [`docs/backlog.md`](docs/backlog.md) and
+analyses. Active investigation tracks (e.g. the proposed **Exhibit I —
+Ecological regime change**) are scoped in [`docs/backlog.md`](docs/backlog.md) and
 mirrored to public GitHub issues for collaborator visibility.
 
 ## Disclaimers
@@ -253,7 +257,7 @@ interpretation; all claims are open to review and refutation.
   (Hydro-Québec, Ontario Power Generation, MELCCFP, Evolugen, Public
   Services and Procurement Canada) for the public data feeds.
 - The **Ottawa Riverkeeper** for ecological-monitoring research that
-  informs the ecological regime-change scoping.
+  informs the Exhibit I ecological-regime scoping.
 
 See [`CONTRIBUTORS.md`](CONTRIBUTORS.md) for the full attribution policy.
 Specific community members whose private/working-document contributions

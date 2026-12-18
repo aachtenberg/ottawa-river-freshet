@@ -56,17 +56,20 @@ ingester walks a three-tier chain instead:
    GitHub runner on independent egress. Last resort, used when HQ has degraded
    the Cloudflare colo too.
 
-If every path is stale, `hq-ingest` posts a one-shot ntfy alert (on the
-stale-state transition, not every run). Relay and fallback URLs are env vars
+If the newest release data is still more than `HQ_ALERT_HOURS` old after every
+path has been tried, `hq-ingest` posts a one-shot ntfy alert (on the
+transition, not every run), and another when the feed recovers. Relay and fallback URLs are env vars
 on [`k3s/base/data/hq-ingest.yml`](../../k3s/base/data/hq-ingest.yml).
 
 **Expected lag vs real staleness.** A healthy HQ open-data feed’s newest point
-normally lags wall-clock by ~3 h (HQ publish cadence, not our ingest). Seeing
-`centrales 2.5h via relay` with the same age on relay, `?nocache=1`, and the
-GitHub mirror means the chain is working — that is not a relay outage. Diagnose
-path failure when sources **disagree** on freshness, or when age exceeds the
-ingester thresholds (`HQ_STALE_HOURS` default 6 → try next path; `HQ_ALERT_HOURS`
-default 10 → one-shot ntfy). ntfy alert `Title` headers are ASCII-only (HTTP
+lags wall-clock by ~3 h during the day (HQ publish cadence, not our ingest). HQ
+publishes nothing overnight, so every night the age climbs to about 16 h by
+morning on all paths and is back to ~3 h within the hour; that is normal too.
+Seeing the same age on relay, `?nocache=1`, and the GitHub mirror means the
+chain is working — that is not a relay outage. Diagnose path failure when
+sources **disagree** on freshness. Two thresholds: past `HQ_STALE_HOURS`
+(default 6) the ingester tries the next path; past `HQ_ALERT_HOURS` (default
+18, set above the nightly peak) it sends the one-shot ntfy. ntfy alert `Title` headers are ASCII-only (HTTP
 latin-1); icons go in ntfy `Tags`.
 
 Used for: the Operations tab and the live Bryson Δh / spill-share evidence in Exhibit D. Centrale release goes to `dam_releases`, station levels to `dam_levels`.
@@ -251,7 +254,7 @@ view layer is the API.
 | Source | Stability concern | Fallback |
 |---|---|---|
 | Vigilance | Undocumented JSON | Site change → fix client code |
-| Hydro-Québec open-data | Cluster IP gets TLS rejects + stale cached feed | Cloudflare Worker relay → `?nocache=1` → GitHub-Actions mirror; one-shot ntfy alert if all stale |
+| Hydro-Québec open-data | Cluster IP gets TLS rejects + stale cached feed | Cloudflare Worker relay → `?nocache=1` → GitHub-Actions mirror; one-shot ntfy alert if the data is over 18 h old on every path |
 | hq-feed-relay (Cloudflare Worker) | Worker or Cloudflare colo could be degraded too | Ingester falls through to the GitHub-mirror release assets |
 | WSC realtime | Inline-CSV endpoint, not heavily documented | If broken, fall back to ECCC OGC API |
 | ECCC realtime | Stable OGC API | Quota / 429 not seen yet |

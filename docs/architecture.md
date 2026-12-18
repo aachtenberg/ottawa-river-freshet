@@ -227,10 +227,12 @@ walks a three-tier chain:
    which fetches the feeds from a GitHub runner on independent, rotating
    egress.
 
-A feed is judged "stale" when its newest timestamp is older than a freshness
-threshold. If all paths fail, the ingester posts a **one-shot** ntfy alert —
-fired only on the transition into (and out of) the stale state, not every
-run. URLs and the ntfy target are env vars on
+A path is judged "stale", and the next one tried, when its newest timestamp is
+more than 6 h old (`HQ_STALE_HOURS`). That happens every night, because HQ
+publishes nothing overnight. The ingester posts a **one-shot** ntfy alert only
+when the stored release data is more than 18 h old (`HQ_ALERT_HOURS`) after
+every path has been tried — fired on the transition into (and out of) that
+state, not every run. URLs and the ntfy target are env vars on
 [`k3s/base/data/hq-ingest.yml`](../../k3s/base/data/hq-ingest.yml).
 
 ### ORRPB river-flows ingester (k3s/data · `orrpb-river-ingest`)
@@ -450,9 +452,9 @@ both serve full history on demand, and a backfill Job can rebuild
 | open-meteo | Dashboard freeze tracker | Soft — ancillary forecast info | Freeze tracker hides; rest of dashboard unaffected |
 | MVCA Kisters KiWIS | Dashboard (Buckhams Bay), ingester | Soft — one regional card, doesn't gate property alerts | Buckhams Bay card shows "Unavailable"; rest of corridor unchanged |
 | ORRPB conditions page | Reservoir + orrpb-river ingesters | Soft — reservoir/flow context, not real-time | Daily scrape jobs log and exit 0; stale data persists |
-| Hydro-Québec open-data | hq-ingest → Operations tab + dam forecasts | Hard for the Operations tab | hq-ingest walks the relay → `?nocache=1` → GitHub-mirror fallback chain; one-shot ntfy alert if all stale |
+| Hydro-Québec open-data | hq-ingest → Operations tab + dam forecasts | Hard for the Operations tab | hq-ingest walks the relay → `?nocache=1` → GitHub-mirror fallback chain; one-shot ntfy alert if the data is over 18 h old on every path |
 | hq-feed-relay (Cloudflare Worker) | hq-ingest (primary HQ path) | Soft — degrades to the GitHub mirror | Ingester falls through to `HQ_*_FALLBACK_URL` |
-| GitHub-Actions HQ mirror | hq-ingest (last-resort HQ path) | Soft — only used when relay is stale | If it too is stale, ingester posts the one-shot ntfy alert and exits |
+| GitHub-Actions HQ mirror | hq-ingest (last-resort HQ path) | Soft — only used when relay is stale | If it too is stale, the ingester stores the freshest copy it found; the one-shot ntfy alert follows once the data is over 18 h old |
 | ECCC GeoMet / Copernicus CDS | SWE ingesters | Soft — analysis history, not real-time | Daily jobs log and exit; CDS needs `CDS_API_KEY` or fails loudly |
 | ntfy | Alerter, hq-ingest stale alert | Hard for alerts only | Alerter logs and exits 1 (no fallback channel) |
 | Cloudflare tunnel | Public dashboard access | Hard for external users | Local NodePort still works for in-network access |

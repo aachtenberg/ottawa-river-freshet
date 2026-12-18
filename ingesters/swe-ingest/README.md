@@ -62,12 +62,14 @@ against the compose PostgREST if you want the history there.
 ## CanSWE (`canswe_ingest.py`)
 
 Loads the Ottawa-basin stations from the Canadian historical Snow Water
-Equivalent database (Vionnet et al., ESSD 2021; DOI 10.20383/103.0329,
-Open Government Licence Canada) into `swe_daily` with `source='canswe'`.
+Equivalent database (Vionnet et al., ESSD 2021; DOI
+[10.5281/zenodo.4734371](https://doi.org/10.5281/zenodo.4734371), Open
+Government Licence Canada, Hydro-Québec's records CC BY-NC-SA 4.0) into `swe_daily` with `source='canswe'`.
 This is the ground truth the gridded analyses approximate: manual snow
 surveys, snow pillows and passive-gamma sensors run by Ontario MNR, OPG,
 Hydro-Québec and MSC, roughly monthly in winter. The archive is a single
-NetCDF behind Globus auth, so it is not cron-friendly: download it, then
+NetCDF updated about once a year, so there is nothing to schedule: download
+it from Zenodo, then
 
 ```bash
 python3 canswe_ingest.py /path/to/CanSWE-CanEEN_YYYY-YYYY_vN.nc
