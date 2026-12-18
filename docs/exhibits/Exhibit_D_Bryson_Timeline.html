@@ -403,33 +403,6 @@ svg.hydraulic {
   color: var(--ink-soft);
   line-height: 1.45;
 }
-.stepchange-table {
-  margin-top: 4px;
-  width: 100%;
-  border-collapse: collapse;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-}
-.stepchange-table th {
-  font-weight: 600;
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-soft);
-  text-align: right;
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--rule);
-}
-.stepchange-table th:first-child { text-align: left; }
-.stepchange-table td {
-  padding: 4px 8px;
-  text-align: right;
-  color: var(--ink-soft);
-  border-bottom: 1px dotted var(--rule-soft);
-}
-.stepchange-table td:first-child { text-align: left; color: var(--ink); }
-.stepchange-table tr.peak td { color: var(--ink); font-weight: 700; background: rgba(179,38,30,0.06); }
-.stepchange-table tr.peak td:first-child { color: var(--accent-strong); }
 .regression-caption {
   margin-top: 14px;
   padding-top: 12px;
@@ -694,7 +667,7 @@ svg.hydraulic {
     </svg>
   </div>
   <div class="hydraulic-takeaway">
-    <strong>What the readings show.</strong> Through the flood weeks on record the dam pond sat at 104.0–104.5 m. On 28–30 May it was raised about a metre in two days, to the 105.3–105.6 m it has held since. The lake did not respond: with the pond 1.10 m higher (the four days after against the four days before), the lake had moved 1 cm against what river flow predicts. Over the whole record, river flow alone explains 98.7% of the lake's daily level. <strong>At flood flows the lake's level is set by the river, not by this dam's pond.</strong> Daily means, Hydro-Québec station 1-2964 and Vigilance 1195; <code>data/hq-opendata/bryson-pond-vs-lake-daily-2026.csv</code>.
+    <strong>What the readings show.</strong> Through the flood weeks on record the dam pond sat at 104.0–104.5 m. On 28–30 May it was raised about a metre in two days, and the lake did not respond: it moved 1 cm against what river flow predicts. Over the whole record, river flow alone explains 98.7% of the lake's daily level. <strong>At flood flows the lake's level is set by the river, not by this dam's pond.</strong> Daily means, Hydro-Québec station 1-2964 and Vigilance 1195; <code>data/hq-opendata/bryson-pond-vs-lake-daily-2026.csv</code>.
   </div>
 </div>
 
@@ -744,7 +717,7 @@ svg.hydraulic {
     </div>
   </div>
   <div class="hydraulic-takeaway">
-    <strong>The pattern.</strong> The shift is in the freshet peak only. Mean, minimum, and off-season levels are essentially unchanged, so the lake is not held higher year-round. Figure 7 shows where the higher peaks come from: more years with big flows, not a lake that rises further for the same flow. <strong>Baseline:</strong> 1972–2016 (N=45) vs 2017–2026 (N=10). Source: ORRPB monthly summaries.
+    <strong>The pattern.</strong> The lake is not held higher year-round; only the freshet peak has moved. Figure 7 shows where the higher peaks come from: more years with big flows, not a lake that rises further for the same flow. <strong>Baseline:</strong> 1972–2016 (N=45) vs 2017–2026 (N=10). Source: ORRPB monthly summaries.
   </div>
 </div>
 
@@ -752,7 +725,7 @@ svg.hydraulic {
 <div class="regression-block">
   <div class="regression-title">Figure 7 · Climate doesn't explain the step — and even if it did, operations would still need to adapt</div>
   <div class="regression-subtitle">
-    The +59 cm shift in mean peak (Fig 6) and 18× super-flood frequency (Exh A) invite the obvious counter: <em>maybe the climate just delivers bigger freshets now.</em> Three tests. The first rules out the dam amplifying each flood, the second dates the change to 2017, and the third finds no matching step in rain or snow. And even granting some climate signal, <strong>continuing the same operating playbook under bigger inflows is itself a policy failure.</strong>
+    The +59 cm shift in mean peak (Fig 6) and 18× super-flood frequency (Exh A) invite the obvious counter: <em>maybe the climate just delivers bigger freshets now.</em> Three tests.
   </div>
 
   <div class="regression-finding-grid">
@@ -764,7 +737,7 @@ svg.hydraulic {
     <div class="regression-finding refutes">
       <div class="k">Test 2 · Step location</div>
       <div class="v">Sharpest break at 2017</div>
-      <div class="ctx">Tested every breakpoint 2000–2020. Britannia peak-median shift peaks at <strong>2017 (+19.3%)</strong>, decays both ways. <strong>Three full decades</strong> (1980s–2000s) with zero super-floods, then an outbreak — in the year Bryson refurbishment planning began.</div>
+      <div class="ctx">Tested every breakpoint 2000–2020. Britannia peak-median shift peaks at <strong>2017 (+19.3%)</strong>, decays both ways (table: Exhibit E, Fig 10). <strong>Three full decades</strong> (1980s–2000s) with zero super-floods, then an outbreak — in the year Bryson refurbishment planning began.</div>
     </div>
     <div class="regression-finding refutes">
       <div class="k">Test 3 · Climate forcing</div>
@@ -772,27 +745,6 @@ svg.hydraulic {
       <div class="ctx">Apr+May precipitation across watershed ECCC stations: <strong>−4% to +36%</strong>. March snow: <strong>−15% Témiscamingue, +20% Ottawa CDA</strong>. Mixed, station-dependent, with snow trending <em>down</em> at the upper basin. No climate step that could mathematically deliver a +19% basin-flow step.</div>
     </div>
   </div>
-
-  <table class="stepchange-table">
-    <thead>
-      <tr>
-        <th>Britannia annual-peak step-change test</th>
-        <th>Pre n</th>
-        <th>Pre median (m³/s)</th>
-        <th>Post n</th>
-        <th>Post median (m³/s)</th>
-        <th>Shift</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td>Breakpoint at 2010</td><td>50</td><td>3,075</td><td>15</td><td>3,510</td><td>+14.1%</td></tr>
-      <tr><td>Breakpoint at 2015</td><td>54</td><td>3,075</td><td>11</td><td>3,600</td><td>+17.1%</td></tr>
-      <tr class="peak"><td>Breakpoint at 2017</td><td>57</td><td>3,080</td><td>8</td><td>3,675</td><td>+19.3%</td></tr>
-      <tr><td>Breakpoint at 2018</td><td>58</td><td>3,100</td><td>7</td><td>3,450</td><td>+11.3%</td></tr>
-      <tr><td>Breakpoint at 2019</td><td>59</td><td>3,120</td><td>6</td><td>3,315</td><td>+6.2%</td></tr>
-      <tr><td>Breakpoint at 2020</td><td>60</td><td>3,165</td><td>5</td><td>3,180</td><td>+0.5%</td></tr>
-    </tbody>
-  </table>
 
   <div class="regression-caption">
     <strong>What the analysis means.</strong> The +59 cm comes from <em>more years now produce big freshets</em>, not from <em>each freshet now produces a higher peak</em>. The 2017 break + absent climate step is hard to square with a pure climate story. <strong>Whatever the cause of larger inflows, the operators control how far the reservoirs upstream are drawn down, and when. A system built to manage river flow has to adapt as inflow patterns change. Continuing the same playbook under bigger inflows is the choice the community is asking to be reviewed.</strong>
@@ -804,7 +756,7 @@ svg.hydraulic {
 <!-- WHAT THE READINGS SHOW (replaces the May 2026 "live observation" panel and Figure 8) -->
 <div class="live-callout">
   <div class="label">What eight months of readings show · April to December 2026</div>
-  <div class="lead">In May 2026 this panel said Bryson was holding its pond, and with it Lac Coulonge, near the top of an operating band through the flood. It was written from ten days of data, all of them taken during the flood. The record since then shows the opposite.</div>
+  <div class="lead">The May 2026 version of this panel was written from ten days of readings, all taken during the flood. The full record shows the opposite.</div>
   <div class="live-kpi-grid">
     <div class="live-kpi">
       <div class="k">Dam pond during the flood</div>
@@ -842,7 +794,7 @@ svg.hydraulic {
   <p><strong>Three disclosures would settle what is left:</strong></p>
   <ol style="margin: 6px 0 6px 22px; padding: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; line-height: 1.55; color: var(--ink-soft);">
     <li><strong>Bryson's pond level and release history before 2017</strong> — held by Hydro-Québec, not published. It would show whether the dam passed the floods of earlier years the way it passed 2026.</li>
-    <li><strong>The rules for the pond at low water</strong>, including the 30–50 cm rise announced in November 2025, and whether its effect on Lac Coulonge was assessed. This is the range of flows where the pond and the lake are close, and where the readings give no test.</li>
+    <li><strong>The rules for the pond at low water</strong>, including the 30–50 cm rise announced in November 2025, and whether its effect on Lac Coulonge was assessed.</li>
     <li><strong>The drawdown rules for the reservoirs upstream</strong>, and whether they have been reviewed against a river carrying about 17% more water (Exhibits B and E).</li>
   </ol>
   <p>All three are within the regulator's authority to obtain and the operators' authority to release. <strong>The community is not asking for a set-point to be changed. It is asking for the records that would show what did change.</strong></p>
@@ -852,12 +804,12 @@ svg.hydraulic {
 <div class="footer">
   <div class="left">
     <strong>Sources</strong> · HQ Generation page (hydroquebec.com/generation/generating-stations.html, 2026-01-01); HQ open-data centrale + station telemetry (hydroquebec.com/production/debits-niveaux-eau.html); Bryson project page (hydroquebec.com/projects/project-bryson/); MRC Pontiac notice 2025-11-19 (mrcpontiac.qc.ca/en/notice-of-temporary-water-level-increase-bryson-dam-hydro-quebec/); ORRPB FAQ Q5D + Q12 (ottawariver.ca/about-us/faq/); Lac Coulonge monthly 1972–2026 in <code>data/lac-coulonge-monthly-1972-2026.csv</code>; Bryson pond and release telemetry, April to December 2026, and ORRPB daily flow at Chenaux, in <code>data/hq-opendata/bryson-pond-vs-lake-daily-2026.csv</code>; scripts <code>ingesters/climate-history/{lc_brit_regression,stepchange_analysis,bryson_pond_vs_lake}.py</code>.
-    <strong>What this is not</strong> · An accusation. The community is asking for the missing pieces — chief among them, the pre-2017 Bryson headpond elevation history.
+    <strong>What this is not</strong> · An accusation. It is a request for the missing records.
     <strong>Corrected December 2026</strong> · Versions 1 to 4 said the headpond was Lac Coulonge and was held high through the 2026 flood. That is withdrawn; see the panel above.
   </div>
   <div class="right">
     github.com/aachtenberg/<br>ottawa-river-freshet<br>
-    <span style="opacity:0.5">v5 · DEC 2026</span>
+    <span style="opacity:0.5">v6 · DEC 2026</span>
   </div>
 </div>
 

@@ -136,6 +136,8 @@ html, body {
   background: var(--paper-bright);
   border: 1px solid var(--rule);
   border-top: 4px solid var(--rule);
+  display: flex;
+  flex-direction: column;
 }
 .driver-card.climate { border-top-color: var(--neutral-blue); }
 .driver-card.operations { border-top-color: var(--accent); }
@@ -166,6 +168,7 @@ html, body {
   font-size: 14px;
   line-height: 1.55;
   color: var(--ink-soft);
+  flex: 1;
 }
 .driver-body p { margin-bottom: 10px; }
 .driver-body strong { color: var(--ink); font-weight: 600; }
@@ -417,7 +420,7 @@ html, body {
 </h1>
 
 <p class="deck">
-  This is the plain-English version of what the case file argues, why it argues it, and what to do about it. No statistics, no reservoir codes, no acronyms beyond the obvious. Read this first; the lettered exhibits show the work.
+  The plain-English version of what the case file argues and what it asks for. Read this first; the lettered exhibits show the work.
 </p>
 
 <div class="flood-strip-section">
@@ -492,10 +495,10 @@ html, body {
   <div class="section-label">The question being asked</div>
   <h2 class="section-heading">Why does Lac Coulonge keep flooding?</h2>
   <p class="body-text">
-    The Ottawa River had one major flood at Lac Coulonge between 1972 and 2016 — a stretch of 45 years with a single bad year. Since 2017, it has had four: 2017, 2019, 2023, and 2026. <strong>Four bad floods in ten years where there used to be one in forty-five.</strong> That's not a number that wobbles; it's a number that broke. Something changed.
+    Lac Coulonge had one major flood in the 45 years from 1972 to 2016. <strong>It has had four in the ten years since.</strong> Something changed.
   </p>
   <p class="body-text">
-    The official line — what the dam operators, Hydro-Québec, and the planning board tell you when you ask — is that this is climate change, and it's no one's fault. The community has been pushing back for years saying it's actually about how the dams are being run. Until recently, both sides were arguing past each other. <strong>The case file's contribution is to show that both are partly right, but in different ways and for different reasons.</strong>
+    The official line from the operators and the planning board is that this is climate change and no one's fault. The community says it is how the dams are run. <strong>The case file shows both are partly right, for different reasons.</strong>
   </p>
 </div>
 
@@ -511,9 +514,9 @@ html, body {
     <div class="driver-label">Driver 1 · Climate &amp; Land</div>
     <div class="driver-headline">The river is genuinely bigger than it used to be.</div>
     <div class="driver-body">
-      <p>If you add up every drop of water that flows past Ottawa in a year, the totals have been creeping up since the 2010s. Pre-2017, the average was about 39 cubic kilometres per year. Since 2017, it's about 46. <strong>That's roughly 17% more water moving through the system, every year.</strong></p>
-      <p>About half of that increase shows up at the rain gauges around the watershed. The other half doesn't — it might be land-use changes (less forest, more pavement, less ground absorbing water), or rain falling at upstream gauges we don't have data for, or something else. But it's real and it's basin-wide.</p>
-      <p><strong>This part is mostly out of the operators' control.</strong> A bigger river is what it is. They can't make less rain fall.</p>
+      <p>The water flowing past Ottawa in a year has crept up since the 2010s: about 39 cubic kilometres a year before 2017, about 46 since. <strong>Roughly 17% more water, every year.</strong></p>
+      <p>About half of the increase shows up at rain gauges around the watershed. The rest doesn't: it may be land-use change, or rain at upstream gauges we have no data for. Either way it is real and basin-wide.</p>
+      <p><strong>This part is mostly out of the operators' control.</strong> They can't make less rain fall.</p>
     </div>
     <div class="driver-stat">
       <span class="number">+17%</span>
@@ -542,7 +545,7 @@ html, body {
   <div class="analogy-content">
     <div class="analogy-label">If you want a picture in your head</div>
     <p class="analogy-text">
-      Think of a bathtub with a faucet, a drain, and a bathmat at the lip. <strong>Climate</strong> is filling the tub a bit faster than it used to. <strong>Operations</strong> is the question of how full you let the tub get before the spring rush starts, how fast you're willing to drain it, and whether you let the bathmat get pushed up against the lip when the level rises. The water on the floor — that's our crawl space — is partly because the faucet is running harder, and partly because no one is draining the tub the way they used to.
+      Think of a bathtub with a faucet and a drain. <strong>Climate</strong> is filling the tub a bit faster than it used to. <strong>Operations</strong> is how full you let the tub get before the spring rush, and how fast you drain it. The water on the floor — our crawl space — is partly the faucet running harder, and partly a tub still drained on the old schedule.
     </p>
   </div>
   <svg class="bathtub-svg" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bathtub analogy: climate faucet fills, operations drain releases, crawl space is the floor">
@@ -585,11 +588,11 @@ html, body {
   <div class="section-label">How we know</div>
   <h2 class="section-heading">Five tests, one consistent picture.</h2>
   <ol class="numbered-list">
-    <li><strong>Count the floods.</strong> Lac Coulonge had 1 super-flood in 45 years pre-2017 and 4 in 10 years since. That's an 18-fold increase in rate. Whatever happened, it happened around 2016–2017. (Exhibit A)</li>
-    <li><strong>Look upstream of the freshet.</strong> Reservoir levels going into spring have been higher than they used to be. The "starting baseline" before the snow melts is up. (Exhibit B)</li>
+    <li><strong>Count the floods.</strong> One super-flood in 45 years, then four in ten: an 18-fold jump in rate, dated to 2016–2017. (Exhibit A)</li>
+    <li><strong>Look upstream of the freshet.</strong> Reservoir levels going into spring have been higher than they used to be, before any snow melts. (Exhibit B)</li>
     <li><strong>Compare storage to inflow.</strong> The 130 km of river above Bryson holds a great deal of water, and in the 30-year record the lake is barely lowered before the melt: about 7 cm. Whether it could be lowered further is one of the questions put to the operators. (Exhibits C and D)</li>
-    <li><strong>Test the climate alternative four ways.</strong> Cold-season precipitation is roughly flat. Headwater snow is trending down, not up. The flow step is sharply at 2017, not a gradual ramp. Climate forcing cannot reproduce the sharp shape of the peak step. (Exhibit E; Exhibit H shows the same finding visually — peaks step up sharply post-2017, climate variables don't.)</li>
-    <li><strong>Test the "river is bigger" claim head-on.</strong> Yes, total annual flow is up about 17%. But it's a smooth ramp through the 2010s, not a sharp 2017 step — different shape, different cause. The peak step is something else. (Exhibit E, Test C addendum)</li>
+    <li><strong>Test the climate alternative.</strong> Cold-season precipitation is roughly flat. Headwater snow is trending down, not up. The jump in peak flow lands sharply at 2017, and no climate record has that shape. (Exhibit E; Exhibit H shows it as a picture.)</li>
+    <li><strong>Test the "river is bigger" claim head-on.</strong> Yes, annual flow is up about 17%. But that is a smooth ramp through the 2010s, not a sharp 2017 step: different shape, different cause. (Exhibit E, Test C addendum)</li>
   </ol>
 </div>
 
@@ -597,7 +600,7 @@ html, body {
   <div class="label">The fair question · 1</div>
   <div class="question">"If the river is bigger, isn't the flooding inevitable?"</div>
   <div class="answer">
-    No — and the planning board's own number proves it. They say their reservoir management reduced the 2019 Lac Coulonge peak by <strong>120 cm</strong>. That means the operators have a working lever roughly four times bigger than the +17% volume increase would imply. <strong>The river being bigger doesn't mean the spring peaks have to be higher.</strong> It means the operators have to use that lever differently — adapt the drawdown timing and depth — as the river changes. That adaptation hasn't happened. The operating playbook from before 2017 is still being run against ~17% more water.
+    No — and the planning board's own number proves it. They say their reservoir management took <strong>120 cm</strong> off the 2019 Lac Coulonge peak. That is a working lever roughly four times bigger than the +17% volume increase would imply. <strong>The river being bigger doesn't mean the spring peaks have to be higher.</strong> It means adapting the timing and depth of the drawdown as the river changes. That hasn't happened: the pre-2017 playbook is still being run against about 17% more water.
   </div>
 </div>
 
@@ -605,7 +608,7 @@ html, body {
   <div class="label">The fair question · 2</div>
   <div class="question">"But ORRPB said 2026 had record precipitation — wasn't it just a really wet year?"</div>
   <div class="answer">
-    Only if you accept their framing without checking. Three things they didn't say. <strong>(1) The window is narrow.</strong> Their claim is specifically about March 1 to April 15. In the five months before that (October to February), 2026 was the <strong>second-driest fall-winter on record</strong> — anyone who lived through the 2025–26 winter saw it: cold, no thaw, dry. The full October-to-April pre-freshet season ranked 27th of 54 — middle of the pack. <strong>(2) The "precipitation" was snow.</strong> Mean temperature in that 6-week window averaged −7.7 °C at Val-d'Or, −7.0 °C at Rouyn and Parent, −3.9 °C at North Bay — sub-zero at every upper-basin station that actually drives Lac Coulonge inflow. Only Ottawa CDA in the south averaged above freezing. The "record precipitation" was snow falling on frozen ground, augmenting the existing snowpack — not rain running into the river. <strong>(3) It didn't enter the freshet flow until mid-April warming.</strong> So 2026 wasn't a wet year. It was a dry winter followed by record late snowfall onto frozen ground, all of which melted on a compressed schedule when warming finally arrived. Reaching major flood under those conditions is diagnostic of the operational response — not the precipitation. <em>Full window-by-window analysis is in Exhibit G.</em>
+    Only if you accept their framing without checking. Three things they didn't say. <strong>(1) The window is narrow.</strong> The claim covers March 1 to April 15. The five months before it were the <strong>second-driest fall-winter on record</strong>, and the full October-to-April season ranked 27th of 54: middle of the pack. <strong>(2) The "precipitation" was snow.</strong> Every upper-basin station averaged below freezing through those six weeks, as cold as −7.7 °C; only Ottawa, in the south, averaged above. It fell on frozen ground and joined the snowpack. <strong>(3) It didn't reach the river until mid-April warming.</strong> So 2026 was a dry winter, then record late snow, all melted on a compressed schedule. Reaching major flood under those conditions is diagnostic of the operational response — not the precipitation. <em>Full window-by-window analysis is in Exhibit G.</em>
   </div>
 </div>
 
@@ -614,12 +617,12 @@ html, body {
   <div class="section-label">What we're asking for</div>
   <h2 class="section-heading">Three concrete changes.</h2>
   <p class="body-text">
-    None of these are technically hard. None of them require new dams. None of them depend on winning the climate-attribution argument. They're all things the operators already have the authority to do, today.
+    None is technically hard, needs a new dam, or depends on winning the climate-attribution argument. The operators already have the authority to do all three, today.
   </p>
   <ol class="numbered-list">
-    <li><strong>Move the spring drawdown target earlier — to mid-March instead of April 1.</strong> If the freshet is starting earlier and the river is bigger, the buffer needs to be bigger and ready sooner. Lower the reservoirs more aggressively during the low-flow winter window when operators have full control. (This is Dan Poole / ORFA's specific ask.)</li>
-    <li><strong>Index the drawdown depth to the snowpack.</strong> Heavy snow year? Drawdown deeper. Light snow year? Less aggressive. The snowpack data is available months in advance. The current playbook doesn't use it.</li>
-    <li><strong>Enforce the rules that already exist.</strong> Hydro-Québec's own published Carillon water management plan says the headpond should be drawn down to 39.62 m during spring flood conditions, with a §15.3.5.1 spring-flood operating ceiling of 40.08 m once the Hull dock crosses 42.61 m (the trigger condition has been continuously active throughout the 2026 freshet). The headpond sat <strong>40 to 50 cm above</strong> that ceiling for the entire freshet, and as of the 2026-05-09 daily brief was still <strong>44 cm above</strong> — with the overshoot <em>worsening</em> +3 cm in 24 h while Carillon simultaneously cut releases by 8.3%. That is operating away from compliance, not toward it. The framework exists; no one is enforcing it.</li>
+    <li><strong>Move the spring drawdown target earlier — to mid-March instead of April 1.</strong> A bigger river with an earlier freshet needs a bigger buffer, ready sooner: lower the reservoirs further in the low-flow winter window, when operators have full control. (This is Dan Poole / ORFA's specific ask.)</li>
+    <li><strong>Index the drawdown depth to the snowpack.</strong> Deeper in a heavy snow year, lighter in a light one. The snowpack data is available months in advance; the current playbook doesn't use it.</li>
+    <li><strong>Enforce the rules that already exist.</strong> Hydro-Québec's own published plan for Carillon sets a spring-flood ceiling of 40.08 m on the headpond once the Hull dock passes 42.61 m, as it did throughout the 2026 freshet. The headpond sat <strong>about 40 cm above</strong> that ceiling the whole time. On 9 May it was still <strong>44 cm above</strong> and rising while Carillon cut its releases by 8.3%: moving away from compliance, not toward it. The framework exists; no one is enforcing it. (Exhibit F)</li>
   </ol>
 </div>
 
@@ -646,11 +649,11 @@ html, body {
 
 <div class="footer">
   <div class="left">
-    <strong>About this exhibit.</strong> Compiled May 2026 by a Lac Coulonge property owner, drawing on community contributions from a multi-year flood watch group. Every number above is sourced and reproducible from the public repository at <code>github.com/aachtenberg/ottawa-river-freshet</code>. The full case file is in <code>docs/analysis/Freshet_2026_Complete_Summary.md</code>; analytical scripts are in <code>ingesters/climate-history/</code>; live telemetry is at <code>freshet.xgrunt.com</code>. <strong>This is not a polished government report. It is a homeowner's investigation made open so others can verify it, build on it, or refute it.</strong> <strong>Corrected December 2026:</strong> earlier versions said the Bryson dam pond was held high through the 2026 flood. Eight months of readings show it ran about a metre lower during the flood than since, and that the lake follows the river's flow, not the pond. That claim is withdrawn.
+    <strong>About this exhibit.</strong> Compiled May 2026 by a Lac Coulonge property owner with contributions from a multi-year flood watch group. Every number is sourced and reproducible from <code>github.com/aachtenberg/ottawa-river-freshet</code>: the full case file is <code>docs/analysis/Freshet_2026_Complete_Summary.md</code>, the scripts are in <code>ingesters/climate-history/</code>, and live telemetry is at <code>freshet.xgrunt.com</code>. <strong>This is not a polished government report. It is a homeowner's investigation made open so others can verify it, build on it, or refute it.</strong> <strong>Corrected December 2026:</strong> earlier versions said the Bryson dam pond was held high through the 2026 flood. Eight months of readings show it ran about a metre lower during the flood than since, and that the lake follows the river's flow, not the pond. That claim is withdrawn.
   </div>
   <div class="right">
     github.com/aachtenberg/<br>ottawa-river-freshet<br>
-    <span style="opacity:0.5">v6 · DEC 2026</span>
+    <span style="opacity:0.5">v7 · DEC 2026</span>
   </div>
 </div>
 
