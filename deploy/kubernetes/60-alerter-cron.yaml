@@ -61,6 +61,16 @@ data:
     # exactly with one provider is an upstream outage, not a problem with your
     # ingest — that distinction is the whole diagnosis.
     STATION_STALE_HOURS = float(os.environ.get('STATION_STALE_HOURS', '12'))
+    # A provider whose feed lands in batches needs a longer limit, or the sweep
+    # reports an outage every day for a feed that is working as designed. MVCA
+    # publishes Buckhams Bay (99001) three times a day, around 13:00, 17:00 and
+    # 20:00 UTC (observed 2026-12), so its newest reading stays at 19:00 UTC all
+    # night and is 17 h old just before the morning batch. 24 h rides over that
+    # gap and still reports a missed day. Keyed by river_stations.provider; a
+    # provider not listed here uses STATION_STALE_HOURS. Add your own batch feeds.
+    PROVIDER_STALE_HOURS = {
+        'MVCA': 24.0,
+    }
     # Past this a gauge is retired or long-dark rather than newly broken. Counting
     # those means an alert that fires forever and gets muted.
     STATION_DARK_HOURS = float(os.environ.get('STATION_DARK_HOURS', '336'))  # 14d
@@ -113,6 +123,11 @@ data:
         return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
 
 
+    def stale_after_hours(provider):
+        """Age at which a gauge from this provider counts as stale."""
+        return PROVIDER_STALE_HOURS.get(provider, STATION_STALE_HOURS)
+
+
     def sweep_station_freshness():
         """Freshness of every ingested gauge, grouped by upstream provider.
 
@@ -137,12 +152,14 @@ data:
             if age is None or age >= STATION_DARK_HOURS:
                 dark += 1
                 continue
-            if age >= STATION_STALE_HOURS:
-                stale.append((sid, st.get('label'), st.get('provider') or 'unknown', age))
+            provider = st.get('provider') or 'unknown'
+            if age >= stale_after_hours(provider):
+                stale.append((sid, st.get('label'), provider, age))
 
         for sid, label, provider, age in stale:
             print(f'STALE_STATION vigilance_station station_id={sid} label={label} '
-                  f'provider="{provider}" age_hours={age:.1f}', file=sys.stderr)
+                  f'provider="{provider}" age_hours={age:.1f} '
+                  f'stale_after_hours={stale_after_hours(provider):g}', file=sys.stderr)
 
         if stale:
             providers = sorted({p for _, _, p, _ in stale})
@@ -151,8 +168,9 @@ data:
                   f'of={len(stations) - dark} dark={dark} scope="{scope}" '
                   f'oldest_age_hours={max(a for *_, a in stale):.1f}', file=sys.stderr)
         else:
+            longer = ''.join(f', {p} <{h:g}h' for p, h in sorted(PROVIDER_STALE_HOURS.items()))
             print(f'SWEEP_OK {len(stations) - dark} station(s) fresh '
-                  f'(<{STATION_STALE_HOURS:.0f}h), {dark} long-dark')
+                  f'(<{STATION_STALE_HOURS:g}h{longer}), {dark} long-dark')
 
 
     # Runs before the early exit below: your property gauge being dry is exactly
