@@ -148,24 +148,27 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-s
 .snow-legend i.median { border-top: 2px dashed var(--text-muted); }
 .snow-legend i.flood { border-top: 1.5px solid var(--grid-zero); }
 .snow-legend i.band { height: 10px; border: 1px solid var(--border); background: var(--track); }
-.snow-chart-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
-.snow-chart-bar .snow-legend { margin-bottom: 0; flex: 1 1 280px; }
-.snow-expand { flex: none; height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-.snow-expand:hover { background: var(--surface-2); }
-.snow-expand[aria-pressed="true"] { background: var(--blue-light); color: var(--blue); border-color: transparent; }
-.snow-expand:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.snow-zoom-hint { flex: 1 1 100%; margin: 0; font-size: 12px; color: var(--text-muted); }
 .snow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .snow-grid > * { min-width: 0; }
-.snow-grid.expanded { grid-template-columns: 1fr; }
-.snow-grid.expanded .chart-container { height: min(52vh, 480px); min-height: 320px; touch-action: pan-y; user-select: none; }
-.snow-grid.expanded canvas { cursor: crosshair; }
 .snow-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .snow-panel-title { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 600; margin: 0; }
-.snow-zoom-reset { flex: none; height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
-.snow-zoom-reset:hover { color: var(--text); background: var(--surface-2); }
-.snow-zoom-reset:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.snow-zoom-band { position: absolute; background: var(--blue); border: 1px solid var(--blue); opacity: 0.25; pointer-events: none; z-index: 2; }
+.snow-btn { flex: none; height: 32px; min-width: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+.snow-btn:hover:not(:disabled) { color: var(--text); background: var(--surface-2); }
+.snow-btn:disabled { opacity: 0.45; cursor: default; }
+.snow-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.snow-btn.step { padding: 0; font-size: 16px; line-height: 1; }
+.snow-focus { margin: auto; width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+.snow-focus::backdrop { background: rgba(0,0,0,0.6); }
+.snow-focus-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
+.snow-focus-bar .snow-legend { margin-bottom: 0; flex: 1 1 280px; }
+.snow-focus-tools { display: flex; align-items: center; gap: 6px; }
+.snow-focus .chart-wrap { border: 0; padding: 0; }
+.snow-focus .snow-open { display: none; }
+.snow-focus .chart-container { height: min(62vh, 560px); min-height: 220px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.snow-focus .chart-container.zoomed canvas { cursor: grab; }
+.snow-focus .chart-container.dragging canvas { cursor: grabbing; }
+.snow-zoom-hint { margin: 10px 0 0; font-size: 12px; color: var(--text-muted); }
+html:has(.snow-focus[open]) { overflow: hidden; }
 .snow-block { margin-top: 16px; }
 .snow-table { min-width: 640px; }
 .snow-table td { font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -927,27 +930,36 @@ button.corr-name:hover { text-decoration: underline; }
   <p class="section-subtitle" data-i18n="snow_sub">How much water the snow would release if it melted.</p>
   <p id="snow-lede" class="freeze-lede skeleton">Loading snowpack…</p>
   <div id="snow-charts" hidden>
-    <div class="snow-chart-bar">
-      <p class="snow-legend" data-i18n="snow_legend"><span><i class="now"></i>This winter</span><span><i class="median"></i>Normal</span><span><i class="band"></i>Usual range</span><span><i class="flood"></i>Flood years 2017, 2019, 2023</span></p>
-      <button type="button" id="snow-expand" class="snow-expand" data-i18n="snow_expand" aria-pressed="false" aria-controls="snow-grid">Expand</button>
-      <p id="snow-zoom-hint" class="snow-zoom-hint" data-i18n="snow_zoom_hint" hidden>Drag across a graph to look at part of the winter more closely.</p>
-    </div>
+    <p class="snow-legend" data-i18n="snow_legend"><span><i class="now"></i>This winter</span><span><i class="median"></i>Normal</span><span><i class="band"></i>Usual range</span><span><i class="flood"></i>Flood years 2017, 2019, 2023</span></p>
     <div class="snow-grid" id="snow-grid">
-      <div class="chart-wrap">
+      <div class="chart-wrap" data-region="north-half">
         <div class="snow-panel-head">
           <h3 class="snow-panel-title" data-i18n="snow_north">North of the basin, mm of water</h3>
-          <button type="button" class="snow-zoom-reset" data-region="north-half" data-i18n="snow_zoom_reset" hidden>Full winter</button>
+          <button type="button" class="snow-btn snow-open" data-region="north-half" data-i18n="snow_expand" aria-haspopup="dialog">Expand</button>
         </div>
-        <div class="chart-container"><canvas id="snowNorthChart" role="img"></canvas><div class="snow-zoom-band" hidden></div></div>
+        <div class="chart-container"><canvas id="snowNorthChart" role="img"></canvas></div>
       </div>
-      <div class="chart-wrap">
+      <div class="chart-wrap" data-region="south-half">
         <div class="snow-panel-head">
           <h3 class="snow-panel-title" data-i18n="snow_south">South of the basin, mm of water</h3>
-          <button type="button" class="snow-zoom-reset" data-region="south-half" data-i18n="snow_zoom_reset" hidden>Full winter</button>
+          <button type="button" class="snow-btn snow-open" data-region="south-half" data-i18n="snow_expand" aria-haspopup="dialog">Expand</button>
         </div>
-        <div class="chart-container"><canvas id="snowSouthChart" role="img"></canvas><div class="snow-zoom-band" hidden></div></div>
+        <div class="chart-container"><canvas id="snowSouthChart" role="img"></canvas></div>
       </div>
     </div>
+    <dialog id="snow-focus" class="snow-focus">
+      <div class="snow-focus-bar">
+        <p class="snow-legend" data-i18n="snow_legend"><span><i class="now"></i>This winter</span><span><i class="median"></i>Normal</span><span><i class="band"></i>Usual range</span><span><i class="flood"></i>Flood years 2017, 2019, 2023</span></p>
+        <div class="snow-focus-tools">
+          <button type="button" class="snow-btn step" id="snow-zoom-out">&minus;</button>
+          <button type="button" class="snow-btn step" id="snow-zoom-in">+</button>
+          <button type="button" class="snow-btn" id="snow-zoom-reset" data-i18n="snow_zoom_reset">Full winter</button>
+          <button type="button" class="snow-btn" id="snow-close" data-i18n="snow_close">Close</button>
+        </div>
+      </div>
+      <div id="snow-focus-slot"></div>
+      <p class="snow-zoom-hint" data-i18n="snow_zoom_hint">Scroll or pinch to zoom in. Drag to move along the winter.</p>
+    </dialog>
   </div>
   <div class="corr-wrap snow-block" id="snow-stations"></div>
   <p class="corr-foot" data-i18n="snow_station_foot">Hydro-Québec snow stations.</p>
@@ -1361,9 +1373,9 @@ const PAGE_STRINGS = {
   snow_north:     { en: 'North of the basin, mm of water', fr: 'Nord du bassin, mm d\'eau' },
   snow_south:     { en: 'South of the basin, mm of water', fr: 'Sud du bassin, mm d\'eau' },
   snow_expand:    { en: 'Expand', fr: 'Agrandir' },
-  snow_shrink:    { en: 'Shrink', fr: 'Réduire' },
-  snow_zoom_hint: { en: 'Drag across a graph to look at part of the winter more closely.',
-    fr: 'Glissez sur un graphique pour voir une partie de l\'hiver de plus près.' },
+  snow_close:     { en: 'Close', fr: 'Fermer' },
+  snow_zoom_hint: { en: 'Scroll or pinch to zoom in. Drag to move along the winter.',
+    fr: 'Défilez ou pincez pour zoomer. Glissez pour parcourir l\'hiver.' },
   snow_zoom_reset: { en: 'Full winter', fr: 'Tout l\'hiver' },
   snow_station_foot: { en: 'Automatic stations, read daily. Source: <a href="https://www.hydroquebec.com/production/debits-niveaux-eau.html" target="_blank">Hydro-Québec open data</a>, CC BY-NC 4.0.',
     fr: 'Stations automatiques, lues chaque jour. Source : <a href="https://www.hydroquebec.com/production/debits-niveaux-eau.html" target="_blank">données ouvertes d\'Hydro-Québec</a>, CC BY-NC 4.0.' },
@@ -2057,23 +2069,40 @@ function snowStationRows(stations) {
   })) };
 }
 
-// Inclusive day indexes for a drag on a snowpack graph. A short drag is a
-// click, and under a week is too tight to read, so both come back as null.
-function snowZoomRange(a, b, length) {
-  if (!Number.isFinite(a) || !Number.isFinite(b) || !(length >= 2)) return null;
-  const min = Math.max(0, Math.round(Math.min(a, b)));
-  const max = Math.min(length - 1, Math.round(Math.max(a, b)));
-  if (max - min < 7) return null;
-  if (min === 0 && max === length - 1) return null;
-  return { min, max };
+// The days in view on an expanded snowpack graph, as inclusive day indexes.
+// null means the whole winter. A view never shows less than two weeks, and
+// never runs past either end of the season.
+const SNOW_MIN_SPAN = 14;
+function snowClampView(min, span, length) {
+  const full = length - 1;
+  span = Math.round(span);
+  if (!(span < full)) return null;
+  min = Math.max(0, Math.min(full - span, Math.round(min)));
+  return { min, max: min + span };
+}
+// factor under 1 zooms in, over 1 zooms out, keeping the day at `centre`
+// under the pointer.
+function snowZoomView(view, factor, centre, length) {
+  if (!(length >= 2) || !Number.isFinite(factor) || factor <= 0) return view || null;
+  const full = length - 1;
+  const cur = view || { min: 0, max: full };
+  const span = cur.max - cur.min;
+  const next = Math.max(Math.min(SNOW_MIN_SPAN, full), span * factor);
+  const c = Number.isFinite(centre) ? Math.min(cur.max, Math.max(cur.min, centre)) : (cur.min + cur.max) / 2;
+  const frac = span > 0 ? (c - cur.min) / span : 0.5;
+  return snowClampView(c - frac * next, next, length);
+}
+function snowPanView(view, days, length) {
+  if (!view || !Number.isFinite(days)) return view || null;
+  return snowClampView(view.min + days, view.max - view.min, length);
 }
 
 const SNOW_TTL_MS = 60 * 60 * 1000;   // every feed here is daily at most
 let snowCache = null;                 // { season, at } and one entry per SNOW_FEEDS
 const SNOW_FEEDS = ['era5', 'normals', 'points', 'surveys', 'model', 'stations'];
 const snowCharts = {};
-let snowExpanded = false;
-const snowZoom = { 'north-half': null, 'south-half': null };
+let snowFocus = null;                 // { region, view, opener } while one graph is expanded
+const snowView = region => (snowFocus && snowFocus.region === region ? snowFocus.view : null);
 
 async function fetchSnow(season) {
   const get = (path, label) => fetch(`/history/${path}`, { cache: 'no-store' })
@@ -2229,7 +2258,7 @@ function renderSnowCharts() {
   for (const [region, cfg] of Object.entries(SNOW_REGIONS)) {
     const canvas = document.getElementById(cfg.canvas);
     if (!canvas) continue;
-    const zoom = snowExpanded ? snowZoom[region] : null;
+    const zoom = snowView(region);
     const by = Object.fromEntries((normals || []).filter(r => r.region === region).map(r => [snowMonthDay(r), r]));
     const pick = key => days.map(d => (by[d] ? by[d][key] : null));
     const current = series(region, season.year);
@@ -2271,11 +2300,12 @@ function renderSnowCharts() {
         },
         scales: {
           x: { ...(zoom ? { min: zoom.min, max: zoom.max } : {}), grid: { color: ink('--border') }, ticks: { color: ink('--text-muted'), font: { size: 11 }, autoSkip: false, maxRotation: 0,
-               callback: (v) => { const d = days[v]; return d ? dayLabel(d, zoom, v) : null; } } },
+               callback: (v) => { const d = days[v]; return d ? dayLabel(d, snowView(region), v) : null; } } },
           y: { min: 0, suggestedMax: zoom ? undefined : top, grace: zoom ? '8%' : 0, grid: { color: ink('--border') }, ticks: { color: ink('--text-muted'), font: { size: 11 }, maxTicksLimit: 5 } },
         },
       },
     });
+    snowCharts[region].$snowTop = top;
     const h = snowHeadline(era5, normals, region, season);
     canvas.setAttribute('aria-label', h ? enfr(
       `${cfg.name.en}: ${Math.round(h.mm)} mm of water in the snow on ${h.date}${h.median == null ? '' : `, normal ${Math.round(h.median)} mm`}`,
@@ -2284,145 +2314,193 @@ function renderSnowCharts() {
 }
 
 function syncSnowChrome() {
-  const grid = document.getElementById('snow-grid');
-  const btn = document.getElementById('snow-expand');
-  if (grid) grid.classList.toggle('expanded', snowExpanded);
-  if (btn) {
-    btn.setAttribute('aria-pressed', String(snowExpanded));
-    btn.textContent = snowExpanded ? tPage('snow_shrink') : tPage('snow_expand');
-    btn.setAttribute('aria-label', snowExpanded
-      ? enfr('Shrink the snowpack graphs', 'Réduire les graphiques de neige')
-      : enfr('Expand the snowpack graphs', 'Agrandir les graphiques de neige'));
-    if (snowExpanded) btn.setAttribute('aria-describedby', 'snow-zoom-hint');
-    else btn.removeAttribute('aria-describedby');
-  }
-  const hint = document.getElementById('snow-zoom-hint');
-  if (hint) hint.hidden = !snowExpanded;
-  document.querySelectorAll('.snow-zoom-reset').forEach(b => {
-    b.hidden = !(snowExpanded && snowZoom[b.dataset.region]);
-    b.setAttribute('aria-label', b.dataset.region === 'north-half'
-      ? enfr('Show the whole winter on the north graph', 'Afficher tout l\'hiver sur le graphique du nord')
-      : enfr('Show the whole winter on the south graph', 'Afficher tout l\'hiver sur le graphique du sud'));
+  const name = region => SNOW_REGIONS[region].name[pageLang] || SNOW_REGIONS[region].name.en;
+  document.querySelectorAll('.snow-open').forEach(b => {
+    b.setAttribute('aria-label', enfr(`Expand the graph: ${name(b.dataset.region)}`, `Agrandir le graphique : ${name(b.dataset.region)}`));
   });
+  const dialog = document.getElementById('snow-focus');
+  if (!dialog) return;
+  const set = (id, label, disabled) => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    if (label) b.setAttribute('aria-label', label);
+    b.disabled = !!disabled;
+  };
+  const view = snowFocus && snowFocus.view;
+  const tightest = !!view && view.max - view.min <= SNOW_MIN_SPAN;
+  set('snow-zoom-in', enfr('Zoom in', 'Zoom avant'), tightest);
+  set('snow-zoom-out', enfr('Zoom out', 'Zoom arrière'), !view);
+  set('snow-zoom-reset', enfr('Show the whole winter', 'Afficher tout l\'hiver'), !view);
+  set('snow-close', enfr('Close the expanded graph', 'Fermer le graphique agrandi'), false);
+  if (snowFocus) dialog.setAttribute('aria-label', name(snowFocus.region));
+  dialog.querySelector('.chart-container')?.classList.toggle('zoomed', !!view);
 }
 
-function toggleSnowExpand() {
-  snowExpanded = !snowExpanded;
-  if (!snowExpanded) {
-    for (const k of Object.keys(snowZoom)) snowZoom[k] = null;
+// Move the days in view on the expanded graph without rebuilding it, so a
+// wheel or a drag stays smooth.
+function setSnowView(view) {
+  if (!snowFocus) return;
+  const was = snowFocus.view;
+  if ((was ? `${was.min}-${was.max}` : '') === (view ? `${view.min}-${view.max}` : '')) return;
+  snowFocus.view = view;
+  const chart = snowCharts[snowFocus.region];
+  if (chart) {
+    const { x, y } = chart.options.scales;
+    x.min = view ? view.min : undefined;
+    x.max = view ? view.max : undefined;
+    y.suggestedMax = view ? undefined : chart.$snowTop;
+    y.grace = view ? '8%' : 0;
+    chart.update('none');
   }
   syncSnowChrome();
-  if (snowCache) renderSnowCharts();
-  if (snowExpanded) document.getElementById('snow-grid')?.scrollIntoView({ block: 'nearest' });
+}
+function zoomSnow(factor, centre) {
+  if (!snowFocus) return;
+  const length = snowCharts[snowFocus.region]?.data.labels.length;
+  if (length) setSnowView(snowZoomView(snowFocus.view, factor, centre, length));
+}
+function panSnow(days) {
+  if (!snowFocus || !snowFocus.view) return;
+  const length = snowCharts[snowFocus.region]?.data.labels.length;
+  if (length) setSnowView(snowPanView(snowFocus.view, days, length));
 }
 
-function resetSnowZoom(region) {
-  if (!snowZoom[region]) return;
-  snowZoom[region] = null;
+// Expand one graph into a dialog of its own. The panel itself moves into the
+// dialog and back, so there is one canvas per region whichever way it is shown.
+function openSnowFocus(region, opener) {
+  const dialog = document.getElementById('snow-focus');
+  const slot = document.getElementById('snow-focus-slot');
+  const wrap = document.querySelector(`#snow-grid .chart-wrap[data-region="${region}"]`);
+  if (!dialog || !slot || !wrap || snowFocus || typeof dialog.showModal !== 'function') return;
+  const mark = document.createComment('snow-focus');
+  wrap.replaceWith(mark);
+  slot.appendChild(wrap);
+  snowFocus = { region, view: null, opener: opener || null, wrap, mark };
+  syncSnowChrome();
+  dialog.showModal();
+  if (snowCache) renderSnowCharts();
+}
+function closeSnowFocus() {
+  const dialog = document.getElementById('snow-focus');
+  if (dialog?.open) dialog.close();   // its close event puts the panel back
+}
+function restoreSnowFocus() {
+  if (!snowFocus) return;
+  const { wrap, mark, opener } = snowFocus;
+  clearSnowDrag();
+  mark.replaceWith(wrap);
+  snowFocus = null;
   syncSnowChrome();
   if (snowCache) renderSnowCharts();
+  opener?.focus?.();
 }
 
+// One finger or the mouse drags the view along the winter; two fingers pinch.
+const snowPointers = new Map();
 let snowDrag = null;
 function clearSnowDrag() {
-  if (snowDrag?.band) snowDrag.band.hidden = true;
+  snowPointers.clear();
   snowDrag = null;
+  document.querySelector('#snow-focus .chart-container')?.classList.remove('dragging');
+}
+function snowDragStart() {
+  const chart = snowFocus && snowCharts[snowFocus.region];
+  const area = chart?.chartArea;
+  if (!area || !snowPointers.size) { snowDrag = null; return; }
+  const left = chart.canvas.getBoundingClientRect().left;
+  const xs = [...snowPointers.values()].map(cx => cx - left);
+  const length = chart.data.labels.length;
+  const view = snowFocus.view || { min: 0, max: length - 1 };
+  const base = { view: snowFocus.view, pxPerDay: (area.right - area.left) / Math.max(1, view.max - view.min) };
+  snowDrag = xs.length >= 2
+    ? { ...base, pinch: Math.max(1, Math.abs(xs[0] - xs[1])), centre: chart.scales.x.getValueForPixel((xs[0] + xs[1]) / 2) }
+    : { ...base, x0: xs[0] };
 }
 function onSnowPointerDown(e) {
-  if (!snowExpanded || (e.button != null && e.button !== 0)) return;
-  const canvas = e.target.closest?.('#snow-charts canvas');
-  if (!canvas) return;
-  const region = Object.keys(SNOW_REGIONS).find(k => SNOW_REGIONS[k].canvas === canvas.id);
-  const chart = region && snowCharts[region];
-  if (!chart?.chartArea) return;
-  const rect = canvas.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  const area = chart.chartArea;
-  if (x < area.left || x > area.right || y < area.top || y > area.bottom) return;
-  snowDrag = { region, canvas, pointerId: e.pointerId, x0: x, y0: y, moved: false, band: canvas.parentElement.querySelector('.snow-zoom-band') };
+  if (!snowFocus || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const canvas = e.target.closest?.('#snow-focus canvas');
+  if (!canvas || snowPointers.size >= 2) return;
+  snowPointers.set(e.pointerId, e.clientX);
   try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  snowDragStart();
 }
 function onSnowPointerMove(e) {
-  if (!snowDrag || e.pointerId !== snowDrag.pointerId) return;
-  const drag = snowDrag;
-  const rect = drag.canvas.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  const dx = x - drag.x0;
-  const dy = y - drag.y0;
-  if (!drag.moved) {
-    if (Math.hypot(dx, dy) < 8) return;
-    if (Math.abs(dy) > Math.abs(dx)) { clearSnowDrag(); return; }
-    drag.moved = true;
+  if (!snowDrag || !snowPointers.has(e.pointerId) || !snowFocus) return;
+  snowPointers.set(e.pointerId, e.clientX);
+  const chart = snowCharts[snowFocus.region];
+  if (!chart) return;
+  const length = chart.data.labels.length;
+  const left = chart.canvas.getBoundingClientRect().left;
+  const xs = [...snowPointers.values()].map(cx => cx - left);
+  if (snowDrag.pinch) {
+    if (xs.length < 2) return;
+    e.preventDefault();
+    setSnowView(snowZoomView(snowDrag.view, snowDrag.pinch / Math.max(1, Math.abs(xs[0] - xs[1])), snowDrag.centre, length));
+    return;
   }
+  if (!snowDrag.view) return;
+  const days = Math.round((snowDrag.x0 - xs[0]) / snowDrag.pxPerDay);
+  if (days) chart.canvas.parentElement.classList.add('dragging');
   e.preventDefault();
-  const chart = snowCharts[drag.region];
-  const area = chart?.chartArea;
-  const band = drag.band;
-  if (!band || !area) return;
-  const left = Math.max(area.left, Math.min(drag.x0, x));
-  const right = Math.min(area.right, Math.max(drag.x0, x));
-  band.hidden = false;
-  band.style.left = `${left}px`;
-  band.style.width = `${Math.max(1, right - left)}px`;
-  band.style.top = `${area.top}px`;
-  band.style.height = `${Math.max(1, area.bottom - area.top)}px`;
+  setSnowView(snowPanView(snowDrag.view, days, length));
 }
-function onSnowPointerUp(e) {
-  if (!snowDrag || e.pointerId !== snowDrag.pointerId) return;
-  const drag = snowDrag;
-  const moved = drag.moved;
-  const x0 = drag.x0;
-  const region = drag.region;
-  const canvas = drag.canvas;
+function onSnowPointerEnd(e) {
+  if (!snowPointers.delete(e.pointerId)) return;
+  if (snowPointers.size) { snowDragStart(); return; }   // a pinch became a drag
   clearSnowDrag();
-  if (!moved) return;
-  const chart = snowCharts[region];
-  if (!chart || document.getElementById(SNOW_REGIONS[region].canvas) !== canvas) return;
-  const x1 = e.clientX - canvas.getBoundingClientRect().left;
-  const range = snowZoomRange(chart.scales.x.getValueForPixel(x0), chart.scales.x.getValueForPixel(x1), chart.data.labels.length);
-  if (!range) return;
-  snowZoom[region] = range;
-  syncSnowChrome();
-  renderSnowCharts();
 }
-(function bindSnowZoom() {
+function onSnowWheel(e) {
+  if (!snowFocus || !e.target.closest?.('#snow-focus canvas')) return;
+  const chart = snowCharts[snowFocus.region];
+  if (!chart?.chartArea) return;
+  e.preventDefault();
+  const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+  // A sideways swipe on a trackpad moves the view; anything else zooms.
+  if (Math.abs(e.deltaX) > Math.abs(dy)) {
+    const area = chart.chartArea;
+    const view = snowFocus.view;
+    if (view) panSnow(Math.round(e.deltaX / ((area.right - area.left) / (view.max - view.min))) || Math.sign(e.deltaX));
+    return;
+  }
+  const x = e.clientX - chart.canvas.getBoundingClientRect().left;
+  zoomSnow(Math.exp(Math.max(-120, Math.min(120, dy)) * (e.ctrlKey ? 0.01 : 0.0025)), chart.scales.x.getValueForPixel(x));
+}
+(function bindSnowFocus() {
   const box = document.getElementById('snow-charts');
-  if (!box) return;
-  box.addEventListener('pointerdown', onSnowPointerDown);
+  const dialog = document.getElementById('snow-focus');
+  if (!box || !dialog) return;
   box.addEventListener('click', (e) => {
-    if (e.target.closest('#snow-expand')) { toggleSnowExpand(); return; }
-    const reset = e.target.closest('.snow-zoom-reset');
-    if (reset) resetSnowZoom(reset.dataset.region);
-  });
-  box.addEventListener('dblclick', (e) => {
-    const canvas = e.target.closest?.('canvas');
-    if (!canvas) return;
-    const region = Object.keys(SNOW_REGIONS).find(k => SNOW_REGIONS[k].canvas === canvas.id);
-    if (region) resetSnowZoom(region);
-  });
-  window.addEventListener('pointermove', onSnowPointerMove, { passive: false });
-  window.addEventListener('pointerup', onSnowPointerUp);
-  window.addEventListener('pointercancel', (e) => {
-    if (snowDrag && e.pointerId === snowDrag.pointerId) clearSnowDrag();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !snowExpanded) return;
-    const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (tipAnchor) return;
-    if (document.getElementById('map-drawer')?.classList.contains('open')) return;
-    if (document.getElementById('brief-drawer')?.classList.contains('open')) return;
-    if (document.getElementById('bar-detail-modal')?.classList.contains('open')) return;
-    if (Object.keys(snowZoom).some(k => snowZoom[k])) {
-      for (const k of Object.keys(snowZoom)) snowZoom[k] = null;
-      syncSnowChrome();
-      if (snowCache) renderSnowCharts();
+    const open = e.target.closest('.snow-open');
+    if (open) { openSnowFocus(open.dataset.region, open); return; }
+    if (e.target.closest('#snow-close')) { closeSnowFocus(); return; }
+    if (e.target === dialog) {   // the backdrop, not the dialog's own padding
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeSnowFocus();
       return;
     }
-    toggleSnowExpand();
-  }, true);
+    if (e.target.closest('#snow-zoom-in')) zoomSnow(0.6);
+    else if (e.target.closest('#snow-zoom-out')) zoomSnow(1 / 0.6);
+    else if (e.target.closest('#snow-zoom-reset')) setSnowView(null);
+  });
+  dialog.addEventListener('close', restoreSnowFocus);
+  dialog.addEventListener('dblclick', (e) => { if (e.target.closest('canvas')) setSnowView(null); });
+  dialog.addEventListener('pointerdown', onSnowPointerDown);
+  dialog.addEventListener('wheel', onSnowWheel, { passive: false });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const view = snowFocus && snowFocus.view;
+    const step = view ? Math.max(1, Math.round((view.max - view.min) / 8)) : 0;
+    if (e.key === '+' || e.key === '=') zoomSnow(0.6);
+    else if (e.key === '-' || e.key === '_') zoomSnow(1 / 0.6);
+    else if (e.key === '0') setSnowView(null);
+    else if (e.key === 'ArrowLeft' && step) panSnow(-step);
+    else if (e.key === 'ArrowRight' && step) panSnow(step);
+    else return;
+    e.preventDefault();
+  });
+  window.addEventListener('pointermove', onSnowPointerMove, { passive: false });
+  window.addEventListener('pointerup', onSnowPointerEnd);
+  window.addEventListener('pointercancel', onSnowPointerEnd);
 })();
 
 // Fire all regional fetches in parallel and return an array of per-station
