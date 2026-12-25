@@ -157,6 +157,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-s
 .snow-btn:disabled { opacity: 0.45; cursor: default; }
 .snow-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .snow-btn.step { padding: 0; font-size: 16px; line-height: 1; }
+.snow-open { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
 .snow-focus { margin: auto; width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
 .snow-focus::backdrop { background: rgba(0,0,0,0.6); }
 .snow-focus-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
@@ -935,14 +936,14 @@ button.corr-name:hover { text-decoration: underline; }
       <div class="chart-wrap" data-region="north-half">
         <div class="snow-panel-head">
           <h3 class="snow-panel-title" data-i18n="snow_north">North of the basin, mm of water</h3>
-          <button type="button" class="snow-btn snow-open" data-region="north-half" data-i18n="snow_expand" aria-haspopup="dialog">Expand</button>
+          <button type="button" class="snow-btn snow-open" data-region="north-half" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
         </div>
         <div class="chart-container"><canvas id="snowNorthChart" role="img"></canvas></div>
       </div>
       <div class="chart-wrap" data-region="south-half">
         <div class="snow-panel-head">
           <h3 class="snow-panel-title" data-i18n="snow_south">South of the basin, mm of water</h3>
-          <button type="button" class="snow-btn snow-open" data-region="south-half" data-i18n="snow_expand" aria-haspopup="dialog">Expand</button>
+          <button type="button" class="snow-btn snow-open" data-region="south-half" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
         </div>
         <div class="chart-container"><canvas id="snowSouthChart" role="img"></canvas></div>
       </div>
@@ -2317,6 +2318,7 @@ function syncSnowChrome() {
   const name = region => SNOW_REGIONS[region].name[pageLang] || SNOW_REGIONS[region].name.en;
   document.querySelectorAll('.snow-open').forEach(b => {
     b.setAttribute('aria-label', enfr(`Expand the graph: ${name(b.dataset.region)}`, `Agrandir le graphique : ${name(b.dataset.region)}`));
+    b.title = tPage('snow_expand');
   });
   const dialog = document.getElementById('snow-focus');
   if (!dialog) return;
