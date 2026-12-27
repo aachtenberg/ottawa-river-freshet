@@ -74,7 +74,7 @@ Example queries (substitute IDs as needed):
 - 24 h ago for delta: append `&time=lt.<ISO-24h-ago>` to the same query.
 - Lac Coulonge: `https://freshet.xgrunt.com/history/river_readings?station_id=eq.1195&order=time.desc&limit=2` (Vigilance station 1195).
 
-Key IDs: `3-46` Bryson centrale, `1-2964` Bryson amont, `1-2965` Bryson aval. Cascade: `3-33` Première-Chute, `3-31` Quinze, `3-32` Îles, `3-29` Rapide-2, `3-28` Rapide-7, `3-60` Carillon, `3-65` Paugan, `3-67` Rapides-Farmers. Directive-monitoring stations: `1-2968` Carillon amont (headpond level), `1-3675` Quai-de-Hull (Hull dock; trigger gauge for the Carillon spring-flood envelope). Cabonga diversion pair: `3-24` Barrière (Cabonga → Dozois/Upper Ottawa; 0 when closed) and `3-62` Cabonga (→ Gatineau).
+Key IDs: `3-46` Bryson centrale, `1-2964` Bryson amont, `1-2965` Bryson aval. Cascade: `3-33` Première-Chute, `3-31` Quinze, `3-32` Îles, `3-29` Rapide-2, `3-28` Rapide-7, `3-60` Carillon, `3-65` Paugan, `3-67` Rapides-Farmers. Directive-monitoring stations: `1-2968` Carillon amont (headpond level), `1-3675` Quai-de-Hull (Hull dock; trigger gauge for the Carillon spring-flood envelope). Cabonga diversion pair: `3-24` Barrière (Cabonga → Dozois/Upper Ottawa; 0 when closed) and `3-62` Cabonga (→ Gatineau). Dozois outlet: `3-25` Bourque, the dam that holds the Dozois reservoir and releases the Ottawa's headwater flow (use `total_cms`; it tracks `flow_cms` for `dozois` in `reservoir_readings`).
 
 Reservoir storage: `latest_reservoir_readings` (one row per reservoir) — covers Baskatong, Cabonga, Dozois, Témiscaming, Bark Lake, etc. Use day-over-day level deltas to track the basin's storage refill posture during recession. For the basin-balance count (how many reservoirs are falling/steady vs. rising), use `reservoir_readings` and compare the latest day to the prior day across all `reservoir_id`s.
 
@@ -175,6 +175,7 @@ The technical backing for the "Upstream" plain-language thread. Pull
 | Témiscaming outflow — PSPC cross-check (m³/s) | | | | *flag if it disagrees with ORRPB by >50 m³/s* |
 | Quinze release → into the lake (m³/s) | | | | |
 | Barrière diversion 3-24 / Cabonga 3-62 (m³/s) | | | | *diversion state: closed / open since DATE at ~N m³/s* |
+| Dozois outflow — Bourque 3-25 (m³/s) | | | | *the Ottawa's headwater release; while Barrière is open, say whether Dozois is passing on more or less than the diversion brings in* |
 | Mattawa level (m) | | | | *e.g. "Nth straight day of decline"* |
 | Pembroke level (m) | | | | *direction only — orrpb_river_levels carries no flood threshold* |
 
@@ -183,6 +184,19 @@ Then the reservoir-balance count: across all `reservoir_id`s in
 `<falling> falling · <steady ±2 cm> steady · <rising> rising`. State which
 side outnumbers the other and name the notable risers (upper-basin storage
 reservoirs in normal refill is expected, not an anomaly).
+
+**Cause of a level change — read the reservoir's own outflow first.** Before
+giving any reason for a reservoir rising or falling, here or in the
+reservoir-storage table, compare that reservoir's own outflow on the two days
+(`flow_cms` in `reservoir_readings`; for Dozois also Bourque `3-25`) and take
+the operator from the row's `agency` column. A level change is explained by
+that reservoir's own inflow and outflow, never by a dam downstream of it or by
+an operator that does not run it. If its outflow did not change, write that
+the data does not show the cause — do not supply one. (The 2026-12-16 brief
+put a 6 cm Dozois drop down to "OPG operator drawdown" at Des Joachims. Dozois
+is a Hydro-Québec reservoir above Lake Timiskaming, far upstream of Des
+Joachims, and its own outlet had doubled from 129 to 258 m³/s the day before;
+no brief mentioned it.)
 
 Milestone bookkeeping: track the freshet peak value/date, the running count
 of consecutive decline days at Témiscaming and Mattawa, and the most recent
@@ -224,6 +238,7 @@ List anything that warrants attention. Examples:
 - Lake deviates from ORRPB forecast by >3 cm
 - Any cascade site showing 0% spill suddenly going to high spill (or vice versa)
 - Barrière (`3-24`) transitions between zero and nonzero, or the 3-24/3-62 split shifts >20% — the Cabonga diversion changing state (missed for 3 days in Aug 2026; see `data/community-notes/2026-08-21_barriere_diversion_restart.md`)
+- Bourque (`3-25`, the Dozois outlet) total release changes >20% day over day — the Ottawa's headwater release stepping up or down (it doubled on 2026-12-15, the morning the diversion reopened, and no brief reported it; see `data/community-notes/2026-12-27_barriere_diversion_december.md`)
 - 2+ headwater reservoirs rising > 10 cm/day (active retention posture)
 - ORRPB forecast text adds a new flood-watch flag
 - ORRPB or operator public statement makes a precipitation/climate claim that is testable (e.g. window-record claim) — flag for follow-up against `seasonal_window_analysis.py` outputs

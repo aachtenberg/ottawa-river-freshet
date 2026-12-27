@@ -29,8 +29,8 @@ For anyone watching levels on the main stem of the Ottawa, the practical news so
 | Water that would normally flow into the Gatineau is being redirected | **Overstated by roughly 3x** | Gatineau-side release fell 40.3 to 7.2 m³/s, a loss of 33.1. The remaining 55 m³/s is extra drawdown of Cabonga storage, not water taken from the Gatineau |
 | Reduces water entering the Gatineau basin | **Confirmed but small, and not separable downstream** | The 33 m³/s enters Baskatong, which over the same week cut its own outflow from 240 to 152 m³/s for unrelated recession reasons |
 | Increases inflows to Dozois and the Upper Ottawa | **Confirmed at Dozois only, so far** | Dozois outflow 142 to 171 m³/s (+29). Rapide-7 flat at 155, Quinze chain flat near 200 to 206, Témiscaming 316 to 327 |
-| Diversion window July through February | **Not verifiable from telemetry** | This is a licence and agreement term. Nothing in the public gauge feeds carries it. Cited here as the poster's claim, not as a project finding |
-| Maximum 1,080 hm³ | **Not verifiable from telemetry** | Same caveat. If accurate, 88.4 m³/s equals 7.64 hm³ per day, so the cap is 141 days of continuous operation. The first 72 hours used 22.9 hm³, about 2 percent of it |
+| Diversion window July through February | **Confirmed (source found 2026-12-27)** | Hydro-Québec's annual report under Quebec decree 1276-2017: diversion through Barrière is allowed "entre les mois de juillet et février inclusivement". See the update below. Until then this row read "not verifiable from telemetry" |
+| Maximum 1,080 hm³ | **Confirmed (source found 2026-12-27)** | Same report: "un volume d'eau maximal de 1,08 milliard de mètres cubes (1 080 hm³)". 88.4 m³/s equals 7.64 hm³ per day, so the cap is 141 days of continuous operation. The first 72 hours used 22.9 hm³, about 2 percent of it |
 
 ## The correction, in numbers
 
@@ -71,7 +71,7 @@ Two to three days is not long enough for a headwater change to route down five s
 ## What we cannot say
 
 - **Why.** The telemetry shows the switch, not the reasoning. Refill of Dozois, generation scheduling on the Upper Ottawa cascade, and Gatineau-side management are all consistent with what is on the meters. We cannot separate them.
-- **The authorization terms.** The July-to-February window and the 1,080 hm³ ceiling are not in any gauge feed. They are reproduced above as the poster's claim. If someone can point at the licence or the agreement text, the case file will cite it properly.
+- **The authorization terms.** The July-to-February window and the 1,080 hm³ ceiling are not in any gauge feed. On 2026-08-21 they were reproduced above as the poster's claim. They are now sourced: see the update below.
 - **How long it runs.** At the current rate, storage is not the constraint (Cabonga has about 3.9 m to the bottom of its band, roughly 218 days at the present net drawdown). If the 1,080 hm³ figure is right, the annual cap is the binding constraint and would be reached in early January.
 
 ## Two things this exposed in our own stack
@@ -90,6 +90,12 @@ Later on August 21, Dan posted a narrative companion to the infographic on the s
 - **"Significantly more generating stations than the Gatineau": confirmed.** The Gatineau below Baskatong has four HQ stations (Mercier, Paugan, Chelsea, Rapides-Farmers). The diverted water's route has five HQ stations before Lake Timiskaming alone (Rapide-7, Rapide-2, Rapides-des-Quinze, Rapides-des-Îles, Première-Chute), then the OPG plants (Otto Holden, Des Joachims, Chenaux, Chats Falls) plus Bryson, Carillon and the rest of the main stem below the lake.
 - **"A portion of that water is being redirected": Dan's phrasing is more careful than the infographic's** and closer to what the meters show. The portion that was actually Gatineau-bound is about a third (33 of 90 m³/s); the rest is new drawdown of Cabonga storage, per the mass balance above.
 - **"Flows remained relatively stable since": confirmed.** 92.4 m³/s at the opening, easing gently to 87.4 by August 21, a drift of about 5 percent over three days.
+
+## Update, 2026-12-27: the authorization terms are on the public record
+
+The window and the ceiling come from Quebec decree 1276-2017. Hydro-Québec's annual report under that decree (*Dérivation Cabonga-Dozois, rapport annuel du 1er avril 2022 au 31 mars 2023*, April 2023) states that up to 1,080 hm³ may be diverted through Barrière from July to February inclusive, and that the Cabonga dam must pass at least 4.2 m³/s at all times: https://pannes.hydroquebec.com/data/loi-sur-acces/pdf/DAI-2025-0545-document-6.pdf
+
+The August diversion closed on September 22 after 252 hm³, so the early-January cap date estimated above did not arise. It reopened on December 15: see [the December note](2026-12-27_barriere_diversion_december.md), which also covers the freshet-period openings of May 2017 and May 2022.
 
 ## Source and methodology
 
