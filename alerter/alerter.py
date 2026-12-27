@@ -58,6 +58,19 @@ STATION_STALE_HOURS = float(os.environ.get('STATION_STALE_HOURS', '12'))
 PROVIDER_STALE_HOURS = {
     'MVCA': 24.0,
 }
+# A single gauge can keep a schedule its provider's other gauges do not. Two
+# Hydro Météo gauges, 983 (Quai des Artistes) and 984 (Marina d'Aylmer), stop
+# reporting overnight and resume around 14:00 UTC (observed 2026-11 and
+# 2026-12), so their newest reading is up to 21 h old before it resumes. That
+# provider's other gauges publish hourly, so the longer limit goes on the two
+# stations and not on the provider: an outage of the whole provider is still
+# reported after STATION_STALE_HOURS. 30 h rides over the overnight hole and
+# still reports a missed day. Keyed by river_stations.station_id; an entry here
+# wins over the provider's limit.
+PER_STATION_STALE_HOURS = {
+    983: 30.0,
+    984: 30.0,
+}
 # Past this a gauge is retired or long-dark rather than newly broken. Counting
 # those means an alert that fires forever and gets muted.
 STATION_DARK_HOURS = float(os.environ.get('STATION_DARK_HOURS', '336'))  # 14d
@@ -110,8 +123,10 @@ def parse_ts(ts):
     return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
 
 
-def stale_after_hours(provider):
-    """Age at which a gauge from this provider counts as stale."""
+def stale_after_hours(station_id, provider):
+    """Age at which this gauge counts as stale: its own limit, else its provider's."""
+    if station_id in PER_STATION_STALE_HOURS:
+        return PER_STATION_STALE_HOURS[station_id]
     return PROVIDER_STALE_HOURS.get(provider, STATION_STALE_HOURS)
 
 
@@ -140,22 +155,25 @@ def sweep_station_freshness():
             dark += 1
             continue
         provider = st.get('provider') or 'unknown'
-        if age >= stale_after_hours(provider):
-            stale.append((sid, st.get('label'), provider, age))
+        limit = stale_after_hours(sid, provider)
+        if age >= limit:
+            stale.append((sid, st.get('label'), provider, limit, age))
 
-    for sid, label, provider, age in stale:
+    for sid, label, provider, limit, age in stale:
         print(f'STALE_STATION vigilance_station station_id={sid} label={label} '
               f'provider="{provider}" age_hours={age:.1f} '
-              f'stale_after_hours={stale_after_hours(provider):g}', file=sys.stderr)
+              f'stale_after_hours={limit:g}', file=sys.stderr)
 
     if stale:
-        providers = sorted({p for _, _, p, _ in stale})
+        providers = sorted({p for _, _, p, _, _ in stale})
         scope = providers[0] if len(providers) == 1 else f'{len(providers)} providers'
         print(f'STALE_SWEEP vigilance_stations stale={len(stale)} '
               f'of={len(stations) - dark} dark={dark} scope="{scope}" '
               f'oldest_age_hours={max(a for *_, a in stale):.1f}', file=sys.stderr)
     else:
         longer = ''.join(f', {p} <{h:g}h' for p, h in sorted(PROVIDER_STALE_HOURS.items()))
+        longer += ''.join(f', station {s} <{h:g}h'
+                          for s, h in sorted(PER_STATION_STALE_HOURS.items()))
         print(f'SWEEP_OK {len(stations) - dark} station(s) fresh '
               f'(<{STATION_STALE_HOURS:g}h{longer}), {dark} long-dark')
 
