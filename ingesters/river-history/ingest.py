@@ -19,7 +19,11 @@ STATIONS = [int(x) for x in os.environ.get('STATION_IDS', '1195,1004,951,545,127
 # portal, which fronts a public KiWIS API. We map each to a synthetic
 # river_readings.station_id (>=99000) shared with the dashboard so existing
 # query patterns (filter by station_id) just work.
-# Format: "stationId:kiwisTsId:Label" — one entry per station, comma-separated.
+# Format: "stationId:kiwisTsId:Label[:Provider[:Water body]]" — one entry per
+# station, comma-separated. The same KiWIS service carries other conservation
+# authorities (Rideau Valley, South Nation), so an entry can name its provider
+# and the water it is on; they are MVCA and Ottawa River when left out. The
+# provider is what the alerter's freshness sweep groups and limits by.
 MVCA_STATIONS_RAW = os.environ.get('MVCA_STATIONS', '99001:48242042:Buckhams Bay')
 # Hours of MVCA history to pull each run. Default covers cron lateness; override
 # to large values for one-shot backfill (e.g. 40000 for ~4.5 years).
@@ -79,17 +83,26 @@ for sid in STATIONS:
         continue
     m = md[0]
     vals = rd[0].get('valeurs_niv') or []
+    # Flow, at the stations that publish one (39 Rouge, 101 Ottawa at the outlet
+    # of Lac Granet, ...). It goes on the level's row for the same hour. Every
+    # row of a station carries the key or none does: PostgREST rejects a batch
+    # whose objects differ in keys.
+    flows = {v.get('date_prise_valeur'): v.get('valeur')
+             for v in (rd[0].get('valeurs_deb') or [])}
 
     rows = []
     for v in vals:
         lvl = v.get('valeur')
         if lvl is None:
             continue
-        rows.append({
+        row = {
             'time': normalize_ts(v['date_prise_valeur']),
             'station_id': sid,
             'level_m': lvl,
-        })
+        }
+        if flows:
+            row['flow_cms'] = flows.get(v['date_prise_valeur'])
+        rows.append(row)
 
     try:
         total_readings += post_rows('river_readings', rows)
@@ -114,7 +127,8 @@ print(f'River: {total_readings} readings across {stations_done}/{len(STATIONS)} 
 
 # -------- MVCA / KiWIS stations (Buckhams Bay etc.) --------
 # Same river_readings table; synthetic station_id (99xxx) avoids collision
-# with Vigilance ids. Also writes a row to river_stations with provider='MVCA'.
+# with Vigilance ids. Also writes a row to river_stations with the entry's
+# provider and water body (MVCA and Ottawa River unless it names others).
 mvca_specs = []
 for entry in MVCA_STATIONS_RAW.split(','):
     entry = entry.strip()
@@ -126,12 +140,14 @@ for entry in MVCA_STATIONS_RAW.split(','):
         continue
     sid, ts_id = int(parts[0]), int(parts[1])
     label = parts[2] if len(parts) > 2 else f'MVCA-{ts_id}'
-    mvca_specs.append((sid, ts_id, label))
+    provider = parts[3].strip() if len(parts) > 3 and parts[3].strip() else 'MVCA'
+    water_body = parts[4].strip() if len(parts) > 4 and parts[4].strip() else 'Ottawa River'
+    mvca_specs.append((sid, ts_id, label, provider, water_body))
 
 mvca_total = 0
 mvca_done = 0
 mvca_since = (datetime.now(timezone.utc) - timedelta(hours=MVCA_LOOKBACK_HOURS)).strftime('%Y-%m-%dT%H:%M:%SZ')
-for sid, ts_id, label in mvca_specs:
+for sid, ts_id, label, provider, water_body in mvca_specs:
     url = (
         f'{KIWIS}?service=kisters&type=queryServices&request=getTimeseriesValues'
         f'&datasource=0&format=json&ts_id={ts_id}&header=true&metadata=true'
@@ -170,8 +186,8 @@ for sid, ts_id, label in mvca_specs:
             'station_id': sid,
             'label': label,
             'description': ts.get('station_name'),
-            'water_body': 'Ottawa River',
-            'provider': 'MVCA',
+            'water_body': water_body,
+            'provider': provider,
         }])
     except Exception as e:
         print(f'mvca {sid}: metadata upsert failed: {e}', file=sys.stderr)

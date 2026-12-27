@@ -22,7 +22,7 @@ POSTGREST = os.environ.get('POSTGREST_URL', 'http://postgrest.data.svc.cluster.l
 # Add more by setting WSC_STATIONS env var (comma-separated codes).
 DEFAULT_STATIONS = (
     '02KF005,'  # OTTAWA RIVER AT BRITANNIA — main-stem at Ottawa, ~91,260 km² drainage
-    '02KF019,'  # OTTAWA RIVER (NORTH SHORE) AT MASSON-ANGERS
+    '02KF019,'  # MISSISSIPPI RIVER AT OUTLET OF DALHOUSIE LAKE — Mississippi (ON) headwater (mislabelled here as the Ottawa at Masson-Angers until 2026-12-27)
     '02LA015,'  # OUTAOUAIS A HULL — main-stem level at Hull
     '02LB008,'  # BEAR BROOK NEAR BOURGET (legacy)
     '02JE013,'  # OTTAWA RIVER AT MATTAWA — combined Ottawa+Mattawa flow at confluence

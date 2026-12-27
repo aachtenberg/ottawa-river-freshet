@@ -7,6 +7,7 @@ https://www.hydroquebec.com/production/debits-niveaux-eau.html and writes:
   dam_releases   -- hourly total / turbined / spilled discharge per centrale
   dam_inflows    -- daily filtered local inflow (apport filtré) per centrale
   dam_levels     -- hourly water level per station (amont, aval, river, weather)
+  dam_station_flows -- hourly river flow at the stations that gauge one
   dam_sites      -- combined metadata for centrales + stations
   snow_station_readings -- hourly snow depth and water content at the snow
                     stations that drain to the Ottawa (SNOW_STATIONS)
@@ -441,6 +442,56 @@ def ingest_stations(payload):
     post_rows('dam_levels', level_rows)
 
 
+def station_flow_rows(payload):
+    """One row per (station, hour) of river flow gauged at a basin station, as
+    published. This is the stations feed's 'Débit' series: a measured river
+    flow (Rocher-Fendu aval, Maniwaki, ...), not a release through a structure,
+    which is in dam_releases. A negative flow is a sensor fault and is dropped.
+
+    HQ sometimes publishes an hour in which every series reads 0 (the glitch
+    ingest_centrales guards its releases against). A river does not stop, and a
+    stored 0 at Rocher-Fendu would make Bryson plus Rocher-Fendu read as one
+    channel dry. So an hour is dropped when at least four stations report and
+    80% or more of them read exactly 0. A lone 0 is kept: Première-Chute aval
+    (1-3060) reads 0 for hours at a time. HQ corrects a glitch hour within
+    about a day, and the upsert stores it then."""
+    rows = {}
+    for s in payload.get('Station', []):
+        if not in_basin(s):
+            continue
+        sid = s.get('identifiant')
+        for c in s.get('Composition', []):
+            if c.get('type_point_donnee') != 'Débit':
+                continue
+            for ts, val in (c.get('Donnees') or {}).items():
+                v = _numeric(val)
+                if v is None or v < 0:
+                    continue
+                t = normalize_ts(ts)
+                # keep the first series if HQ repeats one: two rows with one
+                # key in a merge-duplicates batch fail the whole POST
+                rows.setdefault((sid, t), {'time': t, 'station_id': sid, 'flow_cms': v})
+
+    by_time = {}
+    for r in rows.values():
+        n_z = by_time.setdefault(r['time'], [0, 0])
+        n_z[0] += 1
+        n_z[1] += r['flow_cms'] == 0
+    glitch = {t for t, (n, z) in by_time.items() if n >= 4 and z / n >= 0.8}
+    if glitch:
+        print(f'  glitch guard: dropped station flows at feed-wide-zero hours: {sorted(glitch)}')
+    return [r for r in rows.values() if r['time'] not in glitch]
+
+
+def ingest_station_flows(payload):
+    rows = station_flow_rows(payload)
+    stations = sorted({r['station_id'] for r in rows})
+    print(f'station flows: {len(rows)} rows from {len(stations)} stations ({", ".join(stations)})')
+    if not rows:
+        raise RuntimeError('no station flow in the feed (renamed series?)')
+    post_rows('dam_station_flows', rows)
+
+
 def snow_rows(payload):
     """One row per (station, hour) with depth and water content, as published.
     Sensor faults are kept here and screened in the snow_station_daily view, so
@@ -513,6 +564,14 @@ def main():
         print(f'snow ingest failed: {e}', file=sys.stderr)
         snow_error = e
 
+    # Station flows are an extra in the same way: reported, never in the way.
+    flow_error = None
+    try:
+        ingest_station_flows(sta_payload)
+    except Exception as e:
+        print(f'station flow ingest failed: {e}', file=sys.stderr)
+        flow_error = e
+
     age_after = age_hours(db_max_ts('dam_releases'))
     # Titles must be latin-1 (HTTP headers); put icons in Tags, not Title.
     print(f'feed freshness: centrales {cen_age:.1f}h via {cen_src} '
@@ -537,7 +596,7 @@ def main():
 
     elapsed = (datetime.now(timezone.utc) - started).total_seconds()
     print(f'HQ ingest complete in {elapsed:.1f}s')
-    if snow_error is not None:
+    if snow_error is not None or flow_error is not None:
         sys.exit(1)
 
 

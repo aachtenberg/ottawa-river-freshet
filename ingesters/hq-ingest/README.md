@@ -16,9 +16,16 @@ Stdlib-only — no `pip install` required at runtime, just Python 3.10+.
    - `dam_inflows` — daily filtered local inflow.
    - `dam_sites` — site metadata (name, region, coords, commissioning date).
 2. **`Donnees_VUE_STATIONS_ET_TARAGES.json`** — hourly water-level readings at
-   the gauging-station network. (Despite "TARAGES" in the filename, no
-   Q-vs-H rating curves are included — these are pure level series.) Writes to:
+   the gauging-station network, and a gauged river flow (`Débit`) at a few of
+   them. (Despite "TARAGES" in the filename, no Q-vs-H rating curves are
+   included.) Writes to:
    - `dam_levels` — hourly level by `station_id`.
+   - `dam_station_flows` — hourly river flow at the stations that gauge one
+     (five in the Ottawa basin, among them Rocher-Fendu aval `1-3077` and
+     Maniwaki `1-3033`). A measured flow, not a release through a structure.
+     Hours in which nearly every station reads exactly 0 are a feed glitch and
+     are skipped; Hydro-Québec corrects them within about a day. Like snow, a
+     failure here never blocks the dam data but fails the run at the end.
    - `dam_sites` — same metadata table, with `kind='station'`.
    - `snow_station_readings` — hourly snow depth, and snow water equivalent where
      there is a gamma sensor, at the 17 automatic snow stations that drain to the
@@ -41,12 +48,13 @@ created idempotently:
 - `dam_levels` (hypertable)
 - `dam_sites` (regular table — used for upserts via merge-duplicates)
 - `latest_dam_releases`, `latest_dam_levels` (views)
+- `dam_station_flows` (hypertable) and `latest_dam_station_flows` (view)
 - `snow_station_readings` (hypertable), `snow_station_daily` (daily medians with
   sensor faults screened out) and `latest_snow_stations` (latest day beside the
   typical water content from CanSWE; that column is empty without a CanSWE load)
 
-If you are upgrading, re-apply `bootstrap.sql` first: without the snow table the
-run stores the dam data and then exits 1.
+If you are upgrading, re-apply `bootstrap.sql` first: without the snow table or
+the station-flow table the run stores the dam data and then exits 1.
 
 ## Geographic filter
 

@@ -57,6 +57,12 @@ STATION_STALE_HOURS = float(os.environ.get('STATION_STALE_HOURS', '12'))
 # provider not listed here uses STATION_STALE_HOURS. Add your own batch feeds.
 PROVIDER_STALE_HOURS = {
     'MVCA': 24.0,
+    # RVCA's Cumberland gauge (99003, ingested from 2026-12-27) arrives through
+    # the same KiWIS service as MVCA's gauges. Its publishing schedule has not
+    # been measured: 24 h is MVCA's figure, taken so that a batch feed does not
+    # fire the alert every night from its first day. Set it from a week of
+    # river-history-ingest counts once there is one.
+    'RVCA': 24.0,
 }
 # A single gauge can keep a schedule its provider's other gauges do not. Two
 # Hydro Météo gauges, 983 (Quai des Artistes) and 984 (Marina d'Aylmer), stop

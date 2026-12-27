@@ -34,7 +34,7 @@ then the tributaries the dashboard's Tributaries tab reads from
 | Code | Station | Why |
 |---|---|---|
 | 02KF005 | Ottawa River at Britannia | main stem at Ottawa, flow record since 1960 |
-| 02KF019 | Ottawa River (north shore) at Masson-Angers | main stem below Gatineau |
+| 02KF019 | Mississippi River at outlet of Dalhousie Lake | Mississippi (ON) headwater |
 | 02LA015 | Outaouais (rivière des) à Hull | main-stem level at Hull, the Carillon directive trigger |
 | 02LB008 | Bear Brook near Bourget | legacy |
 | 02JE013 | Ottawa River at Mattawa | Otto Holden tailwater |

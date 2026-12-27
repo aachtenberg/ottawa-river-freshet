@@ -169,6 +169,31 @@ data:
     FROM dam_levels
     ORDER BY station_id, time DESC;
 
+    -- River flow gauged at Hydro-Québec stations: the hourly "Débit" series in
+    -- Donnees_VUE_STATIONS_ET_TARAGES.json, written by files/hq-ingest/ingest.py.
+    -- A measured river flow, not a release through a structure (dam_releases).
+    -- Five basin stations publish one: Rocher-Fendu aval (1-3077), Maniwaki
+    -- (1-3033), Rivière Gens de Terre (1-14264), Rivière de l'Aigle (1-14591) and
+    -- Première-Chute aval (1-3060). Rocher-Fendu is the channel on
+    -- the far side of Calumet Island from Bryson, so Bryson's total release plus
+    -- this is the river past the island: 489 + 669 = 1,158 m³/s at 11:00 UTC on
+    -- 2026-12-27, against 1,113 and 1,198 m³/s at Chenaux on the days either side.
+    -- station_id joins dam_sites.site_id.
+    CREATE TABLE IF NOT EXISTS dam_station_flows (
+      time         timestamptz NOT NULL,
+      station_id   text        NOT NULL,
+      flow_cms     double precision,
+      PRIMARY KEY (station_id, time)
+    );
+
+    SELECT create_hypertable('dam_station_flows', 'time', if_not_exists => TRUE);
+
+    CREATE OR REPLACE VIEW latest_dam_station_flows AS
+    SELECT DISTINCT ON (station_id)
+      station_id, time, flow_cms
+    FROM dam_station_flows
+    ORDER BY station_id, time DESC;
+
     -- Water Survey of Canada real-time hydrometric readings.
     -- Source: wateroffice.ec.gc.ca/services/real_time_data/csv/inline endpoint.
     -- station_code is the WSC alphanumeric (e.g. '02KF005' = Ottawa River at Britannia).
