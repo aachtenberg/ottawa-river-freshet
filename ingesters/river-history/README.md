@@ -29,8 +29,8 @@ does).
 | Variable | Default | Notes |
 |---|---|---|
 | `POSTGREST_URL` | `http://postgrest:3000` | Your PostgREST endpoint: set by the compose file (service name) and the k8s manifests (`http://postgrest.freshet.svc.cluster.local:3000`); the script's own default is the upstream cluster's `postgrest.data.svc.cluster.local:3000`, so set it for a bare run |
-| `STATION_IDS` | `1195,1004,951,545,1279,984,548,550,981,1264,442,994,982,983,522,196,211,300` | Comma-separated Vigilance numeric IDs (Ottawa main stem + Gatineau cascade 442/994/982/983 + Lièvre cascade 522/196/211/300) |
-| `MVCA_STATIONS` | `99001:48242042:Buckhams Bay` | `stationId:kiwisTsId:Label[:Provider[:Water body]]`, comma-separated. Provider and water body are `MVCA` and `Ottawa River` when left out; name the provider for any other authority, because the alerter's freshness sweep groups and limits by it. Example with a Rideau Valley gauge: `99001:48242042:Buckhams Bay,99003:60937042:Cumberland:RVCA`. Empty disables KiWIS ingest. |
+| `STATION_IDS` | `1195,1004,951,545,1279,984,548,550,981,1264,442,994,982,983,522,196,211,300,257,39,1007,991,1277,101,394` | Comma-separated Vigilance numeric IDs: Ottawa main stem, Gatineau cascade 442/994/982/983, Lièvre cascade 522/196/211/300, Kipawa 257, Rouge 39, Petite Nation 1007/1277, Gatineau East 991, upper river around Dozois 101/394. This is what the compose file and k8s manifest set; the script's own fallback is the ten main-stem gauges |
+| `MVCA_STATIONS` | `99001:48242042:Buckhams Bay,99002:102674042:Chats Falls,99003:60937042:Cumberland:RVCA` | `stationId:kiwisTsId:Label[:Provider[:Water body]]`, comma-separated. The default shown is what the compose file and k8s manifest set (the script's own fallback is Buckhams Bay alone). Provider and water body are `MVCA` and `Ottawa River` when left out; name the provider for any other authority, because the alerter's freshness sweep groups and limits by it. Example with a Rideau Valley gauge: `99001:48242042:Buckhams Bay,99003:60937042:Cumberland:RVCA`. Empty disables KiWIS ingest. |
 | `MVCA_LOOKBACK_HOURS` | `24` | Override for one-shot historical backfill |
 
 ## Schedule

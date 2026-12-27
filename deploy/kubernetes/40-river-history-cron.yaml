@@ -286,11 +286,17 @@ spec:
                 - name: POSTGREST_URL
                   value: http://postgrest.freshet.svc.cluster.local:3000
                 - name: STATION_IDS
-                  # Main stem + Gatineau + Lièvre tributary cascade. See
+                  # Every Vigilance gauge the dashboard shows: main stem,
+                  # Gatineau and Lièvre cascades, Kipawa (257), Rouge (39),
+                  # Petite Nation (1007, 1277), Gatineau East (991) and the
+                  # upper river around Dozois (101, 394). See
                   # ingesters/river-history/README.md for what each ID covers.
-                  value: "1195,1004,951,545,1279,984,548,550,981,1264,442,994,982,983,522,196,211,300"
+                  value: "1195,1004,951,545,1279,984,548,550,981,1264,442,994,982,983,522,196,211,300,257,39,1007,991,1277,101,394"
                 - name: MVCA_STATIONS
-                  value: ""
+                  # The three KiWIS gauges the dashboard shows, as
+                  # id:ts_id:label[:provider[:water body]]. Set to "" to
+                  # leave KiWIS out.
+                  value: "99001:48242042:Buckhams Bay,99002:102674042:Chats Falls,99003:60937042:Cumberland:RVCA"
                 - name: MVCA_LOOKBACK_HOURS
                   value: "24"
               volumeMounts:

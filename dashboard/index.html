@@ -1322,12 +1322,24 @@ const REGIONAL_STATIONS = [
   // and Britannia at the downstream/SE end. Buckhams reads ~10–30 cm higher
   // than Britannia during freshet — the two are routinely confused in local
   // media despite being 15+ km apart on the same lake.
+  // Chats Falls is MVCA's newest Ottawa River gauge (data from 2026-07-12):
+  // the stage above the dam, on Lac des Chats. Same KiWIS service as Buckhams
+  // Bay; the hourly-mean series, the one the cluster ingests as 99002.
+  { id: 99002, name: 'Chats Falls', subtitle: 'Above the dam · Lac des Chats (MVCA)',
+    source: 'mvca', tsId: 102674042, label: 'MVCA' },
   { id: 99001, name: 'Buckhams Bay', subtitle: 'Constance Bay · MVCA (~15 km upstream of Britannia)',
     source: 'mvca', tsId: 48242042, label: 'MVCA' },
   { id: 984,  name: 'Aylmer',      subtitle: 'Marina · Lac Deschenes (just upstream of Britannia)' },
   { id: 548,  name: 'Britannia',   subtitle: 'Ottawa · Lake Deschenes' },
   { id: 550,  name: 'Hull',        subtitle: 'Gatineau marina' },
+  // Masson (981) has published nothing since 2026-11-26. Two live gauges
+  // bracket it: Hydro Météo's 991 upstream, 3 km above the mouth of the
+  // Blanche, and RVCA's Cumberland gauge on the Ontario shore opposite Masson
+  // (KiWIS, ingested as 99003). Masson stays listed so it returns by itself.
+  { id: 991,  name: 'Gatineau East', subtitle: '3 km above the Blanche River · Hydro Météo' },
   { id: 981,  name: 'Masson',      subtitle: 'Thurso area · traversier' },
+  { id: 99003, name: 'Cumberland', subtitle: 'Opposite Masson · RVCA',
+    source: 'mvca', tsId: 60937042, label: 'RVCA', provider: 'RVCA' },
   { id: 1264, name: 'Rigaud',      subtitle: 'Baie de Rigaud · downstream tail' }
 ];
 
@@ -2578,7 +2590,7 @@ async function fetchKiwisStation(spec) {
       label: spec.label || 'MVCA',
       description: ts.station_name,
       plan_deau: 'Ottawa River',
-      fournisseur_nom: 'MVCA',
+      fournisseur_nom: spec.provider || 'MVCA',
       dern_valeur_niv: last.valeur,
       dern_valeur_deb: null,
       etat_niv: null,           // MVCA doesn't publish flood-state buckets
@@ -3946,17 +3958,20 @@ function windowLabel(h) {
 
 // ---- Corridor table --------------------------------------------------------
 // Main-stem stations upstream → downstream. Tributary 1004 excluded.
-const CORRIDOR_BAR_STATIONS = [951, 545, 1279, 1195, 99001, 984, 548, 550, 981, 1264];
+const CORRIDOR_BAR_STATIONS = [951, 545, 1279, 1195, 99002, 99001, 984, 548, 550, 991, 981, 99003, 1264];
 const CORRIDOR_ROLES = {
   951:   { en: 'Headwaters',                     fr: 'Tête du bassin' },
   545:   { en: 'Otto Holden tailwater',          fr: 'Aval d\'Otto Holden' },
   1279:  { en: 'Route 148 · immediate upstream', fr: 'Route 148 · amont immédiat' },
   1195:  { en: 'Property gauge',                 fr: 'Jauge de la propriété' },
+  99002: { en: 'Above Chats Falls dam, MVCA',    fr: 'Amont du barrage Chats Falls, MVCA' },
   99001: { en: 'Lac Deschênes, MVCA',            fr: 'Lac Deschênes, MVCA' },
   984:   { en: 'Lac Deschênes marina',           fr: 'Marina du lac Deschênes' },
   548:   { en: 'Lac Deschênes',                  fr: 'Lac Deschênes' },
   550:   { en: 'Gatineau marina',                fr: 'Marina de Gatineau' },
+  991:   { en: '3 km above the Blanche',         fr: '3 km en amont de la Blanche' },
   981:   { en: 'Thurso area',                    fr: 'Secteur de Thurso' },
+  99003: { en: 'Opposite Masson, RVCA',          fr: 'En face de Masson, RVCA' },
   1264:  { en: 'Downstream tail',                fr: 'Extrémité aval' },
 };
 
@@ -4868,8 +4883,8 @@ document.addEventListener('click', e => {
 });
 window.addEventListener('hashchange', () => activateTab(location.hash.slice(1) || 'overview'));
 
-// ---- Stations tab: 10 mini-charts in a 2-col grid ----
-const STATIONS_TAB_IDS = [951, 545, 1279, 1195, 1004, 99001, 984, 548, 550, 981, 1264];
+// ---- Stations tab: one row per gauge, upstream to downstream ----
+const STATIONS_TAB_IDS = [951, 545, 1279, 1195, 1004, 99002, 99001, 984, 548, 550, 991, 981, 99003, 1264];
 // Map each river gauge to its nearest weather station key for precip context.
 // Each river gauge → its nearest station in FREEZE_STATIONS, so the per-card
 // chip reflects precip *at* the gauge (matching the "nearest weather station"
@@ -4879,6 +4894,7 @@ const GAUGE_TO_WX = {
   951: 'Temiskaming Shores, ON', 545: 'Pembroke, ON', 1279: 'Pembroke, ON',
   1195: 'Pembroke, ON', 1004: 'Pembroke, ON',
   984: 'Ottawa-Gatineau', 548: 'Ottawa-Gatineau', 550: 'Ottawa-Gatineau',
+  99002: 'Ottawa-Gatineau', 991: 'Ottawa-Gatineau', 99003: 'Ottawa-Gatineau',
   981: 'Hawkesbury, ON', 1264: 'Hawkesbury, ON'
 };
 let lastWeatherCache = null;
@@ -5579,6 +5595,14 @@ function renderStorageProxyChart() {
 // and a synthetic numeric `id` in the 300000+ range to avoid colliding with
 // Vigilance IDs.
 const TRIBUTARY_STATIONS = [
+  // The river above Rapide-7. Not a tributary, but these two are flow gauges
+  // on local datums, which is this table's grammar and not the corridor's:
+  // 394 is a headwater river that feeds Dozois, 101 is the Ottawa itself
+  // below Dozois, at the outlet of Lac Granet. Ingested from 2026-12-27.
+  { river: 'Upper Ottawa, around Dozois', stations: [
+    { id: 394, name: 'Capitachouane River', subtitle: 'ZEC Capitachouane · unregulated headwater above Dozois' },
+    { id: 101, name: 'Ottawa @ Lac Granet outlet', subtitle: 'Below Dozois, above Rapide-7 · the river\'s own flow' }
+  ] },
   { river: 'Rivière Kipawa', stations: [
     { id: 257, name: 'Kipawa @ Laniel', subtitle: 'Below the dam at Laniel · regulated outflow' }
   ] },
@@ -5629,7 +5653,10 @@ const TRIBUTARY_STATIONS = [
     { id: 39, name: 'Rouge @ McNeil Chute', subtitle: 'Lower Rouge · upstream of chute' }
   ] },
   { river: 'Rivière de la Petite Nation', stations: [
-    { id: 1007, name: 'Petite Nation @ Saint-André-Avellin', subtitle: 'Rte 321 bridge · joins Ottawa at Plaisance' }
+    { id: 1007, name: 'Petite Nation @ Saint-André-Avellin', subtitle: 'Rte 321 bridge · joins Ottawa at Plaisance' },
+    // 1007 has published nothing since September 2026; 1277 is live, at the
+    // park near the mouth.
+    { id: 1277, name: 'Petite Nation @ Plaisance', subtitle: 'Parc national de Plaisance · near the mouth' }
   ] },
   { river: 'South Nation River', stations: [
     { id: 300605, source: 'wsc', wscCode: '02LB005', river: 'South Nation River',
@@ -5949,8 +5976,28 @@ async function fetchBrysonLog() {
   if (!relR.ok) throw new Error(`dam_releases HTTP ${relR.status}`);
   const rel = (await relR.json()).filter(r => r.turbined_cms != null);
   const lvl = lvlR.ok ? (await lvlR.json()).filter(l => l.level_m != null) : [];
-  brysonLogCache = { at: Date.now(), rel, lvl };
+  // The other channel past Calumet Island. Optional: the panel is complete
+  // without it, so any failure here just leaves the river total out.
+  let rocherFendu = [];
+  try {
+    const rfR = await fetch(`/history/dam_station_flows?station_id=eq.${ROCHER_FENDU_ID}&order=time.desc&limit=48&select=time,flow_cms`, { cache: 'no-store' });
+    if (rfR.ok) rocherFendu = (await rfR.json()).filter(r => r.flow_cms != null);
+  } catch (e) { console.warn(`Rocher-Fendu flow: ${e.message}`); }
+  brysonLogCache = { at: Date.now(), rel, lvl, rocherFendu };
   return brysonLogCache;
+}
+// Hydro-Québec gauges the flow in the Rocher-Fendu channel (station 1-3077),
+// the side of Calumet Island that Bryson is not on. Bryson's release plus that
+// flow, for the same hour, is the river past the island. Returns null when
+// there is no Rocher-Fendu reading for Bryson's latest hour.
+const ROCHER_FENDU_ID = '1-3077';
+function riverAtCalumet(brysonRow, rocherFendu) {
+  if (!brysonRow || !rocherFendu?.length) return null;
+  const at = new Date(brysonRow.time).getTime();
+  const match = rocherFendu.find(r => new Date(r.time).getTime() === at);
+  if (!match) return null;
+  const bryson = brysonRow.total_cms ?? ((brysonRow.turbined_cms ?? 0) + (brysonRow.spilled_cms ?? 0));
+  return { bryson, rocherFendu: match.flow_cms, total: bryson + match.flow_cms };
 }
 async function renderBrysonFeature() {
   const el = document.getElementById('bryson-feature');
@@ -5958,7 +6005,7 @@ async function renderBrysonFeature() {
   let log;
   try { log = await fetchBrysonLog(); }
   catch (e) { el.className = 'op-feature'; el.innerHTML = `<p class="corr-msg">${enfr('Bryson turbine log unavailable:', 'Journal des turbines de Bryson indisponible :')} ${e.message}</p>`; return; }
-  const { rel, lvl } = log;
+  const { rel, lvl, rocherFendu } = log;
   if (rel.length < 2) { el.className = 'op-feature'; el.innerHTML = `<p class="corr-msg">${enfr('No Bryson release history yet.', 'Aucun historique de débit pour Bryson pour l\'instant.')}</p>`; return; }
   const runs = turbineRuns(rel);
   const cur = runs[runs.length - 1];
@@ -5975,6 +6022,13 @@ async function renderBrysonFeature() {
         `Turbines <strong>à l'arrêt depuis ${curFor}</strong>, soit depuis le ${opWhen(cur.start)}. La totalité des <strong>${nf(total)} m³/s</strong> passe par l'évacuateur.`)
     : enfr(`Turbines <strong>running for ${curFor}</strong>, since ${opWhen(cur.start)}. <strong>${nf(now.turbined_cms)}</strong> of ${nf(total)} m³/s is turbined; ${spillPct}% is spilled.`,
         `Turbines <strong>en marche depuis ${curFor}</strong>, soit depuis le ${opWhen(cur.start)}. <strong>${nf(now.turbined_cms)}</strong> des ${nf(total)} m³/s sont turbinés; ${spillPct} % sont déversés.`);
+  // Bryson is one of two channels around Calumet Island, so its release is
+  // never the whole river. Say what the river is when the other is known.
+  const calumet = riverAtCalumet(now, rocherFendu);
+  const river = calumet
+    ? ' ' + enfr(`The river past Calumet Island is <strong>${nf(calumet.total)} m³/s</strong>: Bryson's ${nf(calumet.bryson)} plus ${nf(calumet.rocherFendu)} in the Rocher-Fendu channel.`,
+        `Le débit de la rivière à l'île du Grand Calumet est de <strong>${nf(calumet.total)} m³/s</strong> : les ${nf(calumet.bryson)} de Bryson et ${nf(calumet.rocherFendu)} dans le chenal du Rocher-Fendu.`)
+    : '';
 
   // Timeline: headpond level, turbined / spilled flow, and the on/off strip
   // on one time axis, so a stoppage lines up with what the headpond did.
@@ -6015,7 +6069,7 @@ async function renderBrysonFeature() {
   el.className = 'op-feature';
   el.innerHTML = `
     <div class="hero-head"><h2 class="eyebrow">${enfr('Bryson dam: when the turbines ran', 'Barrage de Bryson : marche des turbines')}</h2><span class="hero-note">${enfr(`The dam downstream of Lac Coulonge. Hourly, since ${since}.`, `Le barrage en aval du lac Coulonge. Données horaires depuis le ${since}`)}</span></div>
-    <p class="hero-lede">${lede}</p>
+    <p class="hero-lede">${lede}${river}</p>
     <div class="hero-stats">
       <div class="hero-stat"><div class="v">${outages.length}</div><div class="l">${enfr(`Turbine stoppages since ${since}`, `Arrêts des turbines depuis le ${since}`)}</div></div>
       <div class="hero-stat"><div class="v">${opDuration(offMs)}</div><div class="l">${enfr(`Total time stopped, ${Math.round(offMs / spanMs * 100)}% of the record`, `Durée totale d'arrêt, ${Math.round(offMs / spanMs * 100)} % de la période`)}</div></div>
@@ -6655,8 +6709,8 @@ const MAP_LABELS = {
     fr: 'La couche <strong>Cascade</strong> relie les barrages dans le sens de l\'eau. Le tronçon rouge pointillé est les 130 km entre Des Joachims et Bryson, sans barrage pour régler le débit.'
   },
   about_src: {
-    en: 'Sources: Quebec Vigilance API, MVCA / Kisters KiWIS (Buckhams Bay), Hydro-Québec open-data feed, ORRPB "Know Your Levels" PDF (2025-05-06), ECCC HYDAT.',
-    fr: 'Sources : API Vigilance Québec, MVCA / Kisters KiWIS (Baie Buckhams), données ouvertes Hydro-Québec, document ORRPB « Know Your Levels » (2025-05-06), ECCC HYDAT.'
+    en: 'Sources: Quebec Vigilance API, MVCA and RVCA / Kisters KiWIS (Buckhams Bay, Chats Falls, Cumberland), Hydro-Québec open-data feed, ORRPB "Know Your Levels" PDF (2025-05-06), ECCC HYDAT.',
+    fr: 'Sources : API Vigilance Québec, MVCA et RVCA / Kisters KiWIS (Baie Buckhams, Chats Falls, Cumberland), données ouvertes Hydro-Québec, document ORRPB « Know Your Levels » (2025-05-06), ECCC HYDAT.'
   }
 };
 // Per-station display name; English by default, French where it differs.
@@ -6666,11 +6720,14 @@ const STATION_NAMES = {
   1279: { en: 'Waltham',         fr: 'Waltham' },
   1195: { en: 'Lac Coulonge',    fr: 'Lac Coulonge' },
   1004: { en: 'Coulonge River',  fr: 'Rivière Coulonge' },
+  99002:{ en: 'Chats Falls',     fr: 'Chats Falls' },
   99001:{ en: 'Buckhams Bay',    fr: 'Baie Buckhams' },
   984:  { en: 'Aylmer',          fr: 'Aylmer' },
   548:  { en: 'Britannia',       fr: 'Britannia' },
   550:  { en: 'Hull',            fr: 'Hull' },
+  991:  { en: 'Gatineau East',   fr: 'Gatineau-Est' },
   981:  { en: 'Masson',          fr: 'Masson' },
+  99003:{ en: 'Cumberland',      fr: 'Cumberland' },
   1264: { en: 'Rigaud',          fr: 'Rigaud' }
 };
 
