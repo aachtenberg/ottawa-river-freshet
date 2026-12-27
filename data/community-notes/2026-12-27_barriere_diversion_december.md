@@ -1,6 +1,6 @@
 # The Barrière diversion reopened on December 15. It reached full flow in two hours, and this time nothing came off the Gatineau.
 
-**Compiled 2026-12-27, in response to the December Barrière infographic and post on the Facebook page "Northern Reservoirs, Ottawa River, Tourism, Wildlife, Flood Watch". The restart date and the current flow are right. The chart's shape, the "90 m³/s", the September shutdown date and the Gatineau framing need adjusting, and the post misses the larger move that morning: Dozois doubled its own release.**
+**Compiled 2026-12-27, in response to Dan's December Barrière infographic and post on the Facebook page "Northern Reservoirs, Ottawa River, Tourism, Wildlife, Flood Watch". The restart date and the current flow are right. The chart's shape, the "90 m³/s", the September shutdown date and the Gatineau framing need adjusting, and the post misses the larger move that morning: Dozois doubled its own release.**
 
 ![Barrière diversion, December 2026](figures/2026-12-27_barriere_diversion_december.png)
 
